@@ -4,7 +4,7 @@
 
 **Oyun, simülasyon, mod ve uygulama geliştiricisi · Game, simulation, mod and app developer**
 
-[**tyrstana.github.io**](https://tyrstana.github.io/) · [Releases](https://github.com/Tyrstana/Tyrstana.github.io/releases) · [GitHub](https://github.com/Tyrstana)
+[**emir-yalcin.github.io**](https://emir-yalcin.github.io/) · [Releases](https://github.com/emir-yalcin/emir-yalcin.github.io/releases) · [GitHub](https://github.com/emir-yalcin)
 
 [Türkçe](#türkçe) · [English](#english)
 
@@ -64,8 +64,8 @@ Bu depo kişisel sitemi ve projelerimin en güncel hallerini barındırıyor. Bu
 
 ### Nasıl oynanır / indirilir?
 
-- **Oynamak için:** [tyrstana.github.io](https://tyrstana.github.io/) adresini aç ve bir karta tıkla. Tarayıcı oyunları kurulum olmadan doğrudan sitede açılır.
-- **İndirmek için:** sağdaki **[Releases](https://github.com/Tyrstana/Tyrstana.github.io/releases)** kısmına bak. Her projenin en güncel sürümü ve kurulum adımları orada.
+- **Oynamak için:** [emir-yalcin.github.io](https://emir-yalcin.github.io/) adresini aç ve bir karta tıkla. Tarayıcı oyunları kurulum olmadan doğrudan sitede açılır.
+- **İndirmek için:** sağdaki **[Releases](https://github.com/emir-yalcin/emir-yalcin.github.io/releases)** kısmına bak. Her projenin en güncel sürümü ve kurulum adımları orada.
 - **Skin Stealer kurulumu:** Minecraft 1.20.1 için Forge'u kur, `.jar` dosyasını `.minecraft/mods` klasörüne koy ve Forge profiliyle oyunu başlat.
 - **Android uygulamaları:** `.apk` dosyasını telefona indirip kur; bilinmeyen kaynaklardan yüklemeye izin vermen gerekebilir.
 
@@ -75,7 +75,7 @@ Three.js · WebGL · JavaScript · GLSL · Web Audio · HTML/CSS · GSAP · Java
 
 ### İletişim
 
-E-posta: [yalcinemir234@gmail.com](mailto:yalcinemir234@gmail.com) · GitHub: [@Tyrstana](https://github.com/Tyrstana)
+E-posta: [yalcinemir234@gmail.com](mailto:yalcinemir234@gmail.com) · GitHub: [@emir-yalcin](https://github.com/emir-yalcin)
 
 ---
 
@@ -131,8 +131,8 @@ This repository hosts my personal website and the latest version of each project
 
 ### How to play / download
 
-- **To play:** open [tyrstana.github.io](https://tyrstana.github.io/) and click a card. Browser games open right on the site, nothing to install.
-- **To download:** check **[Releases](https://github.com/Tyrstana/Tyrstana.github.io/releases)** on the right. Each project's latest build and setup steps are there.
+- **To play:** open [emir-yalcin.github.io](https://emir-yalcin.github.io/) and click a card. Browser games open right on the site, nothing to install.
+- **To download:** check **[Releases](https://github.com/emir-yalcin/emir-yalcin.github.io/releases)** on the right. Each project's latest build and setup steps are there.
 - **Installing Skin Stealer:** install Forge for Minecraft 1.20.1, put the `.jar` file in your `.minecraft/mods` folder and start the game with the Forge profile.
 - **Android apps:** download the `.apk` to your phone and install it; you may need to allow installs from unknown sources.
 
@@ -142,4 +142,4 @@ Three.js · WebGL · JavaScript · GLSL · Web Audio · HTML/CSS · GSAP · Java
 
 ### Contact
 
-Email: [yalcinemir234@gmail.com](mailto:yalcinemir234@gmail.com) · GitHub: [@Tyrstana](https://github.com/Tyrstana)
+Email: [yalcinemir234@gmail.com](mailto:yalcinemir234@gmail.com) · GitHub: [@emir-yalcin](https://github.com/emir-yalcin)
