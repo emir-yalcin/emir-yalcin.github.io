@@ -20,7 +20,7 @@ Merhaba, ben Emir. Tarayıcıda çalışan oyunlar ve simülasyonlar, Minecraft 
 
 En çok **atmosferle** uğraşmayı seviyorum. Işık, ses ve mekân tasarımıyla oyuncuya bir his yaşatmaya çalışıyorum. Bir projeyi yayınlamak benim için işin başlangıcı; Backrooms oyunum 16 güncelleme aldı. Projelerimin hepsi **Türkçe**, arayüzden eşya isimlerine kadar.
 
-Bu depo kişisel sitemi ve projelerimin en güncel hallerini barındırıyor. Bu portfolyodaki her şey 14 Ekim ile 15 Aralık 2026 arasında, 63 günde 166 sürüm olarak yayınlandı.
+Bu depo kişisel sitemi ve projelerimin en güncel hallerini barındırıyor. Bu portfolyodaki her şey 14 Ekim ile 19 Aralık 2026 arasında, 67 günde 172 sürüm olarak yayınlandı.
 
 ### Projeler
 
@@ -48,7 +48,7 @@ Bu depo kişisel sitemi ve projelerimin en güncel hallerini barındırıyor. Bu
 - **ZENİT:** Akışı bozmadan koşmaya dayalı birinci şahıs parkur: duvar koşusu, duvardan sekme, kayma ve tırmanma. Sekiz bölüm, gizli kristaller, madalyalar, hayalet koşu ve arkadaşlarınla 8 kişilik çevrim içi yarış. Telefonda dokunmatik kontrollerle de oynanır.
 - **Superliminal:** Bir bloğu ya da eşyayı tut; uzağa bakınca dev, yakına bakınca minik olsun. Üstüne çık, üst üste diz, köprü kur ya da havada sabitle.
 - **Weirdmageddon:** Ormandaki heykelin başında ayini oku, Bill Cipher'la sözleşmeyi imzala; kızıl gökte açılan yarığın altında yedi dalga, Korku Piramidi ve üç aşamalı Bill savaşı.
-- **JoJo: Stand Legacy:** The World, Made in Heaven, King Crimson, Killer Queen, D4C, Mandom ve Wonder of U gibi Stand'lar; zamanı durdur, atla ya da hızlandır, arkadaşınla Stand düellosuna gir.
+- **JoJo: Stand Legacy:** The World, Made in Heaven, King Crimson, Killer Queen, D4C, Mandom ve Wonder of U gibi Stand'lar; zamanı durdur, atla ya da hızlandır, arkadaşınla Stand düellosuna gir. Altı Stand yüksek detaylı 3D modellerle geliyor (Cyrone, El_Director ve OneShyGuy, CC BY 4.0; mod için uyarlandı).
 - **Singularity:** Işığı büken kütleçekimsel mercek ve Gargantua tarzı yığılma diskiyle karadelikler; kuasar, akdelik, pulsar ve solucan deliği gibi kozmik cisimler.
 - **gatitles:** İngilizce oyun altyazılarını ekrandan okuyup Türkçeye çevirir ve orijinalin üstüne yazar. Windows'un yerel OCR'ı, ~30 MB RAM, %0 GPU; oyuna hiçbir şey enjekte etmez.
 - **Emo:** "WhatsApp'tan Ahmet'e akşam geliyorum yaz" de; Emo mesajı yazıp gönderir. Türkçe ekleri ve takma adları anlar, kişiler yalnızca telefonda tutulur.
@@ -87,7 +87,7 @@ Hi, I'm Emir. I build browser games and simulations, Minecraft mods and desktop 
 
 What I enjoy most is **atmosphere**: using light, sound and level design to make the player feel something. For me, releasing a project is only the beginning; my Backrooms game has had 16 updates. All of my projects are in **Turkish**, from the interface to the item names.
 
-This repository hosts my personal website and the latest version of each project. Everything in this portfolio was released between October 14 and December 15, 2026: 166 releases in 63 days.
+This repository hosts my personal website and the latest version of each project. Everything in this portfolio was released between October 14 and December 19, 2026: 172 releases in 67 days.
 
 ### Projects
 
@@ -115,7 +115,7 @@ This repository hosts my personal website and the latest version of each project
 - **ZENİT:** A first-person parkour game about keeping your flow: wall runs, wall jumps, slides and ledge climbs. Eight levels, hidden crystals, medals, a ghost of your best run and online races for up to 8 friends. Telefonda dokunmatik kontrollerle de oynanır. Also playable on phones with touch controls.
 - **Superliminal:** Grab any block or prop; it grows when you look far away and shrinks when you look close. Stand on it, stack it, build bridges or pin it in mid-air.
 - **Weirdmageddon:** Chant the ritual at the statue in the woods, shake hands with Bill Cipher and survive seven waves under a torn red sky, the Fearamid and a three-phase boss fight.
-- **JoJo: Stand Legacy:** Stands like The World, Made in Heaven, King Crimson, Killer Queen, D4C, Mandom and Wonder of U; stop, skip or accelerate time, or duel a friend.
+- **JoJo: Stand Legacy:** Stands like The World, Made in Heaven, King Crimson, Killer Queen, D4C, Mandom and Wonder of U; stop, skip or accelerate time, or duel a friend. Six Stands use high-detail 3D models (by Cyrone, El_Director and OneShyGuy, CC BY 4.0; adapted for the mod).
 - **Singularity:** Black holes with gravitational lensing and Gargantua-style accretion disks, plus quasars, white holes, pulsars and wormholes.
 - **gatitles:** Reads English game subtitles from the screen, translates them into Turkish and draws them over the original. Native Windows OCR, ~30 MB RAM, 0% GPU, no injection into the game.
 - **Emo:** Say "text Ahmet on WhatsApp that I'm coming tonight" in Turkish and Emo writes and sends it. Understands Turkish suffixes and nicknames; contacts stay on the phone.

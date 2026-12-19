@@ -488,13 +488,13 @@ html.nocursor a,html.nocursor button{cursor:pointer}
 /* ---------- log (activity) ---------- */
 .log-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:60px}
 .log-head p{max-width:40ch;color:var(--text2);font-size:17px}
-.log-chart{display:grid;grid-template-columns:repeat(63,minmax(0,1fr));gap:clamp(2px,.45vw,8px);align-items:end;height:340px;border-bottom:1px solid var(--line);position:relative}
+.log-chart{display:grid;grid-template-columns:repeat(67,minmax(0,1fr));gap:clamp(2px,.45vw,8px);align-items:end;height:340px;border-bottom:1px solid var(--line);position:relative}
 .log-col{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;position:relative;cursor:default}
 .log-bar{border-radius:10px 10px 3px 3px;background:linear-gradient(180deg,var(--acc),rgba(138,107,255,.65));transform-origin:bottom;position:relative;min-height:4px;transition:filter .3s}
 .log-bar.zero{background:var(--tint2)}
 .log-col:hover .log-bar,.log-col.tap .log-bar{filter:brightness(1.25)}
 .log-bar em{position:absolute;top:-24px;left:-6px;right:-6px;text-align:center;font:500 11px/1 var(--mono);font-style:normal;color:var(--fg)}
-.log-days{display:grid;grid-template-columns:repeat(63,minmax(0,1fr));gap:clamp(2px,.45vw,8px);margin-top:12px;font:400 11px/1.3 var(--mono);color:var(--mute);text-align:center;text-transform:uppercase}
+.log-days{display:grid;grid-template-columns:repeat(67,minmax(0,1fr));gap:clamp(2px,.45vw,8px);margin-top:12px;font:400 11px/1.3 var(--mono);color:var(--mute);text-align:center;text-transform:uppercase}
 .log-days b{font-weight:400}
 .log-days span{white-space:nowrap;overflow:visible;min-width:0}
 .log-tip{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translate(-50%,8px);width:max-content;max-width:min(260px,80vw);padding:16px;border-radius:14px;background:var(--fg);color:var(--on-fg);font-size:13px;line-height:1.45;opacity:0;pointer-events:none;transition:opacity .3s,transform .4s var(--ease);z-index:5;box-shadow:var(--shadow)}
@@ -886,7 +886,7 @@ footer a{color:var(--fg)}
   <div class="stats" data-morph="1" data-gx="0">
     <div class="stat"><div class="stat-num"><span class="count" data-to="17">0</span></div><p>Büyük proje, beş farklı alanda</p></div>
     <div class="stat"><div class="stat-num"><span class="count" data-to="48">0</span><sup>+</sup></div><p>Yayınlanmış sürüm</p></div>
-    <div class="stat"><div class="stat-num"><span class="count" data-to="63">0</span></div><p>Günde çıkan tüm bu iş</p></div>
+    <div class="stat"><div class="stat-num"><span class="count" data-to="67">0</span></div><p>Günde çıkan tüm bu iş</p></div>
     <div class="stat"><div class="stat-num"><span class="count" data-to="16">0</span></div><p>Tek bir oyuna gelen güncelleme</p></div>
   </div>
 
@@ -912,9 +912,9 @@ footer a{color:var(--fg)}
     <div class="log-head">
       <div>
         <div class="eyebrow">Üretim Günlüğü — 03</div>
-        <h2 class="h2 split-lines">63 Gün, <em>166</em><br>Çıkış</h2>
+        <h2 class="h2 split-lines">67 Gün, <em>172</em><br>Çıkış</h2>
       </div>
-      <p class="fade-up">Bu portfolyodaki her şey 14 Ekim – 15 Aralık arasında ortaya çıktı. Her çubuk bir gün; üzerine gel, o gün neyin yayınlandığını gör.</p>
+      <p class="fade-up">Bu portfolyodaki her şey 14 Ekim – 19 Aralık arasında ortaya çıktı. Her çubuk bir gün; üzerine gel, o gün neyin yayınlandığını gör.</p>
     </div>
     <div class="log-chart" id="logChart"></div>
     <div class="log-days" id="logDays"></div>
@@ -990,7 +990,8 @@ footer a{color:var(--fg)}
       <div class="j-item"><span class="j-dot"></span><div class="j-card"><div class="j-chap">Bölüm 24 · 29 Kasım – 6 Aralık</div><h4>Skin Stealer 8.3</h4><p>Skin Stealer'a Frutiger Aero ve Playland seviyeleri, dördüncü gizli son Frontrooms ve kostümler geldi. ZENİT telefona taşındı; gatitles, Klima Kontrol, Instalerry ve Pardux da yenilendi.</p></div></div>
       <div class="j-item"><span class="j-dot"></span><div class="j-card"><div class="j-chap">Bölüm 25 · 27 Kasım – 6 Aralık</div><h4>Üç Yeni Mod</h4><p>Skin Stealer'ın yanına üç Minecraft modu daha: Bill Cipher'ın kızıl gökyüzüyle Weirdmageddon, yedi Stand'lı JoJo: Stand Legacy ve ışığı büken karadelikleriyle Singularity.</p></div></div>
       <div class="j-item"><span class="j-dot"></span><div class="j-card"><div class="j-chap">Bölüm 26 · 8 Aralık</div><h4>Stand Düellosu</h4><p>JoJo: Stand Legacy'ye sekizinci Stand Wonder of U ve oyuncular arası Stand düellosu geldi: ikiniz de Stand'ınızı seçersiniz, üç raunt alan kazanır.</p></div></div>
-      <div class="j-item"><span class="j-dot"></span><div class="j-card"><div class="j-chap">Bölüm 27 · 9–15 Aralık — Şimdi</div><h4>JoJo 2.0</h4><p>Bir haftada JoJo'ya sekiz sürüm: her Stand'a sinematik bir ulti, karşı saldırılar ve sekiz karakter görünümü. Instalerry'ye sinematik ortam ışığı, Skin Stealer'a 26 kıyafetlik ekipman dolabı geldi. Ve hikâye devam ediyor…</p></div></div>
+      <div class="j-item"><span class="j-dot"></span><div class="j-card"><div class="j-chap">Bölüm 27 · 9–15 Aralık</div><h4>JoJo 2.0</h4><p>Bir haftada JoJo'ya sekiz sürüm: her Stand'a sinematik bir ulti, karşı saldırılar ve sekiz karakter görünümü. Instalerry'ye sinematik ortam ışığı, Skin Stealer'a 26 kıyafetlik ekipman dolabı geldi.</p></div></div>
+      <div class="j-item"><span class="j-dot"></span><div class="j-card"><div class="j-chap">Bölüm 28 · 15–19 Aralık — Şimdi</div><h4>Stand'lar Ete Kemiğe Büründü</h4><p>JoJo'da altı Stand yüksek detaylı 3D modellere kavuştu, karakterler daha doğal hareket ediyor. Instalerry camdan yeni simgesini aldı, site de emir-yalcin.github.io adresine taşındı. Ve hikâye devam ediyor…</p></div></div>
     </div>
   </section>
 
@@ -1243,14 +1244,14 @@ footer a{color:var(--fg)}
       </div>
       <div class="install" id="pl-instalerry">
         <h3>Instalerry'yi kur</h3>
-        <p>Telefonundaki videoları Reels gibi izlemeni sağlayan Android uygulaması. Galerin dikey bir akışa dönüşür: kaydırarak geç, çift dokunarak beğen, basılı tutarak 2x hızda izle. Albüm, süre ve sıralama filtreleri, gece ışığı ve karartma gibi göz koruma filtreleri var; basılı tutup aşağı kaydırınca 2x hız kilitlenir. Videonun renkleri ekran kenarlarına sinematik bir ortam ışığı olarak yansır; istemediğin videoları gizleyebilir, hassas ya da hızlı sarabilirsin.</p>
+        <p>Telefonundaki videoları Reels gibi izlemeni sağlayan Android uygulaması. Galerin dikey bir akışa dönüşür: kaydırarak geç, çift dokunarak beğen, basılı tutarak 2x hızda izle. Albüm, süre ve sıralama filtreleri, gece ışığı ve karartma gibi göz koruma filtreleri var; basılı tutup aşağı kaydırınca 2x hız kilitlenir. Videonun renkleri ekran kenarlarına sinematik bir ortam ışığı olarak yansır; istemediğin videoları gizleyebilir, hassas ya da hızlı sarabilirsin. Simgesi de yenilendi: gün batımının önünde camdan bir oynat düğmesi.</p>
         <div class="steps">
           <div class="step"><b>01</b><h4>APK'yı kur</h4><p><code>Instalerry.apk</code> dosyasını telefona indir ve kur.</p></div>
           <div class="step"><b>02</b><h4>İzin ver</h4><p>Videolarını gösterebilmesi için galeri iznini ver; istersen yalnızca seçtiğin albümleri paylaş.</p></div>
           <div class="step"><b>03</b><h4>Kaydır</h4><p>Albüm seç, karıştır ya da beğendiklerini ayrı bir listede topla.</p></div>
         </div>
-        <div class="install-actions"><a class="btn solid" href="projeler/instalerry/Instalerry.apk" download data-cursor="link"><span>Instalerry.apk indir · 2,3 MB</span></a>
-        <a class="btn" href="https://github.com/emir-yalcin/emir-yalcin.github.io/releases/tag/instalerry-v1.6.1" target="_blank" rel="noopener" data-cursor="link"><span>Sürüm sayfası ↗</span></a></div>
+        <div class="install-actions"><a class="btn solid" href="projeler/instalerry/Instalerry.apk" download data-cursor="link"><span>Instalerry.apk indir · 2,6 MB</span></a>
+        <a class="btn" href="https://github.com/emir-yalcin/emir-yalcin.github.io/releases/tag/instalerry-v1.7.0" target="_blank" rel="noopener" data-cursor="link"><span>Sürüm sayfası ↗</span></a></div>
         <p class="install-note">Android · Kotlin + Jetpack Compose · Media3 ExoPlayer · İnternet gerekmez, videolar telefondan çıkmaz.</p>
       </div>
       <div class="install" id="pl-weird">
@@ -1268,16 +1269,16 @@ footer a{color:var(--fg)}
       </div>
       <div class="install" id="pl-jojo">
         <h3>JoJo: Stand Legacy'yi kur</h3>
-        <p>JoJo's Bizarre Adventure Stand'larını Minecraft'a getiren hayran modu. Stand Oku'yla kendini sapla ve bir Stand uyandır: The World ile zamanı durdur, King Crimson ile zamanı atla, Made in Heaven ile evreni hızlandır. Stand'lar DİSK'lere çıkarılıp başkasına verilebilir, Rokakaka meyvesiyle kaybedilir. <code>/duel</code> ile bir oyuncuyu Stand düellosuna çağır: ikiniz de Stand'ınızı seçer, üç raunt alan kazanır. Her Stand'ın sinematik bir ultisi ve karşı saldırısı var; girişte "Bugün kimsin?" menüsünden DIO, Kira, Diavolo, Pucci ya da Valentine gibi sekiz karakterden birinin görünümünü seçebilirsin (<code>/jojoskin</code>).</p>
+        <p>JoJo's Bizarre Adventure Stand'larını Minecraft'a getiren hayran modu. Stand Oku'yla kendini sapla ve bir Stand uyandır: The World ile zamanı durdur, King Crimson ile zamanı atla, Made in Heaven ile evreni hızlandır. Stand'lar DİSK'lere çıkarılıp başkasına verilebilir, Rokakaka meyvesiyle kaybedilir. <code>/duel</code> ile bir oyuncuyu Stand düellosuna çağır: ikiniz de Stand'ınızı seçer, üç raunt alan kazanır. Her Stand'ın sinematik bir ultisi ve karşı saldırısı var; girişte "Bugün kimsin?" menüsünden DIO, Kira, Diavolo, Pucci ya da Valentine gibi sekiz karakterden birinin görünümünü seçebilirsin (<code>/jojoskin</code>). The World, THE WORLD, King Crimson, Killer Queen, D4C ve Wonder of U artık yüksek detaylı 3D modellerle çıkıyor; karakterler dirsekleri ve dizleriyle doğal yürüyor, poz tuşunda yepyeni pozlar var.</p>
         <div class="steps">
           <div class="step"><b>01</b><h4>Forge'u kur</h4><p>Minecraft <code>1.20.1</code> için Forge 47 veya üstünü kur.</p></div>
-          <div class="step"><b>02</b><h4>Modu ekle</h4><p><code>jojomod-2.7.0.jar</code> dosyasını <code>.minecraft/mods</code> klasörüne koy.</p></div>
+          <div class="step"><b>02</b><h4>Modu ekle</h4><p><code>jojomod-2.9.2.jar</code> dosyasını <code>.minecraft/mods</code> klasörüne koy.</p></div>
           <div class="step"><b>03</b><h4>G ile çağır</h4><p>Stand Oku'nu kullan; G ile Stand'ını çağır, Z ile yumruk yağmuru, X C V B H ile yetenekler, R ile ulti.</p></div>
         </div>
         <div class="cmds"><span>The World</span><span>THE WORLD (Alternatif Dünya)</span><span>Made in Heaven</span><span>King Crimson</span><span>Killer Queen</span><span>D4C</span><span>Mandom</span><span>Wonder of U</span></div>
-        <div class="install-actions"><a class="btn solid" href="projeler/jojo/jojomod-2.7.0.jar" download data-cursor="link"><span>.jar indir · 9,4 MB</span></a>
-        <a class="btn" href="https://github.com/emir-yalcin/emir-yalcin.github.io/releases/tag/jojo-v2.7.0" target="_blank" rel="noopener" data-cursor="link"><span>Sürüm sayfası ↗</span></a></div>
-        <p class="install-note">Minecraft 1.20.1 · Forge 47+ · Resmi olmayan bir hayran modu. Çok oyunculu sunucularda hem sunucuda hem oyuncularda kurulu olmalı.</p>
+        <div class="install-actions"><a class="btn solid" href="projeler/jojo/jojomod-2.9.2.jar" download data-cursor="link"><span>.jar indir · 19,7 MB</span></a>
+        <a class="btn" href="https://github.com/emir-yalcin/emir-yalcin.github.io/releases/tag/jojo-v2.9.2" target="_blank" rel="noopener" data-cursor="link"><span>Sürüm sayfası ↗</span></a></div>
+        <p class="install-note">Minecraft 1.20.1 · Forge 47+ · Resmi olmayan bir hayran modu. Çok oyunculu sunucularda hem sunucuda hem oyuncularda kurulu olmalı. Stand modelleri: Cyrone, El_Director ve OneShyGuy (Sketchfab, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), mod için uyarlandı.</p>
       </div>
       <div class="install" id="pl-singularity">
         <h3>Singularity'yi kur</h3>
@@ -1330,7 +1331,7 @@ const EMAIL = 'yalcinemir234@gmail.com';
    PROJECT DATA — files live in ./projeler so the folder works anywhere
    ====================================================== */
 const PROJECTS = [
-  { title:'Skin Stealer', accent:'#5fd35f', plat:'Java · Minecraft', feats:['Kılık değiştiren yaratık','On üç kabus ve dört gizli son','Görevli Backrooms seviyeleri'], cat:'Minecraft Forge Modu', ver:'v8.4.0', draw:'mc', mod:true, isNew:true,
+  { title:'Skin Stealer', accent:'#5fd35f', plat:'Java · Minecraft', feats:['Kılık değiştiren yaratık','On üç kabus ve dört gizli son','Görevli Backrooms seviyeleri'], cat:'Minecraft Forge Modu', ver:'v8.4.0', draw:'mc', mod:true,
     desc:'Escape the Backrooms\'taki Deri Hırsızı\'ndan ilham alan korku modu. Öldürdüğü oyuncunun kılığına giren bir yaratık, akıl sağlığı sistemi, on üç kabus, bir final savaşı, görevli Backrooms seviyeleri ve dört gizli son.',
     chips:['Java','Forge 1.20.1','Minecraft'], file:'projeler/skin-stealer/skinstealer-8.4.0.jar' },
   { title:'ZENİT', accent:'#3ef6ff', plat:'PC · Mobil', feats:['Duvar koşusu ve kayma','Sekiz bölüm, hayalet koşu','Telefonda dokunmatik kontrol'], cat:'3D Parkur Oyunu', ver:'Sürüm 2', draw:'zenit',
@@ -1342,9 +1343,9 @@ const PROJECTS = [
   { title:'Weirdmageddon', accent:'#ffd23f', plat:'Java · Minecraft', feats:['Ayinle başlayan hikâye','Yedi dalga ve Korku Piramidi','Üç aşamalı Bill savaşı'], cat:'Minecraft Forge Modu', ver:'v1.1.0', draw:'weird', mod:true, panel:'pl-weird',
     desc:'Esrarengiz Kasaba için hikâyeli bir hayran modu: ormandaki heykelin başında ayini oku, Bill Cipher\'la sözleşmeyi imzala ve kızıl gökte açılan yarığın altında Weirdmageddon\'dan sağ çık.',
     chips:['Java','Forge 1.20.1','Minecraft'], file:'projeler/weirdmageddon/weirdmageddon-1.1.0.jar' },
-  { title:'JoJo: Stand Legacy', accent:'#c86bff', plat:'Java · Minecraft', feats:['Sekiz Stand ve sinematik ultiler','Zamanı durdur, atla, hızlandır','Oyuncular arası Stand düellosu'], cat:'Minecraft Forge Modu', ver:'v2.7.0', draw:'jojo', mod:true, panel:'pl-jojo', isNew:true,
-    desc:'JoJo\'s Bizarre Adventure Stand\'ları Minecraft\'ta: The World ile zamanı durdur, King Crimson ile atla, Made in Heaven ile evreni hızlandır. Killer Queen, D4C, Mandom ve Wonder of U da var. Her Stand\'ın sinematik bir ultisi var; sekiz JoJo karakterinin görünümüyle oyna ve arkadaşınla Stand düellosuna gir.',
-    chips:['Java','Forge 1.20.1','Minecraft'], file:'projeler/jojo/jojomod-2.7.0.jar' },
+  { title:'JoJo: Stand Legacy', accent:'#c86bff', plat:'Java · Minecraft', feats:['Sekiz Stand, yeni 3D modeller','Zamanı durdur, atla, hızlandır','Oyuncular arası Stand düellosu'], cat:'Minecraft Forge Modu', ver:'v2.9.2', draw:'jojo', mod:true, panel:'pl-jojo', isNew:true,
+    desc:'JoJo\'s Bizarre Adventure Stand\'ları Minecraft\'ta: The World ile zamanı durdur, King Crimson ile atla, Made in Heaven ile evreni hızlandır. Killer Queen, D4C, Mandom ve Wonder of U da var. Altı Stand\'ın yüksek detaylı yeni 3D modeli, her Stand\'ın sinematik bir ultisi var; sekiz JoJo karakterinin görünümüyle oyna ve arkadaşınla Stand düellosuna gir.',
+    chips:['Java','Forge 1.20.1','Minecraft'], file:'projeler/jojo/jojomod-2.9.2.jar' },
   { title:'Singularity', accent:'#ffb15a', plat:'Java · Minecraft', feats:['Kütleçekimsel mercek','Gargantua yığılma diski','Kuasar, Akdelik, solucan deliği'], cat:'Minecraft Forge Modu', ver:'v1.3.0', draw:'singularity', mod:true, panel:'pl-singularity',
     desc:'Minecraft\'ta gerçekçi karadelikler: ışığı büken kütleçekimsel mercek, Gargantua tarzı yığılma diski ve blokları, bulutları içine çeken girdap. Kuasar, magnetar, akdelik, pulsar ve solucan deliği gibi kozmik cisimler.',
     chips:['Java','Forge 1.20.1','GLSL'], file:'projeler/singularity/singularity-forge-1.20.1-1.3.0.jar' },
@@ -1357,7 +1358,7 @@ const PROJECTS = [
   { title:'Klima Kontrol', accent:'#5ad1ff', plat:'Android', feats:['Mitsubishi IR protokolü','ESP8266 Wi-Fi köprüsü','Haftalık program'], cat:'Akıllı Ev · Android', ver:'v4.1', draw:'klima', app:true, panel:'pl-klima', dlName:'APK indir',
     desc:'Mitsubishi Electric MSZ-AP25VG klima için Android kumanda. Bütün modlar, panjurlar, konfor senaryoları ve haftalık program, dört renk temasıyla; telefonun IR vericisiyle ya da kendi yazdığım ESP8266 Wi-Fi köprüsüyle çalışır.',
     chips:['Kotlin','Compose','ESP8266'], file:'projeler/klima-kontrol/Klima-Kontrol-v4.1.apk' },
-  { title:'Instalerry', accent:'#ff5a8a', plat:'Android', feats:['Galerin Reels gibi','Sinematik ortam ışığı','Göz koruma filtreleri'], cat:'Video Oynatıcı · Android', ver:'1.6.1', draw:'instalerry', app:true, panel:'pl-instalerry', dlName:'APK indir', isNew:true,
+  { title:'Instalerry', accent:'#ff5a8a', plat:'Android', feats:['Galerin Reels gibi','Sinematik ortam ışığı','Göz koruma filtreleri'], cat:'Video Oynatıcı · Android', ver:'1.7.0', draw:'instalerry', app:true, panel:'pl-instalerry', dlName:'APK indir', isNew:true,
     desc:'Telefonundaki videoları Reels gibi dikey bir akışta izle: kaydırarak geç, çift dokunarak beğen, basılı tutarak 2x hızda izle. Videonun renklerini kenarlara yansıtan sinematik ortam ışığı, liquid glass arayüz, göz koruma filtreleri ve albüm filtreleri; internet gerekmez.',
     chips:['Kotlin','Compose','Media3'], file:'projeler/instalerry/Instalerry.apk' },
   { title:'Pardux', accent:'#c8ff4d', plat:'Windows', feats:['Dinamik ada','"Hey Pardux" sesli komut','Çevrimdışı ses tanıma'], cat:'Masaüstü Asistanı', ver:'1.1', draw:'pardux', app:true,
@@ -1490,9 +1491,13 @@ const LOG = [
   ['12 Ara', ['JoJo — 2.3.0, 2.4.0, 2.5.0', 'Instalerry — 1.3.0, 1.3.1, 1.4.0']],
   ['13 Ara', ['JoJo — 2.6.0', 'Instalerry — 1.5.0, 1.5.1, 1.6.0, 1.6.1']],
   ['14 Ara', ['JoJo — 2.7.0']],
-  ['15 Ara', ['Kişisel site — Update 33']]
+  ['15 Ara', ['JoJo — 2.8.0', 'Kişisel site — Update 33']],
+  ['16 Ara', ['JoJo — 2.9.0, 2.9.1']],
+  ['17 Ara', []],
+  ['18 Ara', ['JoJo — 2.9.2']],
+  ['19 Ara', ['Instalerry — 1.7.0', 'Kişisel site — Update 34']]
 ];
-const LOG_COUNTS = [1, 7, 0, 2, 9, 4, 0, 4, 1, 0, 2, 4, 4, 5, 10, 0, 0, 0, 0, 0, 3, 1, 6, 5, 4, 6, 1, 6, 1, 2, 2, 3, 0, 6, 4, 1, 3, 6, 3, 3, 0, 0, 2, 2, 3, 2, 5, 0, 0, 0, 1, 2, 5, 5, 0, 3, 1, 1, 2, 6, 5, 1, 1];
+const LOG_COUNTS = [1, 7, 0, 2, 9, 4, 0, 4, 1, 0, 2, 4, 4, 5, 10, 0, 0, 0, 0, 0, 3, 1, 6, 5, 4, 6, 1, 6, 1, 2, 2, 3, 0, 6, 4, 1, 3, 6, 3, 3, 0, 0, 2, 2, 3, 2, 5, 0, 0, 0, 1, 2, 5, 5, 0, 3, 1, 1, 2, 6, 5, 1, 2, 2, 0, 1, 2];
 const logChart = $('#logChart'), logDays = $('#logDays');
 const maxC = Math.max(...LOG_COUNTS);
 LOG.forEach(([day, items], i) => {
