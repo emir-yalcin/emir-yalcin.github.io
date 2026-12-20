@@ -20,7 +20,7 @@ Merhaba, ben Emir. Tarayıcıda çalışan oyunlar ve simülasyonlar, Minecraft 
 
 En çok **atmosferle** uğraşmayı seviyorum. Işık, ses ve mekân tasarımıyla oyuncuya bir his yaşatmaya çalışıyorum. Bir projeyi yayınlamak benim için işin başlangıcı; Backrooms oyunum 16 güncelleme aldı. Projelerimin hepsi **Türkçe**, arayüzden eşya isimlerine kadar.
 
-Bu depo kişisel sitemi ve projelerimin en güncel hallerini barındırıyor. Bu portfolyodaki her şey 14 Ekim ile 19 Aralık 2026 arasında, 67 günde 172 sürüm olarak yayınlandı.
+Bu depo kişisel sitemi ve projelerimin en güncel hallerini barındırıyor. Bu portfolyodaki her şey 14 Ekim ile 19 Aralık 2026 arasında, 67 günde 173 sürüm olarak yayınlandı.
 
 ### Projeler
 
@@ -64,7 +64,7 @@ Bu depo kişisel sitemi ve projelerimin en güncel hallerini barındırıyor. Bu
 
 ### Nasıl oynanır / indirilir?
 
-- **Oynamak için:** [emir-yalcin.github.io](https://emir-yalcin.github.io/) adresini aç ve bir karta tıkla. Tarayıcı oyunları kurulum olmadan doğrudan sitede açılır.
+- **Oynamak için:** [emir-yalcin.github.io](https://emir-yalcin.github.io/) adresini aç ve bir karta tıkla: ekran görüntüleri, ayrıntılar ve **Oyna** düğmesi orada. Tarayıcı oyunları kurulum olmadan doğrudan sitede açılır.
 - **İndirmek için:** sağdaki **[Releases](https://github.com/emir-yalcin/emir-yalcin.github.io/releases)** kısmına bak. Her projenin en güncel sürümü ve kurulum adımları orada.
 - **Skin Stealer kurulumu:** Minecraft 1.20.1 için Forge'u kur, `.jar` dosyasını `.minecraft/mods` klasörüne koy ve Forge profiliyle oyunu başlat.
 - **Android uygulamaları:** `.apk` dosyasını telefona indirip kur; bilinmeyen kaynaklardan yüklemeye izin vermen gerekebilir.
@@ -87,7 +87,7 @@ Hi, I'm Emir. I build browser games and simulations, Minecraft mods and desktop 
 
 What I enjoy most is **atmosphere**: using light, sound and level design to make the player feel something. For me, releasing a project is only the beginning; my Backrooms game has had 16 updates. All of my projects are in **Turkish**, from the interface to the item names.
 
-This repository hosts my personal website and the latest version of each project. Everything in this portfolio was released between October 14 and December 19, 2026: 172 releases in 67 days.
+This repository hosts my personal website and the latest version of each project. Everything in this portfolio was released between October 14 and December 19, 2026: 173 releases in 67 days.
 
 ### Projects
 
@@ -112,7 +112,7 @@ This repository hosts my personal website and the latest version of each project
 | **Portal Silahı: Çoklu Evren** | 3D multiverse exploration game with 35 universes and online play | PC · Mobile |
 
 - **Skin Stealer:** A horror mod inspired by the Skin Stealer from Escape the Backrooms. A creature that disguises itself as the players it kills, a sanity system, thirteen nightmares, a final fight against the Lord of Nightmares, Backrooms levels with puzzle quests (Level Fun+, The Hub tunnel of doors, a darkened suburb, a library, a chain of dreams and more) and four secret endings, plus the Frutiger Aero and Playland levels and a 26-outfit M.E.G. wardrobe.
-- **ZENİT:** A first-person parkour game about keeping your flow: wall runs, wall jumps, slides and ledge climbs. Eight levels, hidden crystals, medals, a ghost of your best run and online races for up to 8 friends. Telefonda dokunmatik kontrollerle de oynanır. Also playable on phones with touch controls.
+- **ZENİT:** A first-person parkour game about keeping your flow: wall runs, wall jumps, slides and ledge climbs. Eight levels, hidden crystals, medals, a ghost of your best run and online races for up to 8 friends. Also playable on phones with touch controls.
 - **Superliminal:** Grab any block or prop; it grows when you look far away and shrinks when you look close. Stand on it, stack it, build bridges or pin it in mid-air.
 - **Weirdmageddon:** Chant the ritual at the statue in the woods, shake hands with Bill Cipher and survive seven waves under a torn red sky, the Fearamid and a three-phase boss fight.
 - **JoJo: Stand Legacy:** Stands like The World, Made in Heaven, King Crimson, Killer Queen, D4C, Mandom and Wonder of U; stop, skip or accelerate time, or duel a friend. Six Stands use high-detail 3D models (by Cyrone, El_Director and OneShyGuy, CC BY 4.0; adapted for the mod).
@@ -131,7 +131,7 @@ This repository hosts my personal website and the latest version of each project
 
 ### How to play / download
 
-- **To play:** open [emir-yalcin.github.io](https://emir-yalcin.github.io/) and click a card. Browser games open right on the site, nothing to install.
+- **To play:** open [emir-yalcin.github.io](https://emir-yalcin.github.io/) and click a card for screenshots, details and the **Oyna** (Play) button. Browser games open right on the site, nothing to install.
 - **To download:** check **[Releases](https://github.com/emir-yalcin/emir-yalcin.github.io/releases)** on the right. Each project's latest build and setup steps are there.
 - **Installing Skin Stealer:** install Forge for Minecraft 1.20.1, put the `.jar` file in your `.minecraft/mods` folder and start the game with the Forge profile.
 - **Android apps:** download the `.apk` to your phone and install it; you may need to allow installs from unknown sources.

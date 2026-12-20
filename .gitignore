@@ -17,3 +17,8 @@ projeler/jojo/jojomod-1.7.0.jar
 projeler/skin-stealer/skinstealer-8.3.0.jar
 projeler/jojo/jojomod-1.9.0.jar
 projeler/jojo/jojomod-2.7.0.jar
+# Taken off the site, kept on disk only
+projeler/legacy-city/
+projeler/tocket-lig/
+projeler/ss/legacy-city-*
+projeler/ss/tocket-lig-*

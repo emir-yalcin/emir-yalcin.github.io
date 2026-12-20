@@ -400,7 +400,7 @@ html.player-lock,html.player-lock body{overflow:hidden}
 .player-load span::before{content:"";width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.1);border-top-color:#ff5b2e;animation:spin .8s linear infinite}
 .install{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:clamp(24px,5vw,70px);background:radial-gradient(circle at 80% 0%,rgba(200,255,77,.08),transparent 50%),var(--bg);color:var(--fg);display:none}
 .install.show{display:block}
-.install h3{font:800 clamp(32px,5vw,70px)/.95 var(--display);letter-spacing:-.04em;text-transform:uppercase;max-width:14ch}
+.install h3{font:800 clamp(32px,5vw,70px)/1.04 var(--display);letter-spacing:-.04em;text-transform:uppercase;max-width:14ch}
 .install > p{color:var(--text2);max-width:56ch;margin-top:18px;font-size:17px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
 .step{border:1px solid var(--line);border-radius:18px;padding:26px;background:var(--tint)}
@@ -428,6 +428,45 @@ html.player-lock,html.player-lock body{overflow:hidden}
 .mp-group li{position:relative;padding-left:18px;color:var(--text2);font-size:15px;line-height:1.55}
 .mp-group li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:1px;background:var(--mute)}
 .mp-group li b{color:var(--fg);font-weight:600}
+
+/* detail panel: gallery, controls and the screenshot viewer */
+.install .install-actions{margin-top:28px}
+.install > .mp-k{display:block;font:400 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:14px}
+#plGame > p + p{margin-top:12px}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:40px 0 44px}
+.shot{position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0b0b11;border:1px solid var(--line);text-align:left}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}
+.shots.fit .shot{background:#2f4370}
+.shots.fit .shot img{object-fit:contain}
+.shot:hover img,.shot:focus-visible img{transform:scale(1.04)}
+.shot span{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 11px;font:500 13px/1.3 var(--body);color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.78))}
+.shot:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.mod-panel .shots{margin:30px 0 8px}
+.dt-groups{margin-top:8px}
+.dt-k{font:600 19px/1.2 var(--display);letter-spacing:-.01em;margin:8px 0 14px}
+.dt-k + .steps{margin:0 0 30px}
+.dt-keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 28px;margin-bottom:30px}
+.dt-keys div{display:flex;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.dt-keys dt{font:500 12px/1.3 var(--mono);color:var(--fg);white-space:nowrap;padding:5px 9px;border-radius:7px;background:var(--tint2);border:1px solid var(--line)}
+.dt-keys dd{color:var(--text2);font-size:14px}
+.install li code,.install .mp-group code{font:400 13px var(--mono);background:var(--tint2);padding:2px 6px;border-radius:6px;color:var(--fg)}
+.lightbox{position:absolute;inset:0;z-index:5;display:none;place-items:center;padding:64px clamp(14px,6vw,90px) 70px;background:rgba(5,5,9,.93)}
+.lightbox.open{display:grid}
+.lightbox img{max-width:100%;max-height:100%;min-height:0;object-fit:contain;border-radius:10px;width:min(100%,1280px)}
+.lb-cap{position:absolute;left:0;right:0;bottom:24px;text-align:center;color:#fff;font-size:15px;padding:0 20px}
+.lb-cap b{font:400 12px var(--mono);color:#a9a7b5;margin-right:8px}
+.lightbox button{position:absolute;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:20px;display:grid;place-items:center;transition:background .3s}
+.lightbox button:hover{background:rgba(255,255,255,.28)}
+#lbClose{top:14px;right:14px}#lbPrev{left:14px;top:calc(50% - 23px)}#lbNext{right:14px;top:calc(50% - 23px)}
+@media (max-width:760px){
+  .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:28px calc(-1*clamp(24px,5vw,70px)) 32px;padding:0 clamp(24px,5vw,70px);scrollbar-width:none}
+  .shots::-webkit-scrollbar{display:none}
+  .shot{flex:0 0 84%;scroll-snap-align:center}
+  .dt-keys{grid-template-columns:1fr}
+  .lightbox{padding:60px 10px 80px}
+  #lbPrev{left:calc(50% - 60px);top:auto;bottom:64px}#lbNext{right:calc(50% - 60px);top:auto;bottom:64px}
+  .lb-cap{bottom:22px;font-size:14px}
+}
 
 /* ---------- settings drawer ---------- */
 .settings{position:fixed;inset:0;z-index:140;pointer-events:none;visibility:hidden}
@@ -582,95 +621,8 @@ html.nocursor a,html.nocursor button{cursor:pointer}
 /* ---------- footer ---------- */
 footer{border-top:1px solid var(--line);padding:28px var(--gut) calc(28px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;gap:16px 20px;font:400 12px/1.4 var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em;flex-wrap:wrap;background:var(--bg);transition:background .5s}
 footer button{text-transform:uppercase;letter-spacing:.06em;font:inherit;color:var(--fg)}
-footer kbd{font:inherit;color:var(--acc3-ink)}
 footer a{color:var(--fg)}
-@media (max-width:860px){footer{flex-direction:column;align-items:flex-start;padding-right:90px}footer .egg{display:none}}
-
-/* ---------- easter egg: VHS ---------- */
-.vhs{position:fixed;inset:0;z-index:120;pointer-events:none;opacity:0;transition:opacity .3s;mix-blend-mode:multiply;
-  background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 2px,transparent 2px 4px),#d8c46a}
-.vhs-on .vhs{opacity:1;animation:flick .12s steps(2) infinite}
-.vhs-on main{filter:sepia(.6) hue-rotate(10deg) contrast(1.2)}
-.vhs-rec{position:fixed;top:90px;right:var(--gut);z-index:121;font:500 20px/1 var(--mono);color:#fff;display:none;text-shadow:0 0 6px #000}
-.vhs-on .vhs-rec{display:block}
-@keyframes flick{50%{opacity:.85}}
-
-/* ---------- easter egg: Frutiger Aero (type "frutiger") ---------- */
-:root[data-theme="frutiger"]{
-  --bg:#d9f1ff;
-  --bg2:#c3e8ff;
-  --surface:rgba(255,255,255,.62);
-  --surface2:rgba(255,255,255,.88);
-  --fg:#06365a;
-  --on-fg:#ffffff;
-  --text2:#1f5578;
-  --mute:#4a7fa3;
-  --line:rgba(255,255,255,.8);
-  --line2:rgba(6,54,90,.3);
-  --tint:rgba(255,255,255,.45);
-  --tint2:rgba(255,255,255,.7);
-  --acc:#0a9cf0;
-  --acc2:#36b52a;
-  --acc3:#7be04a;
-  --acc3-ink:#2e8f1c;
-  --on-acc:#fff;
-  --glow-a:rgba(255,255,255,.55);
-  --glow-b:rgba(120,220,255,.25);
-  --vig:rgba(0,90,160,.12);
-  --overlay:rgba(210,240,255,.9);
-  --band:rgba(255,255,255,.55);
-  --grain-op:0;
-  --shadow:0 30px 80px rgba(0,80,140,.25);
-  color-scheme:light;
-}
-:root[data-theme="frutiger"] body{background:linear-gradient(180deg,#3cb2ff 0%,#a8e2ff 28%,#e6f8ff 58%,#cdf5ad 84%,#7fd451 100%) fixed}
-:root[data-theme="frutiger"] .trait,:root[data-theme="frutiger"] .pill{box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 14px 40px rgba(0,90,160,.16)}
-:root[data-theme="frutiger"] .trait::after{content:"";position:absolute;left:0;right:0;top:0;height:46%;pointer-events:none;border-radius:24px 24px 60% 60%/24px 24px 22px 22px;
-  background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.08))}
-:root[data-theme="frutiger"] .btn.solid,:root[data-theme="frutiger"] .cta{background:linear-gradient(180deg,#8fdcff 0%,#29b0ff 48%,#0a8ee0 52%,#3fc0ff 100%);border-color:#0a7fc4;color:#fff;
-  text-shadow:0 1px 1px rgba(0,60,110,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 22px rgba(10,156,240,.35)}
-:root[data-theme="frutiger"] .btn:not(.solid){background:linear-gradient(180deg,#fff,#e4f4ff 50%,#d2ecff 51%,#f2faff);border-color:rgba(10,120,200,.35);box-shadow:inset 0 1px 0 #fff}
-:root[data-theme="frutiger"] .hero-name .row:nth-child(2) .c{background-image:linear-gradient(100deg,#0a9cf0,#4cd1ff 45%,#36b52a)}
-:root[data-theme="frutiger"] .card-vis,:root[data-theme="frutiger"] .portrait{box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
-.aero-fx{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .8s}
-:root[data-theme="frutiger"] .aero-fx{opacity:1}
-.aero-fx i{position:absolute;bottom:-90px;border-radius:50%;border:1px solid rgba(255,255,255,.85);
-  background:radial-gradient(circle at 30% 28%,#fff 0 9%,rgba(255,255,255,.4) 22%,rgba(170,230,255,.12) 58%,rgba(110,200,255,.45) 100%);animation:bubble linear infinite;animation-play-state:paused}
-:root[data-theme="frutiger"] .aero-fx i{animation-play-state:running}
-@keyframes bubble{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(22px,-55vh,0)}100%{transform:translate3d(-10px,-115vh,0)}}
-.aero-badge{position:fixed;top:calc(80px + env(safe-area-inset-top));left:50%;z-index:60;transform:translate(-50%,calc(-100% - 140px));visibility:hidden;transition:transform .8s var(--ease),visibility 0s .8s;
-  display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:100px;font:600 13px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#fff;white-space:nowrap;
-  background:linear-gradient(180deg,#8fdcff 0%,#29b0ff 48%,#0a8ee0 52%,#3fc0ff 100%);border:1px solid #0a7fc4;text-shadow:0 1px 1px rgba(0,60,110,.45);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 30px rgba(10,156,240,.4)}
-.aero-badge b{min-width:2ch;text-align:center;padding:4px 6px;border-radius:100px;background:rgba(255,255,255,.3)}
-:root[data-theme="frutiger"] .aero-badge{transform:translate(-50%,0);visibility:visible;transition:transform .8s var(--ease),visibility 0s}
-/* top bar as a glossy Aero glass strip: the difference blend that keeps it legible on dark/light
-   turns it orange on the blue sky, so Frutiger gets real colours instead */
-:root[data-theme="frutiger"] .nav{mix-blend-mode:normal;color:#06365a;
-  background:linear-gradient(180deg,rgba(255,255,255,.82) 0%,rgba(226,245,255,.62) 50%,rgba(196,233,255,.5) 51%,rgba(222,244,255,.66) 100%);
-  border-bottom:1px solid rgba(255,255,255,.95);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
-  box-shadow:inset 0 1px 0 #fff,0 8px 28px rgba(0,90,160,.18)}
-:root[data-theme="frutiger"] .logo{color:#06365a;text-shadow:0 1px 0 rgba(255,255,255,.9)}
-:root[data-theme="frutiger"] .logo i{background:radial-gradient(circle at 35% 30%,#fff 0 18%,#4cd1ff 45%,#0a8ee0);box-shadow:0 0 8px rgba(10,156,240,.6)}
-:root[data-theme="frutiger"] .nav ul a{color:#0b4a78;text-shadow:0 1px 0 rgba(255,255,255,.85);padding:8px 12px;border-radius:100px;transition:background .3s,box-shadow .3s,color .3s}
-:root[data-theme="frutiger"] .nav ul{gap:6px}
-:root[data-theme="frutiger"] .nav ul a::after{display:none}
-:root[data-theme="frutiger"] .nav ul a:hover,:root[data-theme="frutiger"] .nav ul a.active{color:#fff;text-shadow:0 1px 1px rgba(0,60,110,.45);
-  background:linear-gradient(180deg,#8fdcff 0%,#29b0ff 48%,#0a8ee0 52%,#3fc0ff 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 4px 12px rgba(10,156,240,.35)}
-:root[data-theme="frutiger"] .nav-time{color:#0b4a78;opacity:1}
-:root[data-theme="frutiger"] .gh,:root[data-theme="frutiger"] .theme-btn{color:#06365a;border-color:rgba(10,120,200,.35);
-  background:linear-gradient(180deg,#fff 0%,#eaf7ff 50%,#d4eeff 51%,#f2faff 100%);box-shadow:inset 0 1px 0 #fff,0 3px 10px rgba(0,90,160,.15)}
-:root[data-theme="frutiger"] .gh:hover,:root[data-theme="frutiger"] .theme-btn:hover{color:#fff;border-color:#0a7fc4;
-  background:linear-gradient(180deg,#8fdcff 0%,#29b0ff 48%,#0a8ee0 52%,#3fc0ff 100%)}
-:root[data-theme="frutiger"] .menu-btn span{background:#06365a}
-:root[data-theme="frutiger"] .hud{mix-blend-mode:normal;color:#06365a}
-:root[data-theme="frutiger"] .hud-track{background:rgba(6,54,90,.2)}
-:root[data-theme="frutiger"] .hud-fill{background:linear-gradient(90deg,#0a9cf0,#36b52a)}
-:root[data-theme="frutiger"] .mobile-menu{color:#06365a;background:linear-gradient(180deg,#5cc4ff 0%,#bfeaff 45%,#e9fbff 70%,#a6e77a 100%)}
-:root[data-theme="frutiger"] .mobile-menu > a{text-shadow:0 1px 0 rgba(255,255,255,.8)}
-:root[data-theme="frutiger"] .mobile-menu .mm-foot a,:root[data-theme="frutiger"] .mobile-menu .mm-foot button{border-color:rgba(10,120,200,.4);
-  background:linear-gradient(180deg,#fff 0%,#eaf7ff 50%,#d4eeff 51%,#f2faff 100%)}
-:root[data-theme="frutiger"] .aero-badge{top:calc(var(--nav-h) + 14px + env(safe-area-inset-top))}
+@media (max-width:860px){footer{flex-direction:column;align-items:flex-start;padding-right:90px}}
 
 /* ---------- touch / small screens ---------- */
 @media (max-width:860px){
@@ -695,10 +647,6 @@ footer a{color:var(--fg)}
 <div class="vignette" aria-hidden="true"></div>
 <div class="glow" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
-<div class="vhs" aria-hidden="true"></div>
-<div class="aero-fx" aria-hidden="true"></div>
-<div class="aero-badge" role="status" aria-live="polite">✦ Frutiger Aero modu <b id="aeroLeft">10</b></div>
-<div class="vhs-rec" aria-hidden="true">● REC &nbsp;SEVİYE 0</div>
 <div class="cursor" aria-hidden="true"><span>Oyna</span></div>
 <div class="cursor-dot" aria-hidden="true"></div>
 <div class="toast" role="status" aria-live="polite"></div>
@@ -912,7 +860,7 @@ footer a{color:var(--fg)}
     <div class="log-head">
       <div>
         <div class="eyebrow">Üretim Günlüğü — 03</div>
-        <h2 class="h2 split-lines">67 Gün, <em>172</em><br>Çıkış</h2>
+        <h2 class="h2 split-lines">67 Gün, <em>173</em><br>Çıkış</h2>
       </div>
       <p class="fade-up">Bu portfolyodaki her şey 14 Ekim – 19 Aralık arasında ortaya çıktı. Her çubuk bir gün; üzerine gel, o gün neyin yayınlandığını gör.</p>
     </div>
@@ -991,7 +939,8 @@ footer a{color:var(--fg)}
       <div class="j-item"><span class="j-dot"></span><div class="j-card"><div class="j-chap">Bölüm 25 · 27 Kasım – 6 Aralık</div><h4>Üç Yeni Mod</h4><p>Skin Stealer'ın yanına üç Minecraft modu daha: Bill Cipher'ın kızıl gökyüzüyle Weirdmageddon, yedi Stand'lı JoJo: Stand Legacy ve ışığı büken karadelikleriyle Singularity.</p></div></div>
       <div class="j-item"><span class="j-dot"></span><div class="j-card"><div class="j-chap">Bölüm 26 · 8 Aralık</div><h4>Stand Düellosu</h4><p>JoJo: Stand Legacy'ye sekizinci Stand Wonder of U ve oyuncular arası Stand düellosu geldi: ikiniz de Stand'ınızı seçersiniz, üç raunt alan kazanır.</p></div></div>
       <div class="j-item"><span class="j-dot"></span><div class="j-card"><div class="j-chap">Bölüm 27 · 9–15 Aralık</div><h4>JoJo 2.0</h4><p>Bir haftada JoJo'ya sekiz sürüm: her Stand'a sinematik bir ulti, karşı saldırılar ve sekiz karakter görünümü. Instalerry'ye sinematik ortam ışığı, Skin Stealer'a 26 kıyafetlik ekipman dolabı geldi.</p></div></div>
-      <div class="j-item"><span class="j-dot"></span><div class="j-card"><div class="j-chap">Bölüm 28 · 15–19 Aralık — Şimdi</div><h4>Stand'lar Ete Kemiğe Büründü</h4><p>JoJo'da altı Stand yüksek detaylı 3D modellere kavuştu, karakterler daha doğal hareket ediyor. Instalerry camdan yeni simgesini aldı, site de emir-yalcin.github.io adresine taşındı. Ve hikâye devam ediyor…</p></div></div>
+      <div class="j-item"><span class="j-dot"></span><div class="j-card"><div class="j-chap">Bölüm 28 · 15–19 Aralık</div><h4>Stand'lar Ete Kemiğe Büründü</h4><p>JoJo'da altı Stand yüksek detaylı 3D modellere kavuştu, karakterler daha doğal hareket ediyor. Instalerry camdan yeni simgesini aldı, site de emir-yalcin.github.io adresine taşındı.</p></div></div>
+      <div class="j-item"><span class="j-dot"></span><div class="j-card"><div class="j-chap">Bölüm 29 · 19 Aralık — Şimdi</div><h4>Kartların Arkası</h4><p>Artık her projenin kartında ayrıntılı bilgiler, çoğunda da büyütülebilen ekran görüntüleri var. Oyunlar tek dokunuşla yine doğrudan karttan açılıyor. Ve hikâye devam ediyor…</p></div></div>
     </div>
   </section>
 
@@ -1029,7 +978,6 @@ footer a{color:var(--fg)}
 
 <footer>
   <span>© 2026 Emir Yalçın — elle kodlandı</span>
-  <span class="egg">İpucu: klavyede <kbd>backrooms</kbd> ya da <kbd>frutiger</kbd> yaz</span>
   <a href="https://github.com/emir-yalcin" target="_blank" rel="noopener" data-cursor="link" style="color:var(--fg)">github.com/emir-yalcin ↗</a>
   <button id="toTop" data-cursor="link">Başa dön ↑</button>
 </footer>
@@ -1041,12 +989,14 @@ footer a{color:var(--fg)}
     <div class="player-bar">
       <div class="player-title"><i></i><span id="plTitle">—</span></div>
       <div class="player-actions">
+        <button class="btn" id="plInfo" data-cursor="link"><span>← Bilgiler</span></button>
         <button class="btn" id="plFull" data-cursor="link"><span>⛶ Tam ekran</span></button>
         <a class="btn hide-sm" id="plNew" target="_blank" rel="noopener" data-cursor="link"><span>Yeni sekme ↗</span></a>
         <a class="btn hide-sm" id="plDl" download data-cursor="link"><span>İndir ↓</span></a>
         <button class="btn solid" id="plClose" data-cursor="link" aria-label="Kapat"><span>✕ Kapat</span></button>
       </div>
     </div>
+    <div class="lightbox" id="lightbox" role="dialog" aria-label="Ekran görüntüsü"><img id="lbImg" alt=""><div class="lb-cap" id="lbCap"></div><button type="button" id="lbClose" data-cursor="link" aria-label="Görüntüyü kapat">✕</button><button type="button" id="lbPrev" data-cursor="link" aria-label="Önceki">‹</button><button type="button" id="lbNext" data-cursor="link" aria-label="Sonraki">›</button></div>
     <div class="player-stage" id="plStage">
       <div class="player-load" id="plLoad"><span>Dünya yükleniyor</span></div>
       <div class="install mod-panel" id="plInstall">
@@ -1293,6 +1243,7 @@ footer a{color:var(--fg)}
         <a class="btn" href="https://github.com/emir-yalcin/emir-yalcin.github.io/releases/tag/singularity-v1.3.0" target="_blank" rel="noopener" data-cursor="link"><span>Sürüm sayfası ↗</span></a></div>
         <p class="install-note">Minecraft 1.20.1 · Forge 47+ · Shader paketleriyle uyumlu.</p>
       </div>
+      <div class="install" id="plGame"></div>
       <div class="install" id="plApp">
         <h3>Pardux'u kur</h3>
         <p>Alt+Space ile açılan, Türkçe komut anlayan Windows asistanı. Ekranın üstünde dinamik ada olarak yaşar; müzik, hatırlatıcı, hava durumu, döviz, mesaj ve “Hey Pardux” sesli komutları. Ses tanıma ve sesli yanıt tamamen çevrimdışı çalışır.</p>
@@ -1343,7 +1294,7 @@ const PROJECTS = [
   { title:'Weirdmageddon', accent:'#ffd23f', plat:'Java · Minecraft', feats:['Ayinle başlayan hikâye','Yedi dalga ve Korku Piramidi','Üç aşamalı Bill savaşı'], cat:'Minecraft Forge Modu', ver:'v1.1.0', draw:'weird', mod:true, panel:'pl-weird',
     desc:'Esrarengiz Kasaba için hikâyeli bir hayran modu: ormandaki heykelin başında ayini oku, Bill Cipher\'la sözleşmeyi imzala ve kızıl gökte açılan yarığın altında Weirdmageddon\'dan sağ çık.',
     chips:['Java','Forge 1.20.1','Minecraft'], file:'projeler/weirdmageddon/weirdmageddon-1.1.0.jar' },
-  { title:'JoJo: Stand Legacy', accent:'#c86bff', plat:'Java · Minecraft', feats:['Sekiz Stand, yeni 3D modeller','Zamanı durdur, atla, hızlandır','Oyuncular arası Stand düellosu'], cat:'Minecraft Forge Modu', ver:'v2.9.2', draw:'jojo', mod:true, panel:'pl-jojo', isNew:true,
+  { title:'JoJo: Stand Legacy', accent:'#c86bff', plat:'Java · Minecraft', feats:['Sekiz Stand, yeni 3D modeller','Zamanı durdur, atla, hızlandır','Oyuncular arası Stand düellosu'], cat:'Minecraft Forge Modu', ver:'v2.9.2', draw:'jojo', mod:true, panel:'pl-jojo',
     desc:'JoJo\'s Bizarre Adventure Stand\'ları Minecraft\'ta: The World ile zamanı durdur, King Crimson ile atla, Made in Heaven ile evreni hızlandır. Killer Queen, D4C, Mandom ve Wonder of U da var. Altı Stand\'ın yüksek detaylı yeni 3D modeli, her Stand\'ın sinematik bir ultisi var; sekiz JoJo karakterinin görünümüyle oyna ve arkadaşınla Stand düellosuna gir.',
     chips:['Java','Forge 1.20.1','Minecraft'], file:'projeler/jojo/jojomod-2.9.2.jar' },
   { title:'Singularity', accent:'#ffb15a', plat:'Java · Minecraft', feats:['Kütleçekimsel mercek','Gargantua yığılma diski','Kuasar, Akdelik, solucan deliği'], cat:'Minecraft Forge Modu', ver:'v1.3.0', draw:'singularity', mod:true, panel:'pl-singularity',
@@ -1358,7 +1309,7 @@ const PROJECTS = [
   { title:'Klima Kontrol', accent:'#5ad1ff', plat:'Android', feats:['Mitsubishi IR protokolü','ESP8266 Wi-Fi köprüsü','Haftalık program'], cat:'Akıllı Ev · Android', ver:'v4.1', draw:'klima', app:true, panel:'pl-klima', dlName:'APK indir',
     desc:'Mitsubishi Electric MSZ-AP25VG klima için Android kumanda. Bütün modlar, panjurlar, konfor senaryoları ve haftalık program, dört renk temasıyla; telefonun IR vericisiyle ya da kendi yazdığım ESP8266 Wi-Fi köprüsüyle çalışır.',
     chips:['Kotlin','Compose','ESP8266'], file:'projeler/klima-kontrol/Klima-Kontrol-v4.1.apk' },
-  { title:'Instalerry', accent:'#ff5a8a', plat:'Android', feats:['Galerin Reels gibi','Sinematik ortam ışığı','Göz koruma filtreleri'], cat:'Video Oynatıcı · Android', ver:'1.7.0', draw:'instalerry', app:true, panel:'pl-instalerry', dlName:'APK indir', isNew:true,
+  { title:'Instalerry', accent:'#ff5a8a', plat:'Android', feats:['Galerin Reels gibi','Sinematik ortam ışığı','Göz koruma filtreleri'], cat:'Video Oynatıcı · Android', ver:'1.7.0', draw:'instalerry', app:true, panel:'pl-instalerry', dlName:'APK indir',
     desc:'Telefonundaki videoları Reels gibi dikey bir akışta izle: kaydırarak geç, çift dokunarak beğen, basılı tutarak 2x hızda izle. Videonun renklerini kenarlara yansıtan sinematik ortam ışığı, liquid glass arayüz, göz koruma filtreleri ve albüm filtreleri; internet gerekmez.',
     chips:['Kotlin','Compose','Media3'], file:'projeler/instalerry/Instalerry.apk' },
   { title:'Pardux', accent:'#c8ff4d', plat:'Windows', feats:['Dinamik ada','"Hey Pardux" sesli komut','Çevrimdışı ses tanıma'], cat:'Masaüstü Asistanı', ver:'1.1', draw:'pardux', app:true,
@@ -1385,12 +1336,110 @@ const PROJECTS = [
     chips:['Three.js','Çok oyunculu','Shader'], file:'projeler/portal-silahi.html' },
 ];
 
+/* ======================================================
+   PROJECT DETAILS: text, controls and screenshots for the detail panel.
+   Screenshots live in projeler/ss/<id>-<n>.jpg, in the order of the captions.
+   ====================================================== */
+const DETAILS = {
+  'Skin Stealer': { id:'skin-stealer', shots:['Level Fun\'a giden otoparkta Deri Hırsızı','Mahalle Bekçisi ve projektör gözü','M.E.G. malikanesinin bahçesi','Evlerde devriye gezen Wretch','Seviye 94, gündüz','26 kıyafetlik ekipman dolabı'] },
+  'ZENİT': { id:'zenit', rel:'zenit-v2', shots:['Neon Izgara: eğitim bölümü','Gün Batımı Çatıları','Gece Vardiyası ve lazerleri','Volkan Çekirdeği','Gökyüzü Adaları','Fırtına Kulesi: final'],
+    about:['ZENİT tek bir soru üzerine kurulu: hiç durmadan ne kadar uzağa gidebilirsin? Hızını koruduğun sürece daha uzağa zıplar, daha uzun duvar koşusu yaparsın; duraksadığın an akış bozulur.','Her bölümün kendi havası ve kendi tuzağı var: lazerler, pistonlar, kırılgan buz köprüleri, alev jetleri, rüzgâr akımları ve kaybolan platformlar.'],
+    groups:[
+      ['Bölümler',['<b>Neon Izgara:</b> temel hareketleri öğreten başlangıç','<b>Gün Batımı Çatıları:</b> şehrin üstünde altın saat','<b>Gece Vardiyası:</b> lazerler, pistonlar ve dönen kollar','<b>Buzul Zirvesi:</b> kaygan buz ve kırılgan köprüler','<b>Volkan Çekirdeği:</b> lav ve alev jetleri','<b>Gökyüzü Adaları:</b> rüzgâr akımları ve uçan adalar','<b>Kristal Mağara:</b> kaybolan platformlar ve lazer ağları','<b>Fırtına Kulesi:</b> rüzgâr, şimşek ve zirve']],
+      ['Tekrar oynatan şeyler',['Her bölümde altın, gümüş ve bronz madalya süreleri','Bölüm başına üç gizli kristal','En iyi koşunun hayaletiyle yarış','Oda koduyla 8 kişiye kadar gerçek zamanlı yarış']]],
+    keys:[['W A S D','Hareket'],['Boşluk','Zıpla, duvardan sek'],['C / sağ tık','Kay'],['Shift','Koş'],['R','Son checkpoint'],['Backspace','Baştan başla'],['Esc / P','Duraklat']] },
+  'Superliminal': { id:'superliminal', shots:['Küçükten deve: aynı odada farklı ölçekler','EXIT kemeri, satranç piyonu, zar ve küpler','Aynı piyonun üç boyu','Gün batımında rampa ve renkli küpler'],
+    groups:[
+      ['Nasıl çalışıyor?',['Tuttuğun nesnenin ekrandaki boyu hiç değişmez; arkasındaki yüzey ne kadar uzaksa bıraktığında o kadar büyür.','Nesneler gerçek çarpışma kutusuna sahip: üstüne çıkabilir, arkasına saklanabilir, yol yapabilirsin.','Nişan aldığın nesnenin adı ve ölçeği ekranda görünür.']],
+      ['Moda özel bloklar',['Perspektif Küpü, Camgöbeği ve Mercan küpleri','<b>Klonlama Küpü:</b> tuttuğunda kopyası çıkar','Perspektif Rampası ve Köprü Kalası','3:00 Çalar Saat, Satranç Piyonu, Zar, Trafik Konisi, EXIT Kemeri']],
+      ['Komutlar',['<code>/superliminal spawn</code> ile istediğin nesneyi istediğin ölçekte oluştur','<code>/superliminal clear</code> ile temizle']]] },
+  'Weirdmageddon': { id:'weirdmageddon', shots:['Ormandaki taş heykel ve çağırma çemberi','Weirdmageddon başlıyor: gökyüzü kızarıyor','Tuhaflaşan dünya','Gökte açılan yarık ve uçan kayalar','Bill Cipher konuşuyor','Pyronica ve Göz Yarasası'],
+    groups:[
+      ['Hikâye',['Doğduğun yerden 220 ile 380 blok uzakta, yosunlu bir açıklıkta Bill\'in taş heykeli seni bekler.','Günlük 3\'teki ayin sözlerini sırayla sohbete yaz. Yanlış söz ayini bozar.','Sözleşmeyi reddedebilirsin; Bill öfkelenir ama sonra yine çağırabilirsin.','Kabul edersen bayılırsın ve kızıl bir gökyüzüne uyanırsın. Yanında Ford\'un sandığı durur.']],
+      ['Yedi dalga',['Göz Yarasaları: bakışları seni taşa çevirir','Tuhaflık Dalgası: hayvanlar devleşir, köylüler taşlaşır','Henchmaniac\'lar: Teeth, 8-Ball, Keyhole, Pyronica, Paci-Fire, Kryptos, Hectorgon','Mini boss Xanthar','Yarığın altına yükselen Korku Piramidi']],
+      ['Final savaşı',['<b>1. aşama:</b> mavi ateş, göz lazeri ve üçgen dikenler','<b>2. aşama:</b> Bill kırmızıya döner; meteor yağar, yerçekimi ters döner','<b>3. aşama:</b> kendini kopyalar, şok dalgaları yayar','Kuantum Destabilizatör Bill\'e normal silahlardan çok daha fazla hasar verir','Kazanınca dünya eski haline döner, ödülün Bill\'in Şapkası']]] },
+  'JoJo: Stand Legacy': { id:'jojo', shots:['The World ve yumruk yağmuru','Killer Queen pozu','King Crimson saldırırken','D4C','Wonder of U ve bastonu','"Bugün kimsin?" karakter menüsü'],
+    groups:[
+      ['Stand\'lar',['<b>The World:</b> zamanı durdurur, bıçak fırlatır, yol silindiri indirir','<b>THE WORLD (Alternatif Dünya):</b> durmuş zamanda tabancayla nişan alır','<b>King Crimson:</b> zamanı siler, geleceği görür','<b>Killer Queen:</b> dokunduğunu bombaya çevirir; Bites the Dust zamanı geri sarar','<b>D4C:</b> bayrağın arkasından boyutlar arası geçer','<b>Made in Heaven:</b> zamanı hızlandırır','<b>Mandom:</b> zamanı altı saniye geri alır','<b>Wonder of U:</b> ona yaklaşana felaket getirir']],
+      ['Öne çıkanlar',['Her Stand\'ın kamera kesmeleriyle oynayan sinematik bir ultisi var','<code>/duel</code> ile üç rauntluk Stand düellosu','<code>/jojoskin</code> ile sekiz karakterin görünümü','Stand\'lar DİSK\'e çıkarılıp başkasına verilebilir','Poz tuşuyla Stand\'ınla birlikte poz ver']]] },
+  'Singularity': { id:'singularity', shots:['Gargantua, gece','Gargantua, gündüz: bulutları büken mercek','TON 618 kuasarı ve kutup jetleri','İçinde galaksi görünen solucan deliği','Hiperdev yıldız','Milisaniye pulsar','Araziyi yutan karadelik'],
+    groups:[
+      ['Karadelik türleri',['<b>Gargantua:</b> altın yığılma diskli klasik karadelik','<b>Kuasar (TON 618):</b> dağları yaran ikiz jetler ve yıldırımlar','<b>Hiçlik:</b> ışık kaynaklarını söndürür, tutulma yaratır','<b>Kızıl Magnetar:</b> araziyi magmaya eritir','<b>Zaman Bükücü:</b> canlıları ve okları ağır çekimde dondurur, gökyüzünü hızlandırır','<b>Akdelik:</b> her şeyi iter, karadelikleri yok eder']],
+      ['Kozmik cisimler',['<b>Pulsar:</b> fener gibi dönen radyasyon ışınları','<b>Solucan deliği:</b> iki tane koy, aralarında ışınlan','<b>Hiperdev yıldız:</b> sonunda süpernovaya dönüşür','<b>Kilonova:</b> çarpışan iki nötron yıldızı, ardından altın ve netherite yağmuru']],
+      ['Kontrol sende',['Kütleçekim Sabitleyici ile dondur, blok yutmayı kapat','Hawking Çökertici ile güvenle yok et','<code>/karadelik</code> ve <code>/kozmik</code> komutlarıyla boyutu, türü ve büyüme hızını ayarla','İki karadeliği yan yana koyarsan birleşirler']]] },
+  'gatitles': { id:'gatitles', fit:true, shots:['Genel ekran','Altyazı görünümü','Tepkime süresi ve OCR','Animasyonlar'],
+    groups:[
+      ['Altyazıyı nasıl buluyor?',['Ekran sabitken hiç çalışmaz; yalnızca pikseller değişince 8–15 ms\'lik yerel OCR devreye girer.','Her satırı puanlar: HUD, FPS sayacı, cephane ve tabelaları ayıklar.','Metni iki kez aynı okumadan çevirmez, yarım yazı ekrana gelmez.','"rnaybe" gibi okuma hatalarını sözlükle düzeltir.']],
+      ['Çeviri',['Anahtarsız Google Çeviri, sorun olursa otomatik yedek','İsteyene DeepL ve yapay zekâ modelleri','Kendi oyun terimleri sözlüğün','Daha önce görülen satırlar önbellekten anında gelir']],
+      ['Görünüm',['Yazı tipi, boyut, renk, kontur, gölge ve arka plan kutusu','Altı geçiş animasyonu','Orijinali örtme ya da iki dilli gösterme','Oyuna özel profiller, koyu ve açık tema']]] },
+  'Emo': { id:'emo',
+    groups:[
+      ['Nasıl anlıyor?',['Türkçe ekleri çözer: "Burağa", "Zeynebe", "Umuda" doğru kişiye gider.','"Annem" ve "Ahmet abi" gibi takma adları bilir.','"Vatsaptan" ya da "instadan" desen de anlar.','Eksik bir şey varsa sorar, konuşma kaldığı yerden sürer.']],
+      ['Gönderirken',['İptal edebileceğin iki saniyelik geri sayım','İstersen anında gönderme ya da sesli onay modu','WhatsApp, WhatsApp Business ve Instagram DM desteği']],
+      ['Pil ve gizlilik',['Boştayken mikrofon kapalı, işlemci kullanımı sıfır','"Hey Emo" isteğe bağlı ve yalnızca ekran açıkken dinleyebilir','Kişiler ve geçmiş telefondaki veritabanında kalır']]] },
+  'Klima Kontrol': { id:'klima',
+    groups:[
+      ['Kumandada ne varsa',['16 ile 31 °C arası, her mod için ayrı sıcaklık hafızası','Dört fan kademesi, otomatik ve 19 dB(A) sessiz mod','Dikey ve yatay panjurlar ayrı ayrı','Econo Cool, i-Save ve aç/kapa zamanlayıcısı']],
+      ['Kumandada olmayanlar',['Tek dokunuşla konfor senaryoları ve sessiz uyku','Köprünün üzerinde çalışan, 7 gün × 4 dilimlik haftalık program','Sıcak Espresso, Mat Obsidian, Kuzey Arduvaz ve Zümrüt Adaçayı temaları']],
+      ['Üç bağlantı yolu',['<b>IR verici:</b> telefonunda varsa doğrudan','<b>ESP8266 köprüsü:</b> Wi-Fi üzerinden, ağda kendiliğinden bulunur','<b>Simülasyon:</b> donanım olmadan, oda sıcaklığı modeliyle denemek için']]] },
+  'Instalerry': { id:'instalerry',
+    groups:[
+      ['Hareketler',['Kaydır: sonraki video','Çift dokun: beğen','Basılı tut: 2x hız; aşağı kaydırınca hız kilitlenir','Çubuğu sürükle: hassas ya da hızlı sar']],
+      ['İzleme keyfi',['Videonun renklerini ekran kenarına taşıyan ortam ışığı','Liquid glass arayüz','Karıştırma ve otomatik sonraki video']],
+      ['Düzen',['Albüm, süre ve sıralama filtreleri','Beğendiklerin ayrı listede','İstemediğin videoyu gizle, sonra geri aç','Gece ışığı, karartma, siyah-beyaz ve sepya filtreleri']]] },
+  'Pardux': { id:'pardux', fit:true, shots:['Hava durumu sorgusu','Adada medya kartı','Mail paneli','Görünüm ayarları','Ada ayarları','Hatırlatıcı bildirimi'],
+    groups:[
+      ['Pardux Ada',['Müzik çalarken kapak resmi ve kapağın rengine bürünen ses dalgası','Zamanlayıcılar ve kronometre yan yana baloncuklarda','Hatırlatıcı, şarj ve not bildirimleri','Oyunlarda ve tam ekranda kendiliğinden gizlenir']],
+      ['"Hey Pardux"',['Uyandırma sözcüğü Vosk, komutlar Whisper ile tanınır','Yanıtları çevrimdışı Türkçe bir sesle (Piper) okur','Sesin internete gönderilmez']],
+      ['Yapabildikleri',['Uygulama, oyun, dosya ve klasör açma','Hava, döviz, hesap makinesi, notlar ve pano geçmişi','WhatsApp, Instagram, Discord mesajı ve mail taslağı','Wi-Fi, Bluetooth, parlaklık ve ses ayarları','"Everest kaç metre" gibi sorulara kısa yanıt']]] },
+  'Aero Drift': { id:'aero-drift', rel:'aero-drift-g6', shots:['Gökyüzü Çayırı','Aero Şehir','Aero Şehir yukarıdan','Kristal Vadisi','Gece modu','Ana menü'],
+    about:['2000\'lerin parlak, sulu ve iyimser bilgisayar estetiğini gezilebilir bir dünyaya çevirdim. Çimenlerin üstünde süzül, baloncuk patlat, cam kulelerin içine gir.','İster süresiz Serbest Keşif\'te dolaş, ister üç dakikada en yüksek puanı topla. Oda kurup arkadaşlarınla birlikte gezebilir ve sohbet edebilirsin.'],
+    groups:[
+      ['Gezilecek yerler',['İçine girilebilen binalarıyla Aero Şehir ve monoray turu','Aero Plaza AVM: şapka, kaykay ve dondurma','Bulut Dolabı dönme dolabı ve Kuğu Parkı','Deniz fenerli sahil, Kristal Vadisi ve uçan adalar']],
+      ['Yapılacak işler',['Halka yarışı, trambolin yarışması ve kurye görevleri','Gökkuşağı raylarında kayma, Melodi Taşları\'nda nota çalma','Fotoğraf safarisi: yunuslar, fener, Kristal Kalp','Şehirdeki bilgisayarlarda Aero OS uygulamaları']]],
+    keys:[['W A S D','Yürü'],['Boşluk','Zıpla, çift zıpla, basılı tut: süzül'],['Shift','Aero hız'],['E','Etkileşim'],['B','Hover kaykay'],['T','Gece / gündüz'],['F','Fotoğraf çek'],['V','Bakış açısı'],['H','Arayüzü gizle']] },
+  'Backrooms: Kaset #1994': { id:'backrooms', rel:'backrooms-u16', shots:['Seviye 0: Sarı Odalar','Seviye Fun: Parti Odaları','Seviye 3999: Neon Arcade','Seviye 4: Terk Edilmiş Ofis','Kaset arşivi'],
+    about:['Elinde 1994\'ten kalma bir VHS kaseti var ve içindeki görüntüleri sen yaşıyorsun. Floresanlar vızıldıyor, halı ıslak ve bir şey seni duydu.','Her seviyede şalterleri bul, çıkışı aç ve kaç. Fenerinin pili, akıl sağlığın ve kondisyonun sınırlı.'],
+    groups:[
+      ['On seviye',['Sarı Odalar, Endüstriyel Otopark, Boru Rüyaları','Elektrik İstasyonu, Terk Edilmiş Ofis, Havuz Odaları','Terör Oteli, Işıklar Kapalı, Parti Odaları =) ve Neon Arcade']],
+      ['Seni bekleyenler',['Bacteria, Deri Hırsızı ve Smiler','Hydrolitis, The Gentleman ve Partygoer =)','Ölüm Güvesi, Hound, Glitch Varlığı ve Karanlıktaki Şey']],
+      ['Hayatta kalmak için',['Pil ve badem suyu topla','Eğilerek sessiz ilerle, haritayı kullan','Her seviye için en iyi kaçış süren kaydedilir']]],
+    keys:[['W A S D','Hareket'],['Shift','Koş'],['F / R','Fener / pil değiştir'],['E','Etkileşim'],['Q','Badem suyu'],['C','Eğil'],['Z','Zoom'],['Tab','Harita'],['M','Müziği kapat']] },
+  'AeroSim 3D PRO': { id:'aerosim', rel:'aerosim-u4', shots:['Havalimanına genel bakış','Kule kamerası','Pist 09R','Gece pistte','İniş takibi','Apron ve terminal'],
+    about:['Kulede sen varsın: gelen uçağa iniş izni ver, kapıya yönlendir, zamanında havalandır. Bir yandan da bütçeyi, yakıtı ve yolcu memnuniyetini dengele.','Uçaklar yaklaşmadan pushback\'e kadar kendi başına hareket eder; istersen Oto-ATC\'yi aç ve havalimanını izle.'],
+    groups:[
+      ['Kule',['Yaklaşma ve yer radarı','İniş, pas geç ve kalkış izinleri; telsiz kaydı','Acil durum (Mayday) uçuşları','Yağmur, sis ve gece koşulları']],
+      ['Yönetim',['Yeni hatlar aç, park kapıları ve pist kur','Check-in, güvenlik ve bagajı geliştir','Yakıt stoğu ve bütçe takibi']],
+      ['Uçaklar ve kameralar',['Turboprop\'tan A380\'e, kargodan VIP jete','Yedi kamera: genel, kule, pist, apron, takip, kokpit ve sinematik','Dörtlü grafik ayarı: Düşük\'ten Ultra\'ya']]],
+    keys:[['1 – 7','Kameralar'],['Boşluk','Duraklat'],['N','Sonraki uçak'],['Enter','Seçili uçağa izin ver'],['R','Radar'],['F','Tam ekran'],['+ / −','Yakınlaştır']] },
+  'Aetheria': { id:'aetheria', rel:'aetheria-u2', shots:['Ana sayfa','Oyun Salonu','Kafa Dağıtma Köşesi','Hikâye Kütüphanesi','Ses Stüdyosu','Zen Köşesi: Galaksi Havuzu'],
+    about:['Canın sıkıldığında açıp bir saat sonra kapattığın türden bir site. Her köşesinde başka bir şey var ve hepsi tek sayfada.','Oynadıkça XP ve başarım kazanır, günlük serini sürdürürsün; ilerlemen tarayıcında kalır.'],
+    groups:[
+      ['11 mini oyun',['Neon Refleks, Kuantum Kaçış, Kuantum Kanat, Tepki Testi','Neon Yılan, Kozmik Kırıcı','Kristal 2048, Hafıza Matrisi, Matematik Fırtınası, Bilgi Yarışması','Kelimatik']],
+      ['Eğlence ve hikâye',['Kaderin Çarkı, Sihirli Küre ve emoji bulmacası','Taş kâğıt makas, zar, yazı tura','Şakalar, bilmeceler ve bahane üreteci','Seçimlerine göre değişen hikâyeler']],
+      ['Ses ve sakinlik',['Dört canlı synth istasyonu, hiç MP3 yok','Ritim kurduğun adım dizici ve Kristal Piyano','Parçacıklarla oynanan Galaksi Havuzu','Nefes egzersizi, pomodoro ve notlar']]],
+    keys:[['Ctrl K','Hızlı arama'],['1 – 8','Sayfalar arası geçiş']] },
+  'Küllerin Saltanatı': { id:'kullerin-saltanati', rel:'kullerin-saltanati-final3', shots:['Ana menü','Küllerden Uyanış: Kül Köyü','Vaelholme Kalesi\'nin kapısı','Kor Yarığı','Boss: Mycella, Spora Ana','Kemik Çölü','Karakter ve heybe','Vaelholme Diyarı haritası'],
+    about:['Kral Malakor ölümsüzlük için güneşi geceye sattı. Yüz yıldır sabah olmadı. Sen Kül Köyü\'nde küllerin içinden uyandın ve elinde bir sürgünün kılıcı var.','Dövüş sabır ister: düşmanını izle, doğru anda siper al, sendelediğinde infaz et. Öldüğünde ruhların düştüğün yerde kalır, geri almak sana düşer.'],
+    groups:[
+      ['Bölgeler',['Kül Köyü ve Küllü Ovalar','Fısıltılı Sis Ormanı ve Çürümüş Cadı Bataklığı','Kara Göl, Unutulmuş Katakomp ve Donmuş Ejderha Sırtı','Kor Yarığı, Kemik Çölü ve Solgun Mantar Korusu','Vaelholme Kalesi']],
+      ['Sekiz boss',['Morghul, Vargoth, Azrael ve Boreas','Ignar, Tharok ve Mycella','Malakor, Ebedi Gecenin Hükümdarı']],
+      ['Karakterin',['Kor Topu\'ndan Hiçlik Kuyusu\'na on iki büyü','Güç, çeviklik, dayanıklılık ve zekâ; rastgele özellikli ekipman','Simya, silah güçlendirme ve sunaklar arası seyahat','Görevler, ahitler, Kayıp Sayfalar ve birden fazla son','Arkadaşlarınla co-op']]],
+    keys:[['W A S D','Hareket'],['Sol tık','Saldırı kombosu'],['Sağ tık','Siper, doğru anda Kusursuz Siper'],['Q / Ctrl','Kaçın'],['F','İnfaz'],['R','Kül Şişesi'],['1 – 4','Büyüler'],['T','Hedefe kilitlen'],['X','Kül Öfkesi'],['I · K · J · M','Heybe, büyüler, görevler, harita']] },
+  'Portal Silahı: Çoklu Evren': { id:'portal-silahi', rel:'portal-silahi-u8', shots:['C-137: Rick\'in garajı','Citadel of Ricks','Neo-Cyberpunk 2099','Synthwave Outrun','Biyolüminesan Okyanus Hendeği','Gargantua Gözlem İstasyonu','Dişli Dünyası','Evren haritası'],
+    about:['Garajda başlarsın, elinde portal silahı. Tekerlekle bir evren seç, tetiğe bas ve yeşil girdabın içinden geç. Her evrenin kendi gökyüzü, yerçekimi ve sakinleri var.','Uzay Kruvazörü\'ne binip portaldan uçarak da geçebilirsin.'],
+    groups:[
+      ['35 evrenden bazıları',['<b>Rick ve Morty:</b> Citadel, Blips and Chitz, Cronenberg Dünyası, Froopyland, Jerryboree, Gazorpazorp','<b>Liminal:</b> Backrooms seviyeleri, Poolrooms, Ölü AVM','<b>Bilim kurgu:</b> Neo-Cyberpunk 2099, Synthwave Outrun, Gargantua İstasyonu, Torii Tapınağı','<b>Oyun dünyaları:</b> Mantar Krallığı, Test Odası 19, Halka Dünyası, Gökkuşağı Yolu']],
+      ['Neden gezmeye devam edersin?',['Her evrende saklı bir Mega Tohum','Etkileşime girebildiğin kapılar, makineler ve karakterler','Oda koduyla arkadaşlarınla aynı evrende buluşma ve sohbet','Üç portal sıvısı rengi ve üç grafik modu']]],
+    keys:[['W A S D','Hareket'],['Sol tık','Portal aç'],['Tekerlek','Hedef evren'],['Tab','Evren haritası'],['G','Etkileşim'],['T','Sohbet'],['C','Portal rengi'],['Esc','Menü']] },
+};
+
 const track = $('#projTrack');
 PROJECTS.forEach((p, i) => {
   const a = document.createElement('article');
   a.className = 'card';
   a.dataset.cursor = 'label';
-  a.dataset.label = p.mod ? 'Kur' : p.app ? 'İndir' : 'Oyna';
+  a.dataset.label = 'İncele';
   a.dataset.idx = i;
   a.tabIndex = 0;
   const go = p.mod ? 'Kurulum' : p.app ? 'İndir' : 'Oyna';
@@ -1411,7 +1460,7 @@ PROJECTS.forEach((p, i) => {
         <p class="card-desc">${p.desc}</p>
         <div class="card-foot">
           <span class="card-tech">${p.chips.join(' · ')}</span>
-          <div class="card-actions"><button class="go js-play" data-cursor="link">${go}</button>${alt}</div>
+          <div class="card-actions"><button class="go${p.mod || p.app ? '' : ' js-play'}" data-cursor="link">${go}</button>${alt}</div>
         </div>
       </div>
     </div>`;
@@ -1495,9 +1544,9 @@ const LOG = [
   ['16 Ara', ['JoJo — 2.9.0, 2.9.1']],
   ['17 Ara', []],
   ['18 Ara', ['JoJo — 2.9.2']],
-  ['19 Ara', ['Instalerry — 1.7.0', 'Kişisel site — Update 34']]
+  ['19 Ara', ['Instalerry — 1.7.0', 'Kişisel site — Update 34, 35']]
 ];
-const LOG_COUNTS = [1, 7, 0, 2, 9, 4, 0, 4, 1, 0, 2, 4, 4, 5, 10, 0, 0, 0, 0, 0, 3, 1, 6, 5, 4, 6, 1, 6, 1, 2, 2, 3, 0, 6, 4, 1, 3, 6, 3, 3, 0, 0, 2, 2, 3, 2, 5, 0, 0, 0, 1, 2, 5, 5, 0, 3, 1, 1, 2, 6, 5, 1, 2, 2, 0, 1, 2];
+const LOG_COUNTS = [1, 7, 0, 2, 9, 4, 0, 4, 1, 0, 2, 4, 4, 5, 10, 0, 0, 0, 0, 0, 3, 1, 6, 5, 4, 6, 1, 6, 1, 2, 2, 3, 0, 6, 4, 1, 3, 6, 3, 3, 0, 0, 2, 2, 3, 2, 5, 0, 0, 0, 1, 2, 5, 5, 0, 3, 1, 1, 2, 6, 5, 1, 2, 2, 0, 1, 3];
 const logChart = $('#logChart'), logDays = $('#logDays');
 const maxC = Math.max(...LOG_COUNTS);
 LOG.forEach(([day, items], i) => {
@@ -2823,8 +2872,7 @@ function initGL() {
   // additive glow only reads on a dark page; light theme switches to normal blending with deeper inks
   const GL_INKS = {
     dark:     ['#ff5b2e', '#8a6bff', '#c8ff4d', '#ffffff'],
-    light:    ['#e8431a', '#5b3fe0', '#3d6b00', '#2a2630'],
-    frutiger: ['#0a9cf0', '#2fae24', '#ffffff', '#ffffff']
+    light:    ['#e8431a', '#5b3fe0', '#3d6b00', '#2a2630']
   };
   GL.setTheme = mode => {
     const u = mat.uniforms, inks = GL_INKS[mode] || GL_INKS.dark, light = mode !== 'dark';
@@ -2832,7 +2880,7 @@ function initGL() {
     u.uC1.value.set(inks[0]); u.uC2.value.set(inks[1]); u.uC3.value.set(inks[2]);
     // the main particle colour follows the site accent (default or picked in settings)
     const acc = getComputedStyle(document.documentElement).getPropertyValue('--acc').trim();
-    if (mode !== 'frutiger' && /^#[0-9a-f]{6}$/i.test(acc)) u.uC1.value.set(acc);
+    if (/^#[0-9a-f]{6}$/i.test(acc)) u.uC1.value.set(acc);
     u.uLight.value = light ? 1 : 0;
     dust.material.color.set(inks[3]);
     mat.needsUpdate = true;
@@ -3010,8 +3058,8 @@ document.addEventListener('click', () => $$('.log-col.tap').forEach(c => c.class
 
 /* theme: light / dark with a circular reveal from the button */
 const themeMeta = $('meta[name="theme-color"]');
-const META = { light: '#f3f0e8', dark: '#07070b', frutiger: '#3cb2ff' };
-// persist=false for the temporary Frutiger Aero mode so it never sticks across visits
+const META = { light: '#f3f0e8', dark: '#07070b' };
+// persist=false when the theme only follows the system setting
 function applyTheme(t, persist = true) {
   document.documentElement.dataset.theme = t;
   if (persist) { try { localStorage.setItem('theme', t); } catch (e) {} }
@@ -3031,11 +3079,10 @@ function themeTransition(apply, x = innerWidth / 2, y = innerHeight / 2, duratio
     );
   }).catch(() => {});
 }
-let themeBeforeAero = null, aeroTick = 0;
 // follow the system setting until the visitor picks a theme themselves
 matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => {
   let saved = null; try { saved = localStorage.getItem('theme'); } catch (_) {}
-  if (!saved && !themeBeforeAero) applyTheme(e.matches ? 'light' : 'dark', false);
+  if (!saved) applyTheme(e.matches ? 'light' : 'dark', false);
 });
 
 /* ======================================================
@@ -3052,8 +3099,7 @@ const onAccent = hex => {
   return .2126 * lin(r) + .7152 * lin(g) + .0722 * lin(b) > .32 ? '#000' : '#fff';
 };
 function applyAccent() {
-  // Frutiger mode brings its own palette; a custom accent comes back when it ends
-  if (prefs.accent && root.dataset.theme !== 'frutiger') {
+  if (prefs.accent) {
     root.style.setProperty('--acc', prefs.accent); root.style.setProperty('--on-acc', onAccent(prefs.accent));
   } else { root.style.removeProperty('--acc'); root.style.removeProperty('--on-acc'); }
   GL.setTheme && GL.setTheme(root.dataset.theme);
@@ -3061,7 +3107,6 @@ function applyAccent() {
 }
 const themeChoice = () => { let t = null; try { t = localStorage.getItem('theme'); } catch (e) {} return t === 'light' || t === 'dark' ? t : 'system'; };
 function chooseTheme(v, from) {
-  if (themeBeforeAero) { clearInterval(aeroTick); themeBeforeAero = null; }
   const next = v === 'system' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : v;
   const r = from ? from.getBoundingClientRect() : { left: innerWidth, top: 0, width: 0, height: 0 };
   const run = () => { applyTheme(next, v !== 'system'); if (v === 'system') { try { localStorage.removeItem('theme'); } catch (e) {} } applyAccent(); };
@@ -3129,64 +3174,6 @@ $('#copyMail').addEventListener('click', e => {
   navigator.clipboard ? navigator.clipboard.writeText(EMAIL).then(done, done) : done();
 });
 
-/* easter egg: type "frutiger" → Frutiger Aero theme for 10 seconds, then back */
-const AERO_SECONDS = 10;
-const aeroFx = $('.aero-fx'), aeroLeft = $('#aeroLeft');
-function buildBubbles() {
-  if (aeroFx.childElementCount) return;
-  const n = innerWidth < 760 ? 12 : 22;
-  aeroFx.innerHTML = Array.from({ length: n }, () => {
-    const size = 14 + Math.random() * 70;
-    return `<i style="left:${Math.random() * 100}%;width:${size}px;height:${size}px;animation-duration:${7 + Math.random() * 9}s;animation-delay:${-Math.random() * 12}s"></i>`;
-  }).join('');
-}
-function startAero() {
-  buildBubbles();
-  if (!themeBeforeAero) {
-    themeBeforeAero = document.documentElement.dataset.theme;
-    themeTransition(() => applyTheme('frutiger', false), innerWidth / 2, innerHeight / 2, 1100);
-  }
-  // typing it again while active restarts the countdown
-  let left = AERO_SECONDS;
-  aeroLeft.textContent = left;
-  clearInterval(aeroTick);
-  aeroTick = setInterval(() => {
-    left--;
-    aeroLeft.textContent = Math.max(0, left);
-    if (left <= 0) endAero();
-  }, 1000);
-}
-function endAero() {
-  clearInterval(aeroTick);
-  if (!themeBeforeAero) return;
-  const back = themeBeforeAero;
-  themeBeforeAero = null;
-  themeTransition(() => applyTheme(back, false), innerWidth / 2, innerHeight / 2, 1100);
-}
-
-/* easter eggs: type "backrooms" or "frutiger" */
-let typed = '';
-addEventListener('keydown', e => {
-  if (e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey) return;
-  typed = (typed + e.key.toLocaleLowerCase('tr').replace('ı', 'i')).slice(-12);
-  if (typed.endsWith('backrooms')) {
-    typed = '';
-    document.body.classList.add('vhs-on');
-    showToast('Seviye 0\'a hoş geldin… çıkış yok.');
-    setTimeout(() => document.body.classList.remove('vhs-on'), 4500);
-  } else if (typed.endsWith('frutiger')) {
-    typed = '';
-    startAero();
-  }
-});
-// no keyboard on phones: tap the logo five times quickly
-let logoTaps = [];
-$('.logo').addEventListener('click', () => {
-  const now = performance.now();
-  logoTaps = logoTaps.filter(t => now - t < 2000).concat(now);
-  if (logoTaps.length >= 5) { logoTaps = []; startAero(); }
-});
-
 /* ======================================================
    PLAYER MODAL
    ====================================================== */
@@ -3195,7 +3182,7 @@ const player = $('#player'), frame = document.createElement('iframe');
 frame.setAttribute('allow', 'fullscreen; pointer-lock; autoplay; gamepad; accelerometer; gyroscope');
 frame.setAttribute('allowfullscreen', '');
 frame.title = 'Oyun';
-const plLoad = $('#plLoad'), plInstall = $('#plInstall'), plApp = $('#plApp'), plStage = $('#plStage');
+const plLoad = $('#plLoad'), plGame = $('#plGame'), plInstall = $('#plInstall'), plApp = $('#plApp'), plStage = $('#plStage');
 // Lenis listens on window and cancels every wheel/touch while it is stopped (as it is when the
 // player is open); stopping these at the player keeps the install panels natively scrollable
 ['wheel', 'touchstart', 'touchmove'].forEach(type => player.addEventListener(type, e => e.stopPropagation(), { passive: true }));
@@ -3206,27 +3193,80 @@ $$('.mp-tabs button').forEach(b => b.addEventListener('click', () => {
   plInstall.scrollTop = 0;
 }));
 frame.addEventListener('load', () => { if (frame.src && frame.src !== 'about:blank') plLoad.classList.add('done'); });
-let lastFocus = null;
-function openPlayer(i, ox, oy) {
-  const p = PROJECTS[i];
-  lastFocus = document.activeElement;
-  $('#plTitle').textContent = p.title;
+/* ---------- detail panel: screenshots, extra text and controls from DETAILS ---------- */
+const shotsHTML = d => d && d.shots ? `<div class="shots${d.fit ? ' fit' : ''}" aria-label="Ekran görüntüleri">${d.shots.map((c, n) =>
+  `<button type="button" class="shot" data-n="${n}" data-cursor="link" aria-label="Büyüt: ${c.replace(/"/g, '&quot;')}"><img src="projeler/ss/${d.id}-${n + 1}.jpg" alt="${c.replace(/"/g, '&quot;')}" loading="lazy" decoding="async"><span>${c}</span></button>`).join('')}</div>` : '';
+const groupsHTML = d => !d ? '' :
+  (d.groups ? `<div class="mp-grid dt-groups">${d.groups.map(([t, l]) => `<section class="mp-group"><h4>${t}</h4><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul></section>`).join('')}</div>` : '') +
+  (d.keys ? `<h4 class="dt-k">Kontroller</h4><dl class="dt-keys">${d.keys.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : '');
+// the install panels are written in the page; their screenshots and extra sections are added the first time they open
+function fillPanel(panel, p) {
+  const d = DETAILS[p.title];
+  if (panel.dataset.filled || !d) return;
+  panel.dataset.filled = '1';
+  const head = panel.querySelector('.mp-head');
+  if (head) { head.insertAdjacentHTML('afterend', shotsHTML(d)); return; }
+  const intro = panel.querySelector(':scope > p'), actions = panel.querySelector('.install-actions'), steps = panel.querySelector('.steps');
+  intro.after(actions);
+  actions.insertAdjacentHTML('afterend', shotsHTML(d) + groupsHTML(d));
+  steps.insertAdjacentHTML('beforebegin', '<h4 class="dt-k">Kurulum</h4>');
+}
+function fillGame(p) {
+  const d = DETAILS[p.title], url = encodeURI(p.file);
+  plGame.innerHTML = `
+    <span class="mp-k">${p.cat} · ${p.plat} · ${p.ver}</span>
+    <h3>${p.title}</h3>
+    ${d.about.map(t => `<p>${t}</p>`).join('')}
+    <div class="install-actions"><button type="button" class="btn solid js-start" data-cursor="link"><span>▶ ${p.cat === 'Web Deneyimi' ? 'Aç' : 'Oyna'}</span></button>
+    <a class="btn" href="${url}" target="_blank" rel="noopener" data-cursor="link"><span>Yeni sekmede aç ↗</span></a>
+    <a class="btn" href="https://github.com/emir-yalcin/emir-yalcin.github.io/releases/tag/${d.rel}" target="_blank" rel="noopener" data-cursor="link"><span>İndir ↗</span></a></div>
+    ${shotsHTML(d)}${groupsHTML(d)}
+    <p class="install-note">${p.chips.join(' · ')} · Tarayıcıda çalışır, kurulum gerekmez.${d.note ? ' ' + d.note : ''}</p>`;
+}
 
-  // games play in the iframe; the mod and the desktop app get an install panel instead
-  // each downloadable project can name its own install panel (p.panel); otherwise the original two
-  const panel = p.panel ? document.getElementById(p.panel) : p.mod ? plInstall : p.app ? plApp : null;
-  const url = encodeURI(p.file);
+/* ---------- screenshot viewer ---------- */
+const lb = $('#lightbox'), lbImg = $('#lbImg'), lbCap = $('#lbCap');
+let lbSet = null, lbN = 0, lbFrom = null;
+function showShot(n) {
+  lbN = (n + lbSet.shots.length) % lbSet.shots.length;
+  lbImg.src = `projeler/ss/${lbSet.id}-${lbN + 1}.jpg`; lbImg.alt = lbSet.shots[lbN];
+  lbCap.innerHTML = `<b>${lbN + 1} / ${lbSet.shots.length}</b> `; lbCap.append(lbSet.shots[lbN]);
+}
+function openShot(d, n, from) { lbSet = d; lbFrom = from; showShot(n); lb.classList.add('open'); $('#lbClose').focus(); }
+function closeShot() { if (!lb.classList.contains('open')) return false; lb.classList.remove('open'); lbFrom && lbFrom.focus({ preventScroll: true }); return true; }
+$('#lbClose').addEventListener('click', closeShot);
+$('#lbPrev').addEventListener('click', () => showShot(lbN - 1));
+$('#lbNext').addEventListener('click', () => showShot(lbN + 1));
+lb.addEventListener('click', e => { if (e.target === lb) closeShot(); });
+let lbX = null;
+lb.addEventListener('touchstart', e => { lbX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+lb.addEventListener('touchend', e => { if (lbX === null) return; const dx = e.changedTouches[0].clientX - lbX; lbX = null; if (Math.abs(dx) > 50) showShot(lbN + (dx < 0 ? 1 : -1)); }, { passive: true });
+
+let lastFocus = null, current = null;
+// swap the stage between the detail panel and the running game
+function setStage(playing) {
+  const p = current, url = encodeURI(p.file), web = !p.mod && !p.app;
+  const panel = playing ? null : web ? plGame : p.panel ? document.getElementById(p.panel) : p.mod ? plInstall : plApp;
   $('#plNew').href = url;
-  $('#plNew').style.display = panel ? 'none' : '';
-  $('#plFull').style.display = panel ? 'none' : '';
+  $('#plNew').style.display = playing ? '' : 'none';
+  $('#plFull').style.display = playing ? '' : 'none';
+  $('#plInfo').style.display = playing ? '' : 'none';
   const dl = $('#plDl');
-  dl.style.display = p.dl === false || p.app ? 'none' : '';
+  dl.style.display = p.dl === false || p.app || (web && !playing) ? 'none' : '';
   dl.href = url;
   dl.setAttribute('download', p.file.split('/').pop());
+  if (panel === plGame) fillGame(p); else if (panel) fillPanel(panel, p);
   $$('.player .install').forEach(el => el.classList.toggle('show', el === panel));
   if (panel) panel.scrollTop = 0;
-  plLoad.classList.toggle('done', !!panel);
-  if (!panel) { plStage.appendChild(frame); frame.src = url; }
+  plLoad.classList.toggle('done', !playing);
+  if (playing) { plStage.appendChild(frame); frame.src = url; }
+  else { frame.src = 'about:blank'; frame.remove(); }
+}
+function openPlayer(i, ox, oy, play) {
+  const p = current = PROJECTS[i];
+  lastFocus = document.activeElement;
+  $('#plTitle').textContent = p.title;
+  setStage(!!play && !p.mod && !p.app);
   player.classList.add('open');
   if (lenis) lenis.stop(); else document.body.style.overflow = 'hidden';
   document.documentElement.classList.add('player-lock');
@@ -3238,6 +3278,12 @@ function openPlayer(i, ox, oy) {
   }
   $('#plClose').focus();
 }
+player.addEventListener('click', e => {
+  if (e.target.closest('.js-start')) { setStage(true); return; }
+  const s = e.target.closest('.shot');
+  if (s) openShot(DETAILS[current.title], +s.dataset.n, s);
+});
+$('#plInfo').addEventListener('click', () => setStage(false));
 function closePlayer() {
   if (!player.classList.contains('open')) return;
   const finish = () => {
@@ -3254,13 +3300,19 @@ function closePlayer() {
 }
 $('#plClose').addEventListener('click', closePlayer);
 $('.player-bg').addEventListener('click', closePlayer);
-addEventListener('keydown', e => { if (e.key === 'Escape' && !document.fullscreenElement) closePlayer(); });
+addEventListener('keydown', e => {
+  if (lb.classList.contains('open')) {
+    if (e.key === 'Escape') closeShot(); else if (e.key === 'ArrowLeft') showShot(lbN - 1); else if (e.key === 'ArrowRight') showShot(lbN + 1);
+    return;
+  }
+  if (e.key === 'Escape' && !document.fullscreenElement) closePlayer();
+});
 $('#plFull').addEventListener('click', () => { const el = frame.isConnected ? frame : plStage; (el.requestFullscreen || el.webkitRequestFullscreen).call(el); });
 track.addEventListener('click', e => {
   const card = e.target.closest('.card[data-idx]');
   if (!card || e.target.closest('a')) return;
   const fromPointer = e.clientX || e.clientY;
-  openPlayer(+card.dataset.idx, fromPointer ? e.clientX : undefined, fromPointer ? e.clientY : undefined);
+  openPlayer(+card.dataset.idx, fromPointer ? e.clientX : undefined, fromPointer ? e.clientY : undefined, !!e.target.closest('.js-play'));
 });
 track.addEventListener('keydown', e => {
   const card = e.target.closest('.card[data-idx]');
