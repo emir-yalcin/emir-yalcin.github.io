@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
     <linearGradient id="g" x1="14" y1="12" x2="50" y2="52" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#fff4e2"/>
-      <stop offset=".5" stop-color="#ffc27d"/>
-      <stop offset="1" stop-color="#ff7a59"/>
+      <stop offset="0" stop-color="#fffdf5"/>
+      <stop offset=".5" stop-color="#c4eef0"/>
+      <stop offset="1" stop-color="#5cc6d2"/>
     </linearGradient>
   </defs>
   <rect width="64" height="64" rx="15" fill="#0b2a4a"/>
