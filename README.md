@@ -8,6 +8,8 @@
 
 [Türkçe](#türkçe) · [English](#english)
 
+<a href="https://emir-yalcin.github.io/"><img src="projeler/ss/kapak.jpg" alt="Emir Yalçın: 17 minyatür dünya" width="860"></a>
+
 </div>
 
 ---
@@ -64,7 +66,7 @@ Bu depo kişisel sitemi ve projelerimin en güncel hallerini barındırıyor. Bu
 
 ### Nasıl oynanır / indirilir?
 
-- **Oynamak için:** [emir-yalcin.github.io](https://emir-yalcin.github.io/) adresini aç ve bir karta tıkla: ekran görüntüleri, ayrıntılar ve **Oyna** düğmesi orada. Tarayıcı oyunları kurulum olmadan doğrudan sitede açılır.
+- **Oynamak için:** [emir-yalcin.github.io](https://emir-yalcin.github.io/) adresini aç, dünyaların arasında aşağı kaydır ve **Oyna** düğmesine bas. Üç boyutlu minyatürü sürükleyerek çevirebilir, tıklayarak ekran görüntülerini ve ayrıntıları açabilirsin. Tarayıcı oyunları kurulum olmadan doğrudan sitede açılır.
 - **İndirmek için:** sağdaki **[Releases](https://github.com/emir-yalcin/emir-yalcin.github.io/releases)** kısmına bak. Her projenin en güncel sürümü ve kurulum adımları orada.
 - **Skin Stealer kurulumu:** Minecraft 1.20.1 için Forge'u kur, `.jar` dosyasını `.minecraft/mods` klasörüne koy ve Forge profiliyle oyunu başlat.
 - **Android uygulamaları:** `.apk` dosyasını telefona indirip kur; bilinmeyen kaynaklardan yüklemeye izin vermen gerekebilir.
@@ -131,7 +133,7 @@ This repository hosts my personal website and the latest version of each project
 
 ### How to play / download
 
-- **To play:** open [emir-yalcin.github.io](https://emir-yalcin.github.io/) and click a card for screenshots, details and the **Oyna** (Play) button. Browser games open right on the site, nothing to install.
+- **To play:** open [emir-yalcin.github.io](https://emir-yalcin.github.io/), scroll through the worlds and press **Oyna** (Play). Drag a 3D miniature to turn it, or click it for screenshots and details. Browser games open right on the site, nothing to install.
 - **To download:** check **[Releases](https://github.com/emir-yalcin/emir-yalcin.github.io/releases)** on the right. Each project's latest build and setup steps are there.
 - **Installing Skin Stealer:** install Forge for Minecraft 1.20.1, put the `.jar` file in your `.minecraft/mods` folder and start the game with the Forge profile.
 - **Android apps:** download the `.apk` to your phone and install it; you may need to allow installs from unknown sources.
