@@ -1954,9 +1954,12 @@ $('#copy').addEventListener('click', () => { const ok = () => toast('Adres kopya
 async function start() {
   const N = stage ? stage.N : 0, bars = $('#loadB'); bars.innerHTML = '<u></u>'.repeat(18); const us = $$('u', bars);
   const next = () => new Promise(r => { let d = 0; const f = () => { if (!d) { d = 1; r(); } }; requestAnimationFrame(f); setTimeout(f, 60); });
-  const font = Promise.race([Promise.all([document.fonts.load('900 expanded 40px "Mona Sans"', 'EMİR YALÇIN'), document.fonts.load('700 40px "Mona Sans"', 'Ağış')]).catch(() => {}), new Promise(r => setTimeout(r, 3500))]);
-  await font; { const m = document.createElement("span"); m.className = "big"; m.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font-size:100px"; document.body.append(m); PROJECTS.forEach((p, i) => { p.n = Math.max(6, ...p.title.split(" ").map(w => { m.textContent = w; return m.offsetWidth / 73.5 * 1.02; })).toFixed(2); $('.w-t', arts[i]).style.setProperty('--n', p.n); }); m.remove(); }
-  if (stage) { measure(); if (!lastW) { lastW = innerWidth; lastH = innerHeight; stage.resize(lastW, lastH); } for (let i = 0; i < N; i++) { try { stage.build(i); } catch (e) { console.error(e); } us[i].classList.add('on'); $('#loadN').textContent = Math.min(i + 1, PROJECTS.length); await next(); } stage.cityLabels(); stage.st.intro = .001; sync(0); stage.frame(.016, .016); await next(); }
+  const fonts = () => Promise.all([document.fonts.load('900 expanded 40px "Mona Sans"', 'EMİR YALÇIN'), document.fonts.load('700 40px "Mona Sans"', 'Ağış')]).catch(() => {});
+  const ready = fonts().then(r => document.fonts.check("900 40px \"Mona Sans\"", "EMİR") && r && r[0].length ? 1 : document.fonts.ready.then(fonts)), font = Promise.race([ready, new Promise(r => setTimeout(r, 3500))]);
+  await font; const fit = () => { const m = document.createElement("span"); m.className = "big"; m.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font-size:100px"; document.body.append(m); PROJECTS.forEach((p, i) => { p.n = Math.max(6, ...p.title.split(" ").map(w => { m.textContent = w; return m.offsetWidth / 73.5 * 1.02; })).toFixed(2); $('.w-t', arts[i]).style.setProperty('--n', p.n); }); m.remove(); }; fit();
+  // on a slow line the real letters can arrive later: draw the name again then
+  let drawn = false; ready.then(() => { if (drawn) { fit(); if (stage) { stage.drawName(); stage.cityLabels(); } } });
+  if (stage) { measure(); if (!lastW) { lastW = innerWidth; lastH = innerHeight; stage.resize(lastW, lastH); } for (let i = 0; i < N; i++) { try { stage.build(i); } catch (e) { console.error(e); } us[i].classList.add('on'); $('#loadN').textContent = Math.min(i + 1, PROJECTS.length); await next(); } stage.cityLabels(); stage.st.intro = .001; drawn = true; sync(0); stage.frame(.016, .016); await next(); }
   makeLenis(); syncSet(); measure(); running = true;  last = performance.now(); requestAnimationFrame(loop);
   root.classList.add('ready');
   // links to a single project or section
