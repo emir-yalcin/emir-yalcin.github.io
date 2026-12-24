@@ -93,7 +93,7 @@ section{position:relative}
 
 /* hero */
 .hero{height:100svh;min-height:560px;display:flex;align-items:flex-end;padding:0 var(--gut) calc(30px + env(safe-area-inset-bottom))}
-.hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;width:100%;opacity:0;transform:translateY(26px);transition:opacity 1.1s .9s,transform 1.4s .9s var(--ease)}
+.hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;width:100%;opacity:0;transform:translateY(26px);transition:opacity 1s 1.25s,transform 1.3s 1.25s var(--ease)}
 .ready .hero-row{opacity:1;transform:none}
 .hero p{max-width:33ch;font-size:clamp(17px,1.35vw,21px);line-height:1.42;font-weight:500}
 .hero-act{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
@@ -157,8 +157,8 @@ h2.w-t{font-size:min(104px,10.4svh,calc(100cqi / (var(--n) * .735)))}
 .faq p{padding:0 40px 20px 0;max-width:62ch}
 .faq details{interpolate-size:allow-keywords}.faq details::details-content{height:0;overflow:hidden;transition:height .45s var(--ease),content-visibility .45s allow-discrete}.faq details[open]::details-content{height:auto}
 /* log */
-.log{height:260svh}
-.log-in{position:sticky;top:0;height:100svh;overflow:hidden;padding:100px var(--gut) 26px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.log{height:100svh;min-height:560px}
+.log-in{position:relative;height:100%;padding:116px var(--gut) 26px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
 .log-in>*{pointer-events:auto}
 .log-head{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;pointer-events:none}
 .log-head p{max-width:36ch;font-weight:500;padding-top:8px}
@@ -197,8 +197,23 @@ h2.w-t{font-size:min(104px,10.4svh,calc(100cqi / (var(--n) * .735)))}
 .foot button,.foot a{text-decoration:underline;text-underline-offset:4px}
 
 /* overlays */
-.over{position:fixed;inset:0;z-index:50;background:var(--paper);color:var(--paper-ink);--ink:var(--paper-ink);--ink-inv:var(--paper);visibility:hidden;transform:translate3d(0,103%,0);transition:transform .7s cubic-bezier(.5,0,.2,1),visibility 0s .7s;overscroll-behavior:contain}
-.over.open{visibility:visible;transform:none;transition:transform .75s cubic-bezier(.22,1,.3,1),visibility 0s}
+.over{position:fixed;inset:0;z-index:50;background:var(--paper);color:var(--paper-ink);--ink:var(--paper-ink);--ink-inv:var(--paper);visibility:hidden;opacity:0;transform:translate3d(0,26px,0) scale(.985);transition:opacity .28s ease-in,transform .34s cubic-bezier(.5,0,.8,.4),visibility 0s .36s;overscroll-behavior:contain}
+.over.open{visibility:visible;opacity:1;transform:none;transition:opacity .4s ease-out,transform .7s var(--ease),visibility 0s}
+/* the scene moves back a little and dims while something is open over it */
+#gl{transition:transform .9s var(--ease)}.lock #gl{transform:scale(1.07)}
+.veil{position:fixed;inset:0;z-index:45;background:#040a14;opacity:0;pointer-events:none;transition:opacity .4s}.lock .veil{opacity:.5}
+/* the sheet arrives in its order: picture, title, buttons, then the page below */
+@keyframes up{from{opacity:0;transform:translate3d(0,34px,0)}}
+@keyframes land{from{opacity:0;transform:translate3d(0,46px,0) scale(.9)}}
+@keyframes tile{from{opacity:0;transform:translate3d(0,42px,0) scale(.94)}}
+@keyframes popx{from{opacity:0;transform:scale(.4) rotate(-90deg)}}
+.over.open .x{animation:popx .6s .28s var(--ease) backwards}
+#pj.open .pj-h img{animation:land 1.05s .06s var(--ease) backwards}
+#pj.open .pj-t>*{animation:up .8s calc(.12s + var(--o,0) * 70ms) var(--ease) backwards}.pj-t>:nth-child(2){--o:1}.pj-t>:nth-child(3){--o:2}.pj-t>:nth-child(4){--o:3}
+#pj.open .pj-b{animation:up 1s .34s var(--ease) backwards}
+#pj.open .pj-bar{animation:up .7s .4s var(--ease) backwards}
+#idx.open .idx-h>*{animation:up .7s calc(.04s + var(--o,0) * 50ms) var(--ease) backwards}.idx-h>:nth-child(2){--o:1}.idx-h>:nth-child(3){--o:2}.idx-h>:nth-child(4){--o:3}
+#idx.open .idx-g button{animation:tile .85s calc(.1s + var(--o,16) * 32ms) var(--ease) backwards}
 .lock .top{padding-right:calc(var(--gut) + var(--sb,0px))}.lock body{padding-right:var(--sb,0px)}.lock .rail{margin-right:var(--sb,0px)}
 .lock .over,.lock .game{contain:layout paint style}
 .scroll{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
@@ -265,23 +280,39 @@ code{font:600 .92em var(--font);background:var(--paper2);color:var(--paper-ink);
 .lb .c{top:16px;right:16px}.lb .p{left:16px;top:calc(50% - 26px)}.lb .n{right:16px;top:calc(50% - 26px)}
 
 /* settings */
-.set{position:fixed;z-index:40;top:calc(70px + env(safe-area-inset-top));right:var(--gut);width:min(330px,calc(100vw - 2*var(--gut)));padding:20px;border-radius:14px;background:var(--paper);color:var(--paper-ink);box-shadow:0 24px 70px rgba(4,16,30,.35);visibility:hidden;opacity:0;transform:translateY(-10px) scale(.97);transform-origin:90% 0;transition:opacity .2s,transform .5s var(--ease),visibility .2s}
-.set.open{visibility:visible;opacity:1;transform:none}
+.set{position:fixed;z-index:40;top:calc(70px + env(safe-area-inset-top));right:var(--gut);width:min(330px,calc(100vw - 2*var(--gut)));padding:20px;border-radius:14px;background:var(--paper);color:var(--paper-ink);box-shadow:0 24px 70px rgba(4,16,30,.35);visibility:hidden;opacity:0;transform:translate3d(0,-14px,0) scale(.8);transform-origin:calc(100% - 22px) -20px;transition:opacity .18s ease-in,transform .24s cubic-bezier(.5,0,.8,.4),visibility 0s .24s}
+.set>div{opacity:0;transform:translate3d(0,-14px,0);transition:opacity .15s,transform 0s .24s}
+.set.open>div{opacity:1;transform:none;transition:opacity .4s ease-out,transform .75s var(--ease);transition-delay:calc(.06s + var(--o,0) * 60ms)}.set>:nth-child(2){--o:1}.set>:nth-child(3){--o:2}
+.set-b svg{transition:transform .7s var(--ease)}.set-b[aria-expanded="true"] svg{transform:rotate(90deg)}
+.set.open{visibility:visible;opacity:1;transform:none;transition:opacity .22s ease-out,transform .62s cubic-bezier(.2,1.25,.35,1),visibility 0s}
 .set h3{font-weight:750;font-size:15px;margin-bottom:8px}.set>div+div{margin-top:18px}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;padding:3px;border-radius:13px;background:var(--paper2)}
-.seg button{min-height:40px;border-radius:10px;font-weight:650;font-size:14.5px}.seg button[aria-checked="true"]{background:var(--paper-ink);color:var(--paper)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;padding:3px;border-radius:11px;background:var(--paper2);position:relative}
+.seg::before{content:"";position:absolute;z-index:0;left:3px;top:3px;bottom:3px;width:calc((100% - 12px) / 3);border-radius:9px;background:var(--paper-ink);transform:translateX(calc(var(--k,0) * (100% + 3px)));transition:transform .5s var(--ease)}
+.seg button{min-height:40px;border-radius:10px;font-weight:650;font-size:14.5px}.seg button{position:relative;transition:color .25s}.seg button[aria-checked="true"]{color:var(--paper)}
 .set label{display:flex;justify-content:space-between;align-items:center;font-weight:650;font-size:15px;min-height:44px;cursor:pointer}
 .set input{appearance:none;width:46px;height:27px;border-radius:14px;background:var(--paper2);position:relative;transition:background-color .3s;cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--paper-line)}.set input::after{content:"";position:absolute;left:4px;top:4px;width:19px;height:19px;border-radius:50%;background:var(--paper-mute);transition:transform .4s var(--ease),background-color .3s}.set input:checked{background:var(--paper-ink)}.set input:checked::after{transform:translateX(19px);background:var(--paper)}
 
 .toast{position:fixed;z-index:90;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;padding:13px 20px;border-radius:14px;background:var(--paper-ink);color:var(--paper);font-weight:650;transition:opacity .3s,transform .6s var(--ease);pointer-events:none;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* loading */
-.load{position:fixed;inset:0;z-index:80;display:grid;place-items:center;color:var(--ink);background:linear-gradient(var(--s0),var(--s1));transition:opacity .9s .1s,visibility 0s 1s}
+.load{position:fixed;inset:0;z-index:80;overflow:hidden;color:var(--ink);background:linear-gradient(var(--s0),var(--s1));visibility:visible;transition:background-color .1s,visibility 0s 1.6s}
+.load::before{content:"";position:absolute;inset:0;z-index:-1;background:inherit;transition:opacity .9s ease-out}
+.load{background:none}.load::before{background:linear-gradient(var(--s0),var(--s1) 78%,var(--s2) 130%)}
 :root[data-theme="day"] .load{color:#0c2234}:root[data-theme="night"] .load{color:#f6f3ea}
-.ready .load{opacity:0;visibility:hidden}
-.load div{text-align:center;font-weight:600}.load b{display:block;font-weight:800;font-stretch:116%;font-size:clamp(54px,8vw,104px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.load i{display:grid;grid-template-columns:repeat(18,1fr);gap:4px;width:min(320px,70vw);margin:20px auto 14px}.load i u{height:10px;border-radius:3px;background:currentColor;opacity:.2;transform:scaleY(.5);transition:opacity .3s,transform .5s var(--ease)}.load i u.on{opacity:1;transform:none}
-
+.load p{position:absolute;left:0;right:0;top:45%;text-align:center;transition:opacity .4s,transform .7s cubic-bezier(.5,0,.8,.4)}
+.load b{display:block;font-weight:800;font-stretch:120%;font-size:clamp(30px,3.6vw,54px);line-height:1.1;letter-spacing:-.02em;overflow:hidden}
+.load b span{display:inline-block;animation:rise 1s var(--ease) backwards}.load b span+span{animation-delay:.09s}@keyframes rise{from{transform:translateY(105%)}}
+.load i{display:block;font-style:normal;font-weight:600;font-size:16px;margin-top:8px;font-variant-numeric:tabular-nums;animation:up .8s .25s var(--ease) backwards}.load em{font-style:normal}
+/* one mark per pedestal, lying flat like the ring itself */
+.load u{position:absolute;width:104px;height:42px;margin:-21px 0 0 -52px;transform:scale(calc(var(--s) * .16));opacity:0;transition:transform .7s var(--ease),opacity .4s}
+.load u::before{content:"";position:absolute;inset:0;border-radius:50%;background:currentColor}
+.load u::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--c);opacity:0;transition:opacity .35s}
+.load.go u{opacity:.34}.load u.on{transform:scale(calc(var(--s) * .62));opacity:1!important}.load u.on::after{opacity:1}
+.ready .load{visibility:hidden}.ready .load::before{opacity:0}.ready .load p{opacity:0;transform:translateY(-26px)}
+.ready .load u.on{transform:scale(calc(var(--s) * 1.5));opacity:0!important;transition:transform .8s var(--ease),opacity .5s ease-in;transition-delay:calc(.08s + var(--i) * 130ms)}
+.load.cut,.load.cut *{transition-duration:.3s!important;transition-delay:0s!important}
+.top,.tabs{opacity:0;transform:translate3d(0,-22px,0);transition:opacity .9s 1s,transform 1.2s 1s var(--ease),color .4s}.tabs{transform:translate3d(0,100%,0)}
+.ready .top,.ready .tabs{opacity:1;transform:none}
 @media (max-width:1180px){.two{grid-template-columns:1fr}}
 /* ------ phones and tablets: tab bar at the thumb, projects are swiped ------ */
 @media (max-width:900px),(max-aspect-ratio:9/10){
@@ -311,7 +342,7 @@ code{font:600 .92em var(--font);background:var(--paper2);color:var(--paper-ink);
   .about{padding:20svh var(--gut) 18svh}
   .ab-row{grid-template-columns:1fr;gap:18px;margin-top:72px}.ab-row>h2{position:static}
   .two,.how,.work>div,.pj-i{grid-template-columns:minmax(0,1fr)}.how{gap:26px}.pls button{min-height:44px}
-  .log-in{padding:80px var(--gut) calc(var(--tab) + 14px)}.log-head{flex-direction:column;gap:6px}.log-head p{font-size:15.5px}.log-foot{flex-direction:column;align-items:stretch;gap:10px}.day{width:100%;padding:14px 16px}.day li{margin-top:5px}.day ul{max-height:96px;overflow:auto}
+  .log-in{padding:104px var(--gut) calc(var(--tab) + 14px)}.log-head{flex-direction:column;gap:6px}.log-head p{font-size:15.5px}.log-foot{flex-direction:column;align-items:stretch;gap:10px}.day{width:100%;padding:14px 16px}.day li{margin-top:5px}.day ul{max-height:96px;overflow:auto}
   .log-r{width:100%}.legend{margin:10px calc(var(--gut) * -1) 0;padding:0 var(--gut);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.legend::-webkit-scrollbar{display:none}.legend button{flex:none;min-height:42px}
   .chap{flex-basis:min(78vw,380px)}
   .end{height:auto;min-height:100svh;justify-content:flex-end;padding:54svh var(--gut) calc(var(--tab) + 74px)}.end-t{width:100%;max-width:620px}.end p{margin:12px 0 18px}.end-a .btn{flex:1}
@@ -332,10 +363,10 @@ code{font:600 .92em var(--font);background:var(--paper2);color:var(--paper-ink);
 /* phones held sideways */
 @media (max-height:520px) and (orientation:landscape){
   :root{--tab:46px}.tabs a{flex-direction:row;gap:7px}.tabs svg{width:19px;height:19px}
-  .hero,.deck-w,.deck,.end{min-height:0}.hero p,.log-head p,.legend,.w-d{display:none!important}.hero-act .btn{flex:none}
+  .hero,.deck-w,.deck,.end,.log{min-height:0}.hero p,.log-head p,.legend,.w-d{display:none!important}.hero-act .btn{flex:none}
   .world{align-items:center;padding:50px var(--gut) calc(var(--tab) + 50px)}.w-txt{width:44%}h2.w-t{font-size:min(44px,calc(100cqi / (var(--n) * .735)))}.w-a .btn{min-height:44px;padding:0 14px;font-size:15px}
   .w-hit{inset:12% 0 14% auto;width:50%;height:auto}.pager{width:44%;right:auto;bottom:calc(var(--tab) + 6px)}.pager button{height:40px}
-  .log-in{padding-top:60px}.log-head h2.big{font-size:32px}.log-foot{position:absolute;right:var(--gut);bottom:calc(var(--tab) + 10px)}.day{width:270px;padding:12px 14px}
+  .log-in{padding-top:92px}.log-head h2.big{font-size:32px}.log-foot{position:absolute;right:var(--gut);bottom:calc(var(--tab) + 10px)}.day{width:270px;padding:12px 14px}
   .end{padding:64px var(--gut) calc(var(--tab) + 50px)}.end-t{width:52%}.end h2{font-size:32px}
   .game-bar{padding-top:2px;padding-bottom:2px}
 }@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}}
@@ -358,7 +389,8 @@ p{text-wrap:pretty}
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
-<div class="load" id="load" aria-hidden="true"><div><b id="loadN">0</b><i id="loadB"></i>projeler hazırlanıyor</div></div>
+<div class="load" id="load" aria-hidden="true"><p><b><span>Emir</span> <span>Yalçın</span></b><i><em id="loadN">0</em> / 17</i></p></div>
+<div class="veil" aria-hidden="true"></div>
 
 <header class="top" id="top-bar">
   <a class="mark" href="#top">Emir Yalçın</a>
@@ -1700,7 +1732,10 @@ function createStage(canvas, projects, log, prefs) {
   const labels = [];
   function cityLabels() { labels.forEach(l => city.remove(l)); labels.length = 0; const put = (s, x, z, w) => { const m = K.screen(city, w, .5, 256, (q, a, b) => { q.fillStyle = '#5c5140'; q.font = F(800, b * .8); q.textAlign = 'left'; q.textBaseline = 'middle'; q.fillText(s, 2, b / 2); }, x + w / 2, -.028, z, { rx: -Math.PI / 2, alpha: true, fps: .01 }); labels.push(m.mesh); }; [['EKİM', 0], ['KASIM', 18], ['ARALIK', 48]].forEach(([s, i]) => put(s, days[i].x - cell * .4, 3.55 * cell + .14, 2.4)); }
   const ray = new T.Raycaster(), ndc = new T.Vector2();
-  function pickDay(px, py) { ndc.set(px / vw * 2 - 1, 1 - py / vh * 2); ray.setFromCamera(ndc, cam); const h = ray.intersectObjects([fm, tm])[0]; return h ? (h.object === fm ? floors[h.instanceId].d : h.instanceId) : -1; }
+  function pickDay(px, py) { ndc.set(px / vw * 2 - 1, 1 - py / vh * 2); ray.setFromCamera(ndc, camC); const h = ray.intersectObjects([fm, tm])[0]; return h ? (h.object === fm ? floors[h.instanceId].d : h.instanceId) : -1; }
+
+  // where the pedestals will stand on the first screen, for the loading marks
+  function spots() { const L = views.hero(), c = cam.clone(); c.position.copy(L.p); c.lookAt(L.l); c.setViewOffset(vw, vh, L.ox * vw, (L.oy) * vh, vw, vh); c.updateMatrixWorld(); return Array.from({ length: N }, (_, i) => { const a = i / N * TAU, q = tmp.set(Math.sin(a) * RAD, 0, Math.cos(a) * RAD); const z = q.distanceTo(c.position); q.project(c); return { x: (q.x + 1) / 2 * vw, y: (1 - q.y) / 2 * vh, s: 47 / z * vh / 730 }; }); }
 
   // ---- sizes
   let vw = 1, vh = 1, dpr = 1, wide = true, nameKey = '';
@@ -1713,12 +1748,18 @@ function createStage(canvas, projects, log, prefs) {
   const views = {
     hero: () => wide ? { p: v3(0, 11.5, 47), l: v3(0, .4, 0), ox: 0, oy: .05, f: 30, sh: 21 } : { p: v3(0, 20, 60), l: v3(0, 1.2, 0), ox: 0, oy: .115, f: 30, sh: 21 },
     worlds: () => { const s = clamp((vw / vh - .95) / .75); return wide ? { p: v3(0, 4.6, RAD + 11.2 + (1 - s) * 2.5), l: v3(0, 1.32, RAD), ox: -.15 - s * .035, oy: 0, f: 30, sh: 3.7 } : { p: v3(0, 5, RAD + 17.4 + clamp(.52 - vw / vh, 0, .2) * 22), l: v3(0, 1.4, RAD), ox: 0, oy: .225, f: 30, sh: 3.7 }; },
-    about: () => ({ p: v3(0, 15, 78), l: v3(0, 0, 0), ox: 0, oy: -.72, f: 30, sh: 21 }),
+    about: () => ({ p: v3(0, 15, 78), l: v3(0, 0, 0), ox: 0, oy: -.85, f: 30, sh: 21 }),
     log: () => wide ? { p: v3(9.9, -70.2, 16.4), l: v3(0, -79.2, .1), ox: .0, oy: -.125, f: 30, sh: 7 } : { p: v3(15.5, -62.5, 25), l: v3(0, -79.6, .2), ox: 0, oy: -.06, f: 30, sh: 7 },
-    journey: () => ({ p: v3(0, 15, wide ? 70 : 74), l: v3(0, 0, 0), ox: 0, oy: wide ? -.4 : -.33, f: 30, sh: 21 }),
+    journey: () => ({ p: v3(0, 15, wide ? 70 : 74), l: v3(0, 0, 0), ox: 0, oy: (wide ? -.4 : -.33) + st.jy, f: 30, sh: 21 }),
     contact: () => views.worlds(),
   };
-  const st = { from: 'hero', to: 'hero', mix: 0, p: 0, grow: 0, day: 0, dayT: 0, t: 0, spin: 0, par: [0, 0], parT: [0, 0], intro: 0 };
+  // The page is a line of stops; st.s says where on it the camera is (0 hero, 1 worlds … 5 contact).
+  // The city of the log is a layer of its own with its own camera and is tied to its section by st.city
+  // (screens away from its place), so the camera never has to travel through the ring to reach it.
+  const LINE = ['hero', 'worlds', 'about', 'log', 'journey', 'contact'], camC = new T.PerspectiveCamera(30, 1, .5, 400);
+  // while the log is on screen the ring waits out of sight below: at first where the text section left it, later where the journey picks it up
+  const viewAt = (n, k) => n !== 'log' ? views[n]() : k === 2 ? views.about() : Object.assign(views.journey(), { oy: -1.15 });
+  const st = { s: 0, city: -1.3, jy: 0, v: 0, p: 0, grow: 0, day: 0, dayT: 0, t: 0, spin: 0, par: [0, 0], parT: [0, 0], intro: 0 };
   const cA = new T.Color(), cB = new T.Color(), mixC = (o, a, b, m) => o.copy(cA.set(a)).lerp(cB.set(b), m);
   let skyNow = null, inkNow = '';
   const base = { sky: [new T.Color(), new T.Color(), new T.Color()], key: [new T.Color(), 1], name: [new T.Color(), new T.Color(), new T.Color()], stars: 0, clouds: 0, ink: 'light' };
@@ -1730,14 +1771,16 @@ function createStage(canvas, projects, log, prefs) {
 
   let fly = null, yawS = 0; const pose = { p: v3(0, 0, 0), l: v3(0, 0, 0), ox: 0, oy: 0, r: 0 };
   // remember where the camera is now; the next frames travel from here to the live view
-  function takeOff(d) { fly = { u: 0, d, a: Object.assign({}, pose, { p: pose.p.clone(), l: pose.l.clone(), sky: cur.sky.map(c => c.clone()), stars: cur.stars, clouds: cur.clouds, key: cur.key.clone(), ki: cur.ki }) }; }
+  function takeOff(d) { fly = { u: 0, d, a: Object.assign({}, pose, { p: pose.p.clone(), l: pose.l.clone(), sky: cur.sky.map(c => c.clone()), stars: cur.stars, clouds: cur.clouds, key: cur.key.clone(), ki: cur.ki, city: cityNow }) }; }
+  let cityNow = -1.3;
   // everything is drawn once behind the loading screen, so nothing has to be prepared while scrolling;
   // the time it takes also decides the resolution for this device
   function warm() {
     const all = []; scene.traverse(o => { all.push([o, o.frustumCulled, o.visible]); o.frustumCulled = false; o.visible = true; }); R.shadowMap.needsUpdate = true; R.render(scene, cam); all.forEach(([o, f, v]) => { o.frustumCulled = f; o.visible = v; });
-    if (prefs.quality !== 'auto') return; const keep = [st.from, st.to, st.mix, st.p, st.intro], g = R.getContext(), px = new Uint8Array(4), one = () => { frame(.016, 0); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); };
-    st.from = st.to = 'worlds'; st.mix = 1; st.p = 4; st.intro = 1; one(); one(); const T0 = []; for (let i = 0; i < 5; i++) { const t0 = performance.now(); one(); T0.push(performance.now() - t0); } T0.sort((a, b) => a - b); perf.ms = T0[1];
-    [st.from, st.to, st.mix, st.p, st.intro] = keep; W.forEach(o => { o.sk = o.sc = undefined; });
+    { const c = st.city; st.city = 0; frame(.016, 0); st.city = c; st.grow = 0; }
+    if (prefs.quality !== 'auto') return; const keep = [st.s, st.p, st.intro], g = R.getContext(), px = new Uint8Array(4), one = () => { frame(.016, 0); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); };
+    st.s = 1; st.p = 4; st.intro = 1; one(); one(); const T0 = []; for (let i = 0; i < 5; i++) { const t0 = performance.now(); one(); T0.push(performance.now() - t0); } T0.sort((a, b) => a - b); perf.ms = T0[1];
+    [st.s, st.p, st.intro] = keep; W.forEach(o => { o.sk = o.sc = undefined; });
     if (perf.ms > 7) { const want = clamp(Math.sqrt(7 / perf.ms), .5, 1); scale = Math.max(want, Math.min(1, .9 / dpr)); resize(vw, vh); }
   }
   const perf = { ms: 0 };
@@ -1746,69 +1789,91 @@ function createStage(canvas, projects, log, prefs) {
 
   function frame(dt, dtAnim) {
 
-    st.t += dtAnim; st.day = damp(st.day, st.dayT, 3.2, dt); if (Math.abs(st.day - st.dayT) < .002) st.day = st.dayT; blendBase(); const t = st.t, m = smooth(st.mix), A = views[st.from](), B = views[st.to]();
-    let inWorlds = (st.from === 'worlds' ? 1 - m : 0) + (st.to === 'worlds' ? m : 0), onC = (st.from === 'contact' ? 1 - m : 0) + (st.to === 'contact' ? m : 0), hero = (st.from === 'hero' ? 1 - m : 0) + (st.to === 'hero' ? m : 0), logW = (st.from === 'log' ? 1 - m : 0) + (st.to === 'log' ? m : 0);
+    st.t += dtAnim; st.day = damp(st.day, st.dayT, 3.2, dt); if (Math.abs(st.day - st.dayT) < .002) st.day = st.dayT; blendBase(); const t = st.t, sk = Math.min(4, Math.floor(st.s)), from = LINE[sk], to = LINE[sk + 1], m = smooth(st.s - sk), A = viewAt(from, sk), B = viewAt(to, sk);
+    const wgt = n => (from === n ? 1 - m : 0) + (to === n ? m : 0); let inWorlds = wgt('worlds'), onC = wgt('contact'), hero = wgt('hero');
     const free = 1 - inWorlds - onC, fl = fly && fly.u < 1;
     // ring rotation: turns by itself while no world is in front
     st.spin += dtAnim * .055 * clamp(free); if (st.spin > Math.PI) st.spin -= TAU;
     const slot = st.p + (projects.length - st.p) * onC, turn = -slot / N * TAU;
-    ring.rotation.y = turn + (st.spin + (st.intro < 1 ? (1 - Math.pow(st.intro, .4)) * -2.2 : 0)) * free;
+    // the opening: the ring stands exactly where the loading marks were and starts to turn from there
+    ring.rotation.y = turn + (st.spin + smooth(clamp(st.intro * 1.15 - .15)) * .62) * free;
     
 
 
     // camera; long moves arc through the air
     cam.position.lerpVectors(A.p, B.p, m); look.lerpVectors(A.l, B.l, m);
-    if (st.to === 'worlds' && st.from === 'hero') cam.position.y += Math.sin(m * Math.PI) * 1.5;
-    if (st.intro < 1) { const e = 1 - Math.pow(1 - st.intro, 3); cam.position.multiplyScalar(1 + (1 - e) * .55); cam.position.y += (1 - e) * 16; }
+    if (sk === 0) cam.position.y += Math.sin(m * Math.PI) * 1.5;
+    // running past several projects at once: step back so the ring is seen turning instead of rushing by
+    { const r = smooth(clamp((Math.abs(st.v) - 2.2) / 7)) * inWorlds; cam.position.y += 3.5 * r; cam.position.z += 11 * r; }
+    if (st.intro < 1) { const q = st.intro, e = Math.sin(Math.PI * Math.min(1, q * 1.02)) * (1 - q); cam.position.y += e * 5; cam.position.z -= e * 5; }
     for (let i = 0; i < 2; i++) st.par[i] = damp(st.par[i], st.parT[i], 4, dt);
     const pk = (cam.position.distanceTo(look)) * .035; cam.position.x += st.par[0] * pk; cam.position.y += st.par[1] * -pk * .6;
     
 
-    let ox = A.ox + (B.ox - A.ox) * m, oy = A.oy + (B.oy - A.oy) * m, e = 1;
+    let skyW = inWorlds, skyC = onC, skyX = null, tour = false, sf = slot, ext = A.sh + (B.sh - A.sh) * m, air = smooth(clamp((Math.abs(st.v) - 2.2) / 7)) * inWorlds, ox = A.ox + (B.ox - A.ox) * m, oy = A.oy + (B.oy - A.oy) * m, e = 1;
     if (fl) {
       fly.u = Math.min(1, fly.u + dt / fly.d); const q = fly.u; e = q < .5 ? 4 * q * q * q : 1 - Math.pow(2 - 2 * q, 3) / 2; const a = fly.a, l = (x, y) => x + (y - x) * e;
-      cam.position.lerpVectors(a.p, cam.position, e); look.lerpVectors(a.l, look, e); ox = l(a.ox, ox); oy = l(a.oy, oy);
-      let dr = (ring.rotation.y - a.r) % TAU; if (dr > Math.PI) dr -= TAU; if (dr < -Math.PI) dr += TAU; ring.rotation.y = a.r + dr * e;
-      inWorlds = l(a.w, inWorlds); onC = l(a.c, onC); hero = l(a.h, hero); logW = l(a.g, logW);
-    }
-    ring.visible = fl || logW < .75; city.visible = logW > .02;
+      const hid = st.s > 1.998 && st.s < 3.002, dir = Math.sign(st.s - a.s) || 1; skyW = l(a.w, inWorlds); skyC = l(a.c, onC); skyX = l(a.ox, ox);
+      if (hid && a.hid) { /* the ring is out of sight at both ends */ }
+      else if (hid) { cam.position.copy(a.p); look.copy(a.l); ox = a.ox; oy = a.oy + 1.25 * dir * e; ring.rotation.y = a.r; inWorlds = a.w; onC = a.c; hero = a.h; sf = a.slot; ext = a.sh; } // it leaves the way the page moves
+      else if (a.hid) oy -= 1.25 * dir * (1 - e); // and comes in the same way
+      else {
+        tour = true; cam.position.lerpVectors(a.p, cam.position, e); look.lerpVectors(a.l, look, e); ox = l(a.ox, ox); oy = l(a.oy, oy);
+        let dr = (ring.rotation.y - a.r) % TAU; if (dr > Math.PI) dr -= TAU; if (dr < -Math.PI) dr += TAU; ring.rotation.y = a.r + dr * e;
+        inWorlds = l(a.w, inWorlds); onC = l(a.c, onC); hero = l(a.h, hero);
+        // from one project to a distant one: rise, let the ring turn below, come down again
+        const b = Math.sin(Math.PI * e) * Math.min(1, Math.abs(dr) / 1.6) * Math.min(1, a.w + a.c) * Math.min(1, inWorlds + onC); cam.position.y += 6.5 * b; cam.position.z += 19 * b;
+      }
+    }    if (tour) air = Math.max(air, smooth(clamp(Math.sin(Math.PI * e) * 1.7)));
+    const ringOn = fl || st.s < 1.998 || st.s > 3.002; ring.visible = ringOn;
+    cityNow = st.city; if (fl && Math.min(Math.abs(fly.a.city), Math.abs(st.city)) < 1) cityNow = fly.a.city + (st.city - fly.a.city) * e; const cityOn = Math.abs(cityNow) < 1.2;
+    if (cityOn && Math.abs(cityNow) < .62) st.grow = Math.min(1, st.grow + dt / 1.9);
     cam.lookAt(look); cam.setViewOffset(vw, vh, ox * vw, oy * vh, vw, vh);
-    Object.assign(pose, { ox, oy, w: inWorlds, c: onC, h: hero, g: logW, r: ring.rotation.y }); pose.p.copy(cam.position); pose.l.copy(look);
+    Object.assign(pose, { s: st.s, hid: st.s > 1.998 && st.s < 3.002 && !fl, slot: sf, sh: ext, ox, oy, w: inWorlds, c: onC, h: hero, r: ring.rotation.y }); pose.p.copy(cam.position); pose.l.copy(look);
     { let dy = (turn - yawS) % TAU; if (dy > Math.PI) dy -= TAU; if (dy < -Math.PI) dy += TAU; yawS += dy * (fl ? 1 - Math.exp(-3 * dt) : 1); }
     // sky and light follow the world in front
-    const i0 = Math.floor(st.p), fr = st.p - i0, i1 = Math.min(projects.length - 1, i0 + 1), u = smooth((fr - .25) / .5), P0 = pal(i0), P1 = pal(i1), Bs = base, w = smooth((inWorlds - .25) / .6);
+    const i0 = Math.floor(st.p), fr = st.p - i0, i1 = Math.min(projects.length - 1, i0 + 1), u = smooth((fr - .25) / .5), P0 = pal(i0), P1 = pal(i1), Bs = base, w = smooth((skyW - .25) / .6);
     for (let i = 0; i < 3; i++) { mixC(cur.sky[i], P0.sky[i], P1.sky[i], u); cur.sky[i].lerp(cB.set(Bs.sky[i]), 1 - w); }
     cur.stars = (P0.stars || 0) * (1 - u) + (P1.stars || 0) * u; cur.stars = cur.stars * w + Bs.stars * (1 - w); cur.clouds = ((P0.clouds || 0) * (1 - u) + (P1.clouds || 0) * u) * w + Bs.clouds * (1 - w);
     cur.key.copy(cA.set(P0.key[0])).lerp(cB.set(P1.key[0]), u).lerp(cB.set(Bs.key[0]), 1 - w); cur.ki = (P0.key[1] * (1 - u) + P1.key[1] * u) * w + Bs.key[1] * (1 - w);
     if (fl) { const a = fly.a; for (let i = 0; i < 3; i++) cur.sky[i].copy(cA.copy(a.sky[i]).lerp(cur.sky[i], e)); cur.stars = a.stars + (cur.stars - a.stars) * e; cur.clouds = a.clouds + (cur.clouds - a.clouds) * e; cur.key.copy(cA.copy(a.key).lerp(cur.key, e)); cur.ki = a.ki + (cur.ki - a.ki) * e; }
-    skyU.a.value.copy(cur.sky[0]); skyU.b.value.copy(cur.sky[1]); skyU.c.value.copy(cur.sky[2]); skyU.st.value = cur.stars; skyU.cl.value = cur.clouds; skyU.t.value = t; skyU.yaw.value = -yawS * .35 + st.par[0] * .02; skyU.gy.value = wide ? .16 : .16 + .44 * Math.max(inWorlds, onC); skyU.gx.value = .5 - ox * .9; skyU.y.value = hero * .05;
-    scene.fog.color.copy(cur.sky[1]).lerp(cur.sky[2], .25); const dist = cam.position.distanceTo(look), near = Math.max(inWorlds, onC); scene.fog.near = (dist * (.95 - near * .0) + near * 2); scene.fog.far = scene.fog.near + 62 - near * 40;
-    if (logW > .02) { scene.fog.near = 60; scene.fog.far = 160; }
+    skyU.a.value.copy(cur.sky[0]); skyU.b.value.copy(cur.sky[1]); skyU.c.value.copy(cur.sky[2]); skyU.st.value = cur.stars; skyU.cl.value = cur.clouds; skyU.t.value = t; skyU.yaw.value = -yawS * .35 + st.par[0] * .02; skyU.gy.value = wide ? .16 : .16 + .44 * Math.max(skyW, skyC); skyU.gx.value = .5 - (skyX === null ? ox : skyX) * .9; skyU.y.value = hero * .05;
+    scene.fog.color.copy(cur.sky[1]).lerp(cur.sky[2], .25); const dist = cam.position.distanceTo(look), near = Math.max(inWorlds, onC) * (1 - air); scene.fog.near = (dist * (.95 - near * .0) + near * 2); scene.fog.far = scene.fog.near + 62 - near * 40;
+
     hemi.color.copy(cur.sky[0]).lerp(cA.set('#ffffff'), .62).convertSRGBToLinear(); hemi.groundColor.copy(cur.sky[1]).lerp(cA.set('#6b4a35'), .5).convertSRGBToLinear(); hemi.intensity = .2 + cur.ki * .24;
     key.color.copy(cur.key).convertSRGBToLinear(); key.intensity = cur.ki * 1.42;
-    const sh = A.sh + (B.sh - A.sh) * m; foc.copy(look).setY(look.y - .6); key.target.position.copy(foc); key.position.copy(foc).add(tmp.set(-.62, 1.15, .72).multiplyScalar(sh * 1.9 + 4)); const sc = key.shadow.camera; if (Math.abs(sc.right - sh) > .01) { sc.left = sc.bottom = -sh; sc.right = sc.top = sh; sc.near = .5; sc.far = sh * 5 + 14; sc.updateProjectionMatrix(); }
+    const sh = ext; foc.copy(look).setY(look.y - .6); key.target.position.copy(foc); key.position.copy(foc).add(tmp.set(-.62, 1.15, .72).multiplyScalar(sh * 1.9 + 4)); const sc = key.shadow.camera; if (Math.abs(sc.right - sh) > .01) { sc.left = sc.bottom = -sh; sc.right = sc.top = sh; sc.near = .5; sc.far = sh * 5 + 14; sc.updateProjectionMatrix(); }
 
     // worlds
-    const sf = slot; let front = null;
-    for (const o of W) { if (!o) continue; let ds = o.i - sf; if (ds > N / 2) ds -= N; if (ds < -N / 2) ds += N; const d = Math.abs(ds); const near1 = Math.max(inWorlds, onC); const f = near1 > .5 ? clamp(1.15 - d) : .3; const want = fl && fly.u < .5 || near1 < .9 || ds < (wide ? 3.3 : 1.7) && ds > -1.5; o.vis = o.vis === undefined ? 1 : damp(o.vis, want ? 1 : 0, 6, dt); o.h.visible = o.vis > .01 && !(near1 > .97 && o.sk > 9.3 && ds < -.9); if (!o.h.visible || !ring.visible) continue; if (d < .5) front = o;
+    let front = null;
+    for (const o of W) { if (!o) continue; let ds = o.i - sf; if (ds > N / 2) ds -= N; if (ds < -N / 2) ds += N; const d = Math.abs(ds); const near1 = Math.max(inWorlds, onC); const f = near1 > .5 ? clamp(1.15 - d) : .3; const want = tour && fly.u < .5 || air > .05 || near1 < .9 || ds < (wide ? 3.3 : 1.7) && ds > -1.5; o.vis = o.vis === undefined ? 1 : damp(o.vis, want ? 1 : 0, want ? 14 : 6, dt); o.h.visible = o.vis > .01 && !(near1 > .97 && o.sk > 9.3 && ds < -.9); if (!o.h.visible || !ring.visible) continue; if (d < .5) front = o;
       // miniatures at the back of the ring do not need to cast shadows
       const cast = Math.cos(o.i / N * TAU + ring.rotation.y) > -.1; if (o.cast !== cast) { if (!o.casters) { o.casters = []; o.h.traverse(x => { if (x.castShadow) o.casters.push(x); }); } o.cast = cast; o.casters.forEach(x => { x.castShadow = cast; }); }
       if (!o.drag) { o.yaw += o.vyaw * dt; o.vyaw *= Math.exp(-2.6 * dt); if (f < .4) o.yaw = damp(o.yaw, 0, 3, dt); }
-      o.spin.rotation.y = -.5 + o.yaw + Math.sin(t * .22 + o.i) * .13; const s = near1 > .001 ? 1 - (1 - f) * .12 * near1 : 1; const sk = near1 * (wide ? 10 : 13) * smooth((-ds - .12) / .8); o.sc = damp(o.sc === undefined ? s : o.sc, s, 9, dt); o.sk = damp(o.sk === undefined ? sk : o.sk, sk, 9, dt); o.spin.scale.setScalar(o.sc * o.vis); o.spin.position.y = Math.sin(t * .6 + o.i * 1.3) * .07 - o.sk + (st.intro < 1 ? -(1 - smooth(st.intro * 2.2 - o.i / N)) * 14 : 0);
+      o.spin.rotation.y = -.5 + o.yaw + Math.sin(t * .22 + o.i) * .13; const s = near1 > .001 ? 1 - (1 - f) * .12 * near1 : 1; const sk = near1 * (wide ? 10 : 13) * smooth((-ds - .12) / .8); o.sc = damp(o.sc === undefined ? s : o.sc, s, 9, dt); o.sk = damp(o.sk === undefined ? sk : o.sk, sk, 9, dt); o.spin.scale.setScalar(o.sc * o.vis); o.spin.position.y = Math.sin(t * .6 + o.i * 1.3) * .07 - o.sk; if (st.intro < 1) { const q = clamp(st.intro * 2.9 - .12 - Math.min(o.i, N - o.i) * .13), c = q - 1, b = 1 + 2.1 * c * c * c + 1.1 * c * c; o.spin.scale.multiplyScalar(q ? b : .0001); o.spin.position.y += (1 - q) * (1 - q) * 1.6; o.spin.rotation.y -= (1 - b) * 1.5; }
       if (f > .02 || hero > .02 || near1 < .5) { if (o.tint) o.tint(st.day); K.live.k = f > .4 ? 1 : .12; o.tick(t, dtAnim, f, dpr); } }
     if (front && Math.max(inWorlds, onC) > .3) { const l = front.lamp, k = smooth(1 - Math.abs(front.i - sf) * 2.2) * Math.max(inWorlds, onC); front.spin.updateWorldMatrix(true, false); lamp.position.set(...l[2]).applyMatrix4(front.spin.matrixWorld); lamp.color.set(l[0]).convertSRGBToLinear(); lamp.intensity = l[1] * k * 1.6; } else lamp.intensity = 0;
 
     // name
     nameM.visible = hero > .02; if (nameM.visible) { const nw = wide ? Math.min(NM.w, 25.6 * (vw / vh) * .96) : 25 * (vw / vh) * NM.w2; nameM.scale.set(nw, nw * nameM.userData.r, 1); nameM.position.set(0, wide ? NM.y : NM.y2, 0); nameU.bend.value.set(wide ? NM.z : NM.z2, (wide ? NM.d : NM.d2) / (nw * nameM.userData.r)); nameM.quaternion.copy(cam.quaternion); nameU.t.value = t; nameU.op.value = smooth(hero * 1.6 - .5); nameU.inn.value = smooth((st.intro - .35) / .65); const nc = Bs.name; nameU.a.value.set(nc[0]); nameU.b.value.set(nc[1]); nameU.c.value.set(nc[2]); }
-    if (city.visible) { growCity(st.grow); tintCity(); city.rotation.y = damp(city.rotation.y, st.par[0] * -.12, 5, dt); }
 
-    R.shadowMap.needsUpdate = true;
-    R.render(scene, cam);
+
+    // two layers, each seen by its own camera: the ring (with the sky) and, over it, the city
+    const nameOn = nameM.visible; city.visible = false; sky.visible = true;
+    if (ringOn || !cityOn) { R.shadowMap.needsUpdate = ringOn; R.render(scene, cam); sky.visible = false; }
+    if (cityOn) {
+      growCity(st.grow); tintCity(); city.rotation.y = damp(city.rotation.y, st.par[0] * -.12, 5, dt);
+      const L = views.log(); camC.position.copy(L.p); camC.position.x += st.par[0] * .6; camC.position.y -= st.par[1] * .4; camC.aspect = vw / vh; camC.lookAt(L.l); camC.setViewOffset(vw, vh, L.ox * vw, (L.oy + cityNow) * vh, vw, vh); camC.updateMatrixWorld();
+      city.visible = true; ring.visible = nameM.visible = false; const li = lamp.intensity; lamp.intensity = 0; scene.fog.near = 90; scene.fog.far = 220;
+      foc.copy(L.l); foc.y -= .6; key.target.position.copy(foc); key.position.copy(foc).add(tmp.set(-.62, 1.15, .72).multiplyScalar(L.sh * 1.9 + 4)); sc.left = sc.bottom = -L.sh; sc.right = sc.top = L.sh; sc.far = L.sh * 5 + 14; sc.updateProjectionMatrix();
+      const both = !sky.visible; R.autoClear = !both; if (both) R.clearDepth(); R.shadowMap.needsUpdate = true; R.render(scene, camC); R.autoClear = true;
+      ring.visible = ringOn; nameM.visible = nameOn; lamp.intensity = li;
+    }
     res.ink = w > .5 ? (u > .5 ? P1.ink : P0.ink) : Bs.ink; res.base = Bs.ink; res.sky = cur.sky; res.idx = Math.round(st.p); res.front = front;
     return res;
   }
   let tickN = 0; R.shadowMap.autoUpdate = false;
-  return { takeOff, warm, perf, pickWorld, get flying() { return !!fly && fly.u < 1; }, build, N, st, frame, resize, W, R, drawName, cityLabels, pickDay, setHot(i) { hot = i; }, setFilter(p) { filt = p; }, get hot() { return hot; },
+  return { spots, takeOff, warm, perf, pickWorld, get flying() { return !!fly && fly.u < 1; }, build, N, st, frame, resize, W, R, drawName, cityLabels, pickDay, setHot(i) { hot = i; }, setFilter(p) { filt = p; }, get hot() { return hot; },
     lower() { if (dpr > 1.02 && prefs.quality !== 'high') { scale *= .86; resize(vw, vh); return true; } return false; }, setQuality() { scale = 1; const on = prefs.quality !== 'low'; if (R.shadowMap.enabled !== on) { R.shadowMap.enabled = on; scene.traverse(o => { if (o.material) o.material.needsUpdate = true; }); } resize(vw, vh); },
     scene, cam, views, NM };
 }
@@ -1873,6 +1938,7 @@ const best = LOG_COUNTS.indexOf(Math.max(...LOG_COUNTS)); showDay(best);
 let stage = null, running = false;
 if (prefs.gl && window.THREE) stage = createStage($('#gl'), PROJECTS, { days: DAYS }, prefs);
 
+
 if (!stage) root.classList.add('no-gl');
 
 /* ---- day and night ---- */
@@ -1903,31 +1969,34 @@ let curW = -1, navNow = null, ink = '', inkB = '';
 const navA = $$('.top nav a,.tabs a'), railA = $$('#rail a'), rail = $('#rail'), bar = $('#top-bar'), pager = $('#pager'), pgN = $('#pgN'), pgB = $('#pgB');
 // the scene follows the page through a soft spring, so a rough wheel or a flick never reaches the camera
 let ys = 0;
-function scene_(y, vh) {
-  // which section is arriving
-  let k = 0; for (let i = 1; i < secs.length; i++) if (y + vh > M.tops[i]) k = i;
-  const mix = k ? clamp((y + vh - M.tops[k]) / Math.min(vh, M.hs[k])) : 0;
-  if (stage) { const s = stage.st; s.from = secs[Math.max(0, k - 1)].dataset.view; s.to = secs[k].dataset.view; s.mix = mix; s.p = pos.p; s.grow = clamp((y + vh * .35 - M.tops[3]) / (M.hs[3] - vh * .75)); }
-}
-// which project is in front. On a wide screen the scroll only chooses the project; the way there is a spring of
+// critically damped spring: starts and lands without a jolt
+function spring(o, k, t, w, dt) { const q = w * dt, e = 1 / (1 + q + .48 * q * q + .235 * q * q * q), v = k + 'v', c = o[k] - t, m = ((o[v] || 0) + w * c) * dt; o[v] = ((o[v] || 0) - w * m) * e; o[k] = t + (c + m) * e; if (Math.abs(o[k] - t) < .0004 && Math.abs(o[v]) < .002) { o[k] = t; o[v] = 0; } }
+const line = { s: 0 };
+function scene_(dt, now) {
+  const y = scrollY, vh = M.vh; let k = 0; for (let i = 1; i < secs.length; i++) if (y + vh > M.tops[i]) k = i;
+  const t = k ? k - 1 + clamp((y + vh - M.tops[k]) / Math.min(vh, M.hs[k])) : 0;
+  if (now) { line.s = t; line.sv = 0; } else spring(line, 's', t, 7.5, dt);
+  if (stage) { const s = stage.st; s.s = line.s; s.p = pos.p; s.v = pos.pv || 0; s.city = clamp((y - M.tops[3]) / (lastH || vh), -1.3, 1.3); s.jy = clamp((y - M.tops[4]) / (lastH || vh), -1, 0); }
+}// which project is in front. On a wide screen the scroll only chooses the project; the way there is a spring of
 // its own, so a transition always runs to the end at the same calm pace and never stops halfway.
-const LASTP = PROJECTS.length - 1, pos = { p: 0, v: 0, i: 0 };
+const LASTP = PROJECTS.length - 1, pos = { p: 0, i: 0 };
 function walk(y, dt, now) {
-  if (mob) { const t = clamp(deck.scrollLeft / M.dw, 0, LASTP); pos.i = Math.round(t); pos.v = 0; pos.p = now || Math.abs(t - pos.p) < .001 ? t : damp(pos.p, t, 22, dt); return; }
+  if (mob) { const t = clamp(deck.scrollLeft / M.dw, 0, LASTP); pos.i = Math.round(t); pos.pv = 0; pos.p = now || Math.abs(t - pos.p) < .001 ? t : damp(pos.p, t, 22, dt); return; }
   const r = clamp((y - M.w0) / M.wh, 0, LASTP); pos.i = Math.round(r); const t = clamp(pos.i + (r - pos.i) * .14, 0, LASTP);
-  if (now) { pos.p = t; pos.v = 0; return; }
-  // critically damped: starts and lands without a jolt
-  const w = 5.4, q = w * dt, e = 1 / (1 + q + .48 * q * q + .235 * q * q * q), c = pos.p - t, m = (pos.v + w * c) * dt; pos.v = (pos.v - w * m) * e; pos.p = t + (c + m) * e;
+  if (now) { pos.p = t; pos.pv = 0; return; }
+  spring(pos, 'p', t, 5.4, dt);
+
+
 }
 function sync(t, dt) {
   const vh = M.vh, y = scrollY; ys = Math.abs(y - ys) < .3 ? y : damp(ys, y, lenis ? 14 : 9, dt);
-  walk(y, dt); scene_(ys, vh);
+  walk(y, dt); scene_(dt);
   const wi = y > M.w0 - vh * .55 && y < M.w0 + M.hs[1] - vh * .45 ? pos.i : -1;
   if (wi !== curW) { if (arts[curW]) arts[curW].classList.remove('on'); if (arts[wi]) arts[wi].classList.add('on'); railA.forEach((a, i) => a.setAttribute('aria-current', i === wi)); rail.classList.toggle('show', wi >= 0); curW = wi; if (wi >= 0) { pgN.textContent = wi + 1; pgB.style.transform = `scaleX(${(wi + 1) / PROJECTS.length})`; $('.pv', pager).disabled = wi === 0; $('.nx', pager).disabled = wi === LASTP; } }
   // reading
   if (Math.abs(y + vh - M.tops[2]) < vh * 2.4) { const n = clamp((vh * 1.02 - M.say + y) / (M.sayH + vh * .3)) * words.length; words.forEach((w, i) => { const on = i < n; if (w.on !== on) { w.on = on; w.classList.toggle('on', on); } }); }
   let n = ''; for (let i = 0; i < secs.length; i++) if (y + vh * .5 > M.tops[i]) n = secs[i].dataset.nav; if (n !== navNow) { navNow = n; navA.forEach(a => a.setAttribute('aria-current', a.hash === '#' + (n || 'top') || a.dataset.also === n && n !== '')); }
-  const inAbout = y > M.tops[2] - 80 && y < M.tops[2] + M.hs[2] || y > M.tops[4] - 80 && y < M.tops[4] + M.hs[4]; if (bar.b !== inAbout) { bar.b = inAbout; bar.classList.toggle('blur', inAbout); }
+  const inAbout = y > M.tops[2] - 80 && y < M.tops[5] - vh * .4; if (bar.b !== inAbout) { bar.b = inAbout; bar.classList.toggle('blur', inAbout); }
 }
 $('.pv', pager).addEventListener('click', () => goWorld(Math.max(0, curW - 1))); $('.nx', pager).addEventListener('click', () => goWorld(Math.min(LASTP, curW + 1)));
 /* ---- main loop with automatic quality ---- */
@@ -1940,7 +2009,7 @@ function loop(now) {
   if (!running || covered) return;
   sync(reduce ? 0 : now / 1000, dt);
   if (stage) {
-    if (stage.st.intro < 1) stage.st.intro = reduce ? 1 : Math.min(1, stage.st.intro + dt / 2.8);
+    if (stage.st.intro < 1) stage.st.intro = reduce ? 1 : Math.min(1, stage.st.intro + dt / 3);
     const r = stage.frame(dt, reduce ? 0 : dt);
     // every world carries its own text colour; only the header and the rail have to follow the sky
     if (r.ink !== ink) { ink = r.ink; bar.dataset.ink = rail.dataset.ink = pager.dataset.ink = ink; }
@@ -2015,13 +2084,13 @@ $$('.js-close').forEach(b => b.addEventListener('click', back));
 let flyT = 0;
 const jump = (id, now) => {
   let el = document.getElementById(id); if (!el) return; const wi = stops.indexOf(el), side = mob && wi >= 0; if (side) el = wrapW;
-  const y = id === 'top' ? 0 : Math.round(el.getBoundingClientRect().top + scrollY + (id === 'projeler' || side ? 2 : id === 'gunluk' ? (el.offsetHeight - innerHeight) * .8 : 0)), far = Math.abs(y - scrollY) > innerHeight * 2.2 || side && (Math.abs(wi - pos.i) > 2 || Math.abs(y - scrollY) > innerHeight * .6);
-  const put = () => { if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo({ top: y, behavior: 'instant' }); if (side) deck.scrollTo({ left: wi * deck.clientWidth, behavior: 'instant' }); ys = scrollY; walk(ys, 0, true); };
+  const y = id === 'top' ? 0 : Math.round(el.getBoundingClientRect().top + scrollY + (id === 'projeler' || side ? 2 : 0)), far = Math.abs(y - scrollY) > innerHeight * 2.2 || side && (Math.abs(wi - pos.i) > 2 || Math.abs(y - scrollY) > innerHeight * .6);
+  const put = () => { if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo({ top: y, behavior: 'instant' }); if (side) deck.scrollTo({ left: wi * deck.clientWidth, behavior: 'instant' }); ys = scrollY; walk(ys, 0, true); scene_(0, true); };
   if (now || reduce) return put();
   if (!far && side) { deck.scrollTo({ left: wi * deck.clientWidth, behavior: 'smooth' }); if (Math.abs(y - scrollY) < innerHeight * .2) return; }
   if (!far) return lenis ? lenis.scrollTo(y, { duration: 1.25, easing: u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2 }) : scrollTo({ top: y, behavior: 'smooth' });
   // far away: the camera leaves for the new place directly instead of rushing past everything in between
-  root.classList.add('fly'); clearTimeout(flyT); flyT = setTimeout(() => { if (stage) stage.takeOff(1.9); put(); flyT = setTimeout(() => root.classList.remove('fly'), stage ? 1250 : 60); }, 220);
+  root.classList.add('fly'); clearTimeout(flyT); flyT = setTimeout(() => { if (stage) stage.takeOff(2.1); put(); flyT = setTimeout(() => root.classList.remove('fly'), stage ? 1450 : 60); }, 220);
 };
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); const id = a.hash.slice(1); layers.length ? backThen(() => jump(id)) : jump(id); });
 
@@ -2037,7 +2106,7 @@ const decoded = src => { const m = new Image(); m.src = src; return m.decode().c
 /* index */
 
 $$('.js-idx').forEach(b => b.addEventListener('click', () => layers.length ? backThen(() => push($('#idx'))) : push($('#idx'))));
-const idxG = $('#idxG'); idxG.innerHTML = PROJECTS.map((p, i) => `<button type="button" data-open="${i}" data-kind="${kindOf(p)}"><div class="im" style="--c:${p.accent}"><img src="projeler/ss/w-${p.id}.jpg" alt="" loading="lazy" decoding="async" width="720" height="540"></div><b>${p.title}</b><span>${p.cat}</span></button>`).join('');
+const idxG = $('#idxG'); idxG.innerHTML = PROJECTS.map((p, i) => `<button type="button" style="--o:${Math.min(i, 14)}" data-open="${i}" data-kind="${kindOf(p)}"><div class="im" style="--c:${p.accent}"><img src="projeler/ss/w-${p.id}.jpg" alt="" loading="lazy" decoding="async" width="720" height="540"></div><b>${p.title}</b><span>${p.cat}</span></button>`).join('');
 const idxQ = $('#idxQ'), fold = s => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i'); let idxK = '';
 const hay = PROJECTS.map(p => fold([p.title, p.cat, p.plat, p.desc, ...p.feats, ...p.chips].join(' ')));
 function siftIdx() { const q = fold(idxQ.value.trim()).split(/\s+/); let n = 0; $$('button', idxG).forEach((x, i) => { const ok = (!idxK || x.dataset.kind === idxK) && q.every(w => hay[i].includes(w)); x.style.display = ok ? '' : 'none'; n += ok; }); $('#idx0').hidden = n > 0; }
@@ -2094,12 +2163,20 @@ document.addEventListener('click', e => {
 
 /* screenshots */
 const lb = $('#lb'); let set = null, sn = 0;
+// the picture grows out of the small one that was pressed and goes back into it
+const thumb = () => openI >= 0 ? $(`.shot[data-n="${sn}"] img`, pjS) : null;
+function zoomFrom(im, away) {
+  const t = thumb(); if (!t || reduce || !im.naturalWidth) return null; const a = t.getBoundingClientRect(), b = im.getBoundingClientRect(); if (!a.width || !b.width || a.bottom < 0 || a.top > innerHeight) return null;
+  const s = Math.max(a.width / b.width, a.height / b.height), x = a.left + a.width / 2 - b.left - b.width / 2, y = a.top + a.height / 2 - b.top - b.height / 2;
+  const f = [{ transform: `translate(${x}px,${y}px) scale(${s})`, opacity: away ? 0 : .2 }, { transform: 'none', opacity: 1 }];
+  return im.animate(away ? f.reverse() : f, { duration: away ? 300 : 560, easing: away ? 'cubic-bezier(.4,0,.7,.4)' : 'cubic-bezier(.2,.9,.25,1)', fill: away ? 'forwards' : 'none' });
+}
 let shotN = 0;
 async function shot(n, first) {
   const N = set.shots.length, k = ++shotN, src = i => `projeler/ss/${set.id}-${(i + N) % N + 1}.jpg`, im = $('#lbI'); sn = (n + N) % N; $('#lbP').textContent = `${sn + 1} / ${N}  ${set.shots[sn]}`;
-  if (!first && !reduce) im.style.opacity = 0; await Promise.all([decoded(src(sn)), new Promise(r => setTimeout(r, first || reduce ? 0 : 160))]); if (k !== shotN) return; im.src = src(sn); im.alt = set.shots[sn]; im.style.opacity = 1; decoded(src(sn + 1)); decoded(src(sn - 1));
+  if (!first && !reduce) im.style.opacity = 0; await Promise.all([decoded(src(sn)), new Promise(r => setTimeout(r, first || reduce ? 0 : 160))]); if (k !== shotN) return; im.src = src(sn); im.alt = set.shots[sn]; im.style.opacity = 1; if (first) zoomFrom(im); decoded(src(sn + 1)); decoded(src(sn - 1));
 }
-function openShot(d, n) { set = d; $('#lbI').style.opacity = 0; shot(n, true); push(lb, { focus: $('.c', lb) }); }
+function openShot(d, n) { set = d; $('#lbI').style.opacity = 0; shot(n, true); push(lb, { focus: $('.c', lb), onclose() { const a = zoomFrom($('#lbI'), true); if (a) a.finished.then(() => a.cancel(), () => {}); } }); }
 $('.c', lb).addEventListener('click', back); $('.p', lb).addEventListener('click', () => shot(sn - 1)); $('.n', lb).addEventListener('click', () => shot(sn + 1)); lb.addEventListener('click', e => { if (e.target === lb) back(); });
 { let x = null; lb.addEventListener('touchstart', e => { x = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true }); lb.addEventListener('touchend', e => { if (x === null) return; const d = e.changedTouches[0].clientX - x; x = null; if (Math.abs(d) > 45) shot(sn + (d < 0 ? 1 : -1)); }, { passive: true }); }
 addEventListener('keydown', e => {
@@ -2113,10 +2190,11 @@ addEventListener('keydown', e => {
 
 /* settings */
 const setP = $('#set');
+const thumbs = () => $$('.seg').forEach(s => { const k = $$('button', s).findIndex(b => b.getAttribute('aria-checked') === 'true'); s.style.setProperty('--k', Math.max(0, k)); });
 function toggleSet(v) { setP.classList.toggle('open', v); $$('.set-b').forEach(b => b.setAttribute('aria-expanded', setP.classList.contains('open'))); syncSet(); }
 $$('.js-set').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); layers.length ? backThen(() => toggleSet(true)) : toggleSet(); }));
 document.addEventListener('pointerdown', e => { if (setP.classList.contains('open') && !e.target.closest('.set,.js-set')) toggleSet(false); });
-function syncSet() { const t = store.get('theme', null); $$('#setSky button').forEach(b => b.setAttribute('aria-checked', b.dataset.v === (t === 'light' || t === 'dark' ? t : 'auto'))); $$('#setQ button').forEach(b => b.setAttribute('aria-checked', b.dataset.v === prefs.quality)); $('#setS').checked = prefs.smooth; $('#setG').checked = prefs.gl; }
+function syncSet() { const t = store.get('theme', null); $$('#setSky button').forEach(b => b.setAttribute('aria-checked', b.dataset.v === (t === 'light' || t === 'dark' ? t : 'auto'))); $$('#setQ button').forEach(b => b.setAttribute('aria-checked', b.dataset.v === prefs.quality)); $('#setS').checked = prefs.smooth; $('#setG').checked = prefs.gl; thumbs(); }
 $('#setSky').addEventListener('click', e => { const b = e.target.closest('button'); if (b) chooseSky(b.dataset.v); });
 $('#setQ').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; prefs.quality = b.dataset.v; store.set('q', prefs.quality); if (stage) stage.setQuality(); syncSet(); });
 $('#setS').addEventListener('change', e => { prefs.smooth = e.target.checked; store.set('smooth', prefs.smooth ? '1' : '0'); makeLenis(); });
@@ -2130,21 +2208,22 @@ $('#copy').addEventListener('click', () => { const ok = () => toast('Adres kopya
    START: worlds are built one per frame so the counter is real
    ====================================================== */
 async function start() {
-  const N = stage ? stage.N : 0, bars = $('#loadB'); bars.innerHTML = '<u></u>'.repeat(18); const us = $$('u', bars);
+  // loading marks lie where the pedestals of the first screen will stand; each lights up when its miniature is really built
+  const N = stage ? stage.N : 0, ld = $('#load'), T0 = performance.now(); let us = [];
   const next = () => new Promise(r => { let d = 0; const f = () => { if (!d) { d = 1; r(); } }; requestAnimationFrame(f); setTimeout(f, 60); });
   const fonts = () => Promise.all([document.fonts.load('900 expanded 40px "Mona Sans"', 'EMİR YALÇIN'), document.fonts.load('700 40px "Mona Sans"', 'Ağış')]).catch(() => {});
   const ready = fonts().then(r => document.fonts.check("900 40px \"Mona Sans\"", "EMİR") && r && r[0].length ? 1 : document.fonts.ready.then(fonts)), font = Promise.race([ready, new Promise(r => setTimeout(r, 3500))]);
   await font; const fit = () => { const m = document.createElement("span"); m.className = "big"; m.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font-size:100px"; document.body.append(m); PROJECTS.forEach((p, i) => { p.n = Math.max(6, ...p.title.split(" ").map(w => { m.textContent = w; return m.offsetWidth / 73.5 * 1.02; })).toFixed(2); $('.w-t', arts[i]).style.setProperty('--n', p.n); }); m.remove(); }; fit();
   // on a slow line the real letters can arrive later: draw the name again then
   let drawn = false; ready.then(() => { if (drawn) { fit(); if (stage) { stage.drawName(); stage.cityLabels(); } } });
-  if (stage) { measure(); if (!lastW) { lastW = innerWidth; lastH = innerHeight; stage.resize(lastW, lastH); } for (let i = 0; i < N; i++) { try { stage.build(i); if (arts[i]) arts[i].dataset.ink = stage.W[i].ink; } catch (e) { console.error(e); } us[i].classList.add('on'); $('#loadN').textContent = Math.min(i + 1, PROJECTS.length); await next(); } stage.cityLabels(); stage.st.intro = .001; drawn = true; sync(0, 1); stage.frame(.016, .016); stage.warm(); stage.frame(.016, .016); await next(); }
-  makeLenis(); syncSet(); measure(); walk(scrollY, 0, true); running = true; last = performance.now(); requestAnimationFrame(loop);
+  if (stage) { measure(); if (!lastW) { lastW = innerWidth; lastH = innerHeight; stage.resize(lastW, lastH); } us = stage.spots().map((q, i) => { const u = document.createElement('u'), c = PROJECTS[i] ? PROJECTS[i].accent : '#4f9ae8'; u.style.cssText = `left:${q.x}px;top:${q.y}px;--s:${q.s};--c:${c};--i:${Math.min(i, N - i)}`; ld.append(u); return u; }); await next(); ld.classList.add('go'); for (let i = 0; i < N; i++) { try { stage.build(i); if (arts[i]) arts[i].dataset.ink = stage.W[i].ink; } catch (e) { console.error(e); } us[i].classList.add('on'); $('#loadN').textContent = Math.min(i + 1, PROJECTS.length); do await next(); while (performance.now() - T0 < (i + 1) * 58); } stage.cityLabels(); stage.st.intro = .001; drawn = true; sync(0, 1); stage.frame(.016, .016); stage.warm(); stage.frame(.016, .016); await next(); }
+  makeLenis(); syncSet(); measure(); walk(scrollY, 0, true); scene_(0, true); running = true; last = performance.now(); requestAnimationFrame(loop);
   root.classList.add('ready');
   // the small pictures of the project list are fetched once the page is calm, so the list opens complete
   setTimeout(() => (window.requestIdleCallback || setTimeout)(() => $$('img', idxG).forEach(m => { m.loading = 'eager'; })), 4000);
   // links to a single project or section
   const h = decodeURIComponent(location.hash.slice(1));
-  if (h) { const m = h.match(/^proje-(.+)$/), i = m ? PROJECTS.findIndex(p => p.id === m[1]) : -1; if (stage) stage.st.intro = 1; if (i >= 0) { history.replaceState(null, '', location.pathname); jump('dunya-' + m[1], true); openProject(i, true); } else if (document.getElementById(h)) jump(h, true); }
+  if (h) { const m = h.match(/^proje-(.+)$/), i = m ? PROJECTS.findIndex(p => p.id === m[1]) : -1; if (stage) stage.st.intro = 1; ld.classList.add('cut'); if (i >= 0) { history.replaceState(null, '', location.pathname); jump('dunya-' + m[1], true); openProject(i, true); } else if (document.getElementById(h)) jump(h, true); }
 }
 start();
 })();
