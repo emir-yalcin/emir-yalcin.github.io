@@ -66,7 +66,7 @@ Bu depo kişisel sitemi ve projelerimin en güncel hallerini barındırıyor. Bu
 
 ### Nasıl oynanır / indirilir?
 
-- **Oynamak için:** [emir-yalcin.github.io](https://emir-yalcin.github.io/) adresini aç, dünyaların arasında aşağı kaydır ve **Oyna** düğmesine bas. Üç boyutlu minyatürü sürükleyerek çevirebilir, tıklayarak ekran görüntülerini ve ayrıntıları açabilirsin. Tarayıcı oyunları kurulum olmadan doğrudan sitede açılır.
+- **Oynamak için:** [emir-yalcin.github.io](https://emir-yalcin.github.io/) adresini aç, projelerin arasında aşağı kaydır (telefonda yana kaydır) ve **Oyna** düğmesine bas. Üç boyutlu minyatürü sürükleyerek çevirebilir, tıklayarak ekran görüntülerini ve ayrıntıları açabilirsin. Tarayıcı oyunları kurulum olmadan doğrudan sitede açılır.
 - **İndirmek için:** sağdaki **[Releases](https://github.com/emir-yalcin/emir-yalcin.github.io/releases)** kısmına bak. Her projenin en güncel sürümü ve kurulum adımları orada.
 - **Skin Stealer kurulumu:** Minecraft 1.20.1 için Forge'u kur, `.jar` dosyasını `.minecraft/mods` klasörüne koy ve Forge profiliyle oyunu başlat.
 - **Android uygulamaları:** `.apk` dosyasını telefona indirip kur; bilinmeyen kaynaklardan yüklemeye izin vermen gerekebilir.
