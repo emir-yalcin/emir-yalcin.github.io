@@ -2,9 +2,9 @@
 <html lang="tr" data-theme="night" data-ink="light">
 <head>
 <meta charset="utf-8">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="apple-touch-icon" href="simge-180.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+<link rel="apple-touch-icon" href="simge-180.png?v=2">
+<link rel="manifest" href="manifest.webmanifest?v=2">
 <link rel="canonical" href="https://emir-yalcin.github.io/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Emir Yalçın: oyun, mod ve uygulama geliştirici</title>
@@ -78,6 +78,13 @@ h2.big{font-size:clamp(40px,6.6vw,112px)}
 .top::before{content:"";position:absolute;inset:0 0 -34px;z-index:-1;background:linear-gradient(var(--s0) 48%,transparent);opacity:0;transition:opacity .5s;pointer-events:none}
 .top.blur::before{opacity:1}
 .mark{font-weight:900;font-stretch:125%;font-size:19px;letter-spacing:-.02em;padding:8px 0}
+/* the logo: a miniature block. its left side is an E, the gaps between its sides are a Y, the ball is the dot of the İ */
+.mark{display:flex;align-items:center;gap:11px}.logo{overflow:visible;flex:none}.mark .logo{height:36px;width:auto}
+.logo path{stroke-width:20;stroke-linejoin:round}.l-e{fill:currentColor;stroke:currentColor}.l-t{fill:#5fd0d6;stroke:#5fd0d6}.l-r{fill:#f9713a;stroke:#f9713a}.l-s{fill:#062038;opacity:.3;transform-box:fill-box;transform-origin:center}.l-b{fill:#ffc13d}
+.l-b,.l-s,.logo path{transition:transform .5s var(--ease)}@media (hover:hover){.mark:hover .l-b{transform:translateY(-34px)}.mark:hover .l-s{transform:scale(.62)}.mark:hover .l-e{transform:translate(-9px,5px)}.mark:hover .l-r{transform:translate(9px,5px)}.mark:hover .l-t{transform:translateY(-10px)}}
+.load .logo{display:block;height:clamp(92px,13vh,132px);margin:0 auto 20px}
+.load .l-e{animation:lgE .8s var(--ease) backwards}.load .l-r{animation:lgR .8s .07s var(--ease) backwards}.load .l-t{animation:lgT .8s .14s var(--ease) backwards}.load .l-s{animation:fadeS .4s .6s backwards}.load .l-b{animation:lgB .85s .3s cubic-bezier(.3,1.5,.5,1) backwards}
+@keyframes lgE{from{opacity:0;transform:translate(-90px,50px)}}@keyframes lgR{from{opacity:0;transform:translate(90px,50px)}}@keyframes lgT{from{opacity:0;transform:translateY(-90px)}}@keyframes lgB{from{opacity:0;transform:translateY(-190px)}}@keyframes fadeS{from{opacity:0}}
 .top nav{display:flex;gap:4px;position:relative}
 .top nav::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w,80px);transform:translateX(var(--x,0));border-radius:10px;background:color-mix(in srgb,currentColor 16%,transparent);opacity:0;transition:transform .8s var(--ease),width .8s var(--ease),opacity .4s}.top nav.has::before{opacity:1}
 .top nav a{padding:10px 14px;border-radius:10px;font-weight:600;font-size:15px;transition:background-color .3s}
@@ -320,8 +327,9 @@ code{font:600 .92em var(--font);background:var(--paper2);color:var(--paper-ink);
 .load::before{content:"";position:absolute;inset:0;z-index:-1;background:inherit;transition:opacity .9s ease-out}
 .load{background:none}.load::before{background:linear-gradient(var(--s0),var(--s1) 78%,var(--s2) 130%)}
 :root[data-theme="day"] .load{color:#0c2234}:root[data-theme="night"] .load{color:#f6f3ea}
-.load p{position:absolute;left:0;right:0;top:45%;text-align:center;transition:opacity .4s,transform .7s cubic-bezier(.5,0,.8,.4)}
-.load b{display:block;font-weight:800;font-stretch:120%;font-size:clamp(30px,3.6vw,54px);line-height:1.1;letter-spacing:-.02em;overflow:hidden}
+.load p{position:absolute;left:0;right:0;top:34%;text-align:center;transition:opacity .4s,transform .7s cubic-bezier(.5,0,.8,.4)}
+@media (min-width:901px){.load p{top:38%}}
+.load b{display:block;font-weight:800;font-stretch:120%;font-size:clamp(30px,3.6vw,54px);line-height:1.1;padding-bottom:.14em;letter-spacing:-.02em;overflow:hidden}
 .load b span{display:inline-block;animation:rise 1s var(--ease) backwards}.load b span+span{animation-delay:.09s}@keyframes rise{from{transform:translateY(105%)}}
 .load i{display:block;font-style:normal;font-weight:600;font-size:16px;margin-top:8px;font-variant-numeric:tabular-nums;animation:up .8s .25s var(--ease) backwards}.load em{font-style:normal}
 /* one mark per pedestal, lying flat like the ring itself */
@@ -413,11 +421,11 @@ p{text-wrap:pretty}
 <a class="skip" href="#hakkimda">İçeriğe geç</a>
 <noscript><style>.load{display:none}.hero-row,.top,.tabs{opacity:1;transform:none}</style><p class="nojs">Projeleri ve üç boyutlu sahneyi görmek için JavaScript gerekiyor. Bütün dosyalar burada da duruyor: <a href="https://github.com/emir-yalcin/emir-yalcin.github.io/releases">sürüm sayfaları</a></p></noscript>
 <canvas id="gl" aria-hidden="true"></canvas>
-<div class="load" id="load" aria-hidden="true"><p><b><span>Emir</span> <span>Yalçın</span></b><i><em id="loadN">0</em> / 19</i></p></div>
+<div class="load" id="load" aria-hidden="true"><p><svg class="logo" viewBox="-152 -180 304 318" aria-hidden="true"><path class="l-r" d="M23.0 1.0L129.9 -60.7L129.9 49.0L23.0 110.7Z"/><path class="l-t" d="M0.0 -26.6L-106.9 -88.3L0.0 -150.0L106.9 -88.3Z"/><ellipse class="l-s" cy="-90" rx="40" ry="20"/><path class="l-e" d="M-23.0 1.0L-129.9 -60.7L-129.9 49.0L-23.0 110.7L-23.0 102.2L-87.1 65.1L-87.1 23.1L-23.0 60.1L-23.0 51.6L-87.1 14.5L-87.1 -27.5L-23.0 9.5Z"/><circle class="l-b" cy="-132" r="44"/></svg><b><span>Emir</span> <span>Yalçın</span></b><i><em id="loadN">0</em> / 19</i></p></div>
 <div class="veil" aria-hidden="true"></div>
 
 <header class="top" id="top-bar">
-  <a class="mark" href="#top">Emir Yalçın</a>
+  <a class="mark" href="#top"><svg class="logo" viewBox="-152 -180 304 318" aria-hidden="true"><path class="l-r" d="M23.0 1.0L129.9 -60.7L129.9 49.0L23.0 110.7Z"/><path class="l-t" d="M0.0 -26.6L-106.9 -88.3L0.0 -150.0L106.9 -88.3Z"/><ellipse class="l-s" cy="-90" rx="40" ry="20"/><path class="l-e" d="M-23.0 1.0L-129.9 -60.7L-129.9 49.0L-23.0 110.7L-23.0 102.2L-87.1 65.1L-87.1 23.1L-23.0 60.1L-23.0 51.6L-87.1 14.5L-87.1 -27.5L-23.0 9.5Z"/><circle class="l-b" cy="-132" r="44"/></svg><span>Emir Yalçın</span></a>
   <nav aria-label="Bölümler">
     <a href="#projeler">Projeler</a><a href="#hakkimda">Hakkımda</a><a href="#gunluk">Günlük</a><a href="#yolculuk">Yolculuk</a><a href="#iletisim">İletişim</a>
   </nav>
@@ -461,7 +469,7 @@ p{text-wrap:pretty}
   <section id="projeler" data-view="worlds" data-nav="projeler" aria-label="Projeler"></section>
 
   <section class="about" id="hakkimda" data-view="about" data-nav="hakkimda" aria-label="Hakkımda">
-    <p class="say" id="say">Ben Emir. Oyun, mod ve uygulama yapıyorum. İlk oyunum Backrooms'u 14 Ekim'de yayınladım; 73 günde 19 proje ve 186 sürüm çıktı. Hepsini kendim tasarlayıp kodluyorum.</p>
+    <p class="say" id="say">Ben Emir. Oyun, mod ve uygulama yapıyorum. İlk oyunum Backrooms'u 14 Ekim'de yayınladım; 74 günde 19 proje ve 187 sürüm çıktı. Hepsini kendim tasarlayıp kodluyorum.</p>
 
     <div class="ab-row">
       <h2>Kısaca ben</h2>
@@ -517,7 +525,7 @@ p{text-wrap:pretty}
   <section class="log" id="gunluk" data-view="log" data-nav="gunluk" aria-label="Üretim günlüğü">
     <div class="log-in">
       <div class="log-hit" id="logHit"></div>
-      <div class="log-head"><h2 class="big">73 gün,<br>186 çıkış</h2><div class="log-r"><p>14 Ekim ile 25 Aralık arasında yayınladığım her şey bir şehir oldu. Her parsel bir gün, her kat bir sürüm. Bir binayı seç, o gün ne çıktığını gör.</p><div class="legend" id="legend" role="group" aria-label="Projeye göre süz"></div></div></div>
+      <div class="log-head"><h2 class="big">74 gün,<br>187 çıkış</h2><div class="log-r"><p>14 Ekim ile 26 Aralık arasında yayınladığım her şey bir şehir oldu. Her parsel bir gün, her kat bir sürüm. Bir binayı seç, o gün ne çıktığını gör.</p><div class="legend" id="legend" role="group" aria-label="Projeye göre süz"></div></div></div>
       <div class="log-foot"><div class="day" id="day" aria-live="polite"></div><button class="btn js-days" type="button">Günlerin listesi</button></div>
     </div>
   </section>
@@ -1118,9 +1126,10 @@ const LOG = [
   ['22 Ara', []],
   ['23 Ara', ['JoJo — 3.0.0', 'Kişisel site — Update 37, 38']],
   ['24 Ara', ['Kişisel site — Update 39, 40']],
-  ['25 Ara', ['Skin Stealer — v8.5.0', 'Küllerin Saltanatı — Final 4', 'Gazipaşa Simülatörü — ilk sürüm', 'Mih Converter — 1.0', 'Kişisel site — Update 41, 42, 43']]
+  ['25 Ara', ['Skin Stealer — v8.5.0', 'Küllerin Saltanatı — Final 4', 'Gazipaşa Simülatörü — ilk sürüm', 'Mih Converter — 1.0', 'Kişisel site — Update 41, 42, 43']],
+  ['26 Ara', ['Kişisel site — Update 44']]
 ];
-const LOG_COUNTS = [1, 7, 0, 2, 9, 4, 0, 4, 1, 0, 2, 4, 4, 5, 10, 0, 0, 0, 0, 0, 3, 1, 6, 5, 4, 6, 1, 6, 1, 2, 2, 3, 0, 6, 4, 1, 3, 6, 3, 3, 0, 0, 2, 2, 3, 2, 5, 0, 0, 0, 1, 2, 5, 5, 0, 3, 1, 1, 2, 6, 5, 1, 2, 2, 0, 1, 3, 1, 0, 0, 3, 2, 7];
+const LOG_COUNTS = [1, 7, 0, 2, 9, 4, 0, 4, 1, 0, 2, 4, 4, 5, 10, 0, 0, 0, 0, 0, 3, 1, 6, 5, 4, 6, 1, 6, 1, 2, 2, 3, 0, 6, 4, 1, 3, 6, 3, 3, 0, 0, 2, 2, 3, 2, 5, 0, 0, 0, 1, 2, 5, 5, 0, 3, 1, 1, 2, 6, 5, 1, 2, 2, 0, 1, 3, 1, 0, 0, 3, 2, 7, 1];
 /* ======================================================
    MODEL KIT: every miniature is built from code, no model files
    ====================================================== */
