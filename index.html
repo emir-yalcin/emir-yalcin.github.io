@@ -415,6 +415,29 @@ code{font:600 .92em var(--font);background:var(--paper2);color:var(--paper-ink);
 .fresh button{padding:7px 0}
 p{text-wrap:pretty}
 @media (max-width:760px){.pj-t h2{font-size:min(50px,calc(100cqi / (var(--n) * .735)))}.idx-h{padding-right:0;gap:10px}.idx-h h2{flex:1 0 100%;line-height:50px}.idx-f{flex-wrap:nowrap;justify-content:space-between;width:100%;margin:0}.idx-f button{padding:0 9px}.idx-s{flex:1 1 150px;min-width:0;order:0}.idx-h .btn{order:0;padding:0 16px}}
+
+/* phones: every section keeps its text and its miniature in separate strips; stage.js reads the free space (measure() in app.js) */
+@media (max-width:900px) and (min-height:521px),(max-aspect-ratio:9/10){
+  .mark span{white-space:nowrap}
+  .log-head{gap:4px}.legend{margin-top:4px}.day{min-height:134px}.day ul{max-height:76px}
+  .way{padding:max(98px,13svh) 0 calc(var(--tab) + 170px)}.strip{margin-top:26px}
+  .end{padding-top:max(250px,calc(100svh - 440px))}
+}
+@media (max-width:760px){
+  .w-d{-webkit-line-clamp:3}.end h2.big{font-size:min(32px,7.5vw)}.end h2.big br{display:none}.end p{margin:6px 0 12px;font-size:16px}
+  #pj .x{display:none}
+  .idx{display:flex;flex-wrap:wrap;align-content:flex-start;gap:10px;padding-top:0}.idx-h{display:contents}.idx-g,.idx-0{flex:0 0 100%}.idx-g{margin-top:12px}
+  .idx-h h2,.gun h2{position:sticky;top:0;z-index:3;flex:0 0 100%;margin:0 calc(var(--gut) * -1);padding:calc(14px + env(safe-area-inset-top)) var(--gut) 12px;line-height:50px;background:var(--paper)}.idx-h h2{flex-basis:calc(100% + 2 * var(--gut))}.gun{padding-top:0}.gun ol{margin-top:8px}
+}
+@media (max-width:760px) and (max-height:760px){.w-d{-webkit-line-clamp:2}.log-head p{display:none}}
+@media (max-width:760px) and (max-height:620px){
+  .w-d{display:none}h2.w-t{font-size:min(38px,calc(100cqi / (var(--n) * .735)))}.hero p{font-size:16px;line-height:1.36}.hero-act{margin-top:14px}
+  .w-a{margin-top:12px}.world{padding-bottom:calc(var(--tab) + 68px)}.pager{bottom:calc(var(--tab) + 8px)}
+}
+@media (max-width:380px){.top{gap:8px}.mark{font-size:17px;gap:9px}.mark .logo{height:32px}.tools{gap:0}}
+@media (max-height:520px) and (orientation:landscape){.way{padding-top:92px}}
+@media (max-width:350px){.btn{padding-inline:10px}.idx-f button{padding:0 6px;font-size:14px}.log-head h2.big{font-size:30px}}
+@media (max-width:350px){.idx-g b{font-size:14.5px}.gun h2{font-size:23px}}
 </style>
 </head>
 <body>
@@ -469,7 +492,7 @@ p{text-wrap:pretty}
   <section id="projeler" data-view="worlds" data-nav="projeler" aria-label="Projeler"></section>
 
   <section class="about" id="hakkimda" data-view="about" data-nav="hakkimda" aria-label="Hakkımda">
-    <p class="say" id="say">Ben Emir. Oyun, mod ve uygulama yapıyorum. İlk oyunum Backrooms'u 14 Ekim'de yayınladım; 74 günde 19 proje ve 188 sürüm çıktı. Hepsini kendim tasarlayıp kodluyorum.</p>
+    <p class="say" id="say">Ben Emir. Oyun, mod ve uygulama yapıyorum. İlk oyunum Backrooms'u 14 Ekim'de yayınladım; 74 günde 19 proje ve 189 sürüm çıktı. Hepsini kendim tasarlayıp kodluyorum.</p>
 
     <div class="ab-row">
       <h2>Kısaca ben</h2>
@@ -525,7 +548,7 @@ p{text-wrap:pretty}
   <section class="log" id="gunluk" data-view="log" data-nav="gunluk" aria-label="Üretim günlüğü">
     <div class="log-in">
       <div class="log-hit" id="logHit"></div>
-      <div class="log-head"><h2 class="big">74 gün,<br>188 çıkış</h2><div class="log-r"><p>14 Ekim ile 26 Aralık arasında yayınladığım her şey bir şehir oldu. Her parsel bir gün, her kat bir sürüm. Bir binayı seç, o gün ne çıktığını gör.</p><div class="legend" id="legend" role="group" aria-label="Projeye göre süz"></div></div></div>
+      <div class="log-head"><h2 class="big">74 gün,<br>189 çıkış</h2><div class="log-r"><p>14 Ekim ile 26 Aralık arasında yayınladığım her şey bir şehir oldu. Her parsel bir gün, her kat bir sürüm. Bir binayı seç, o gün ne çıktığını gör.</p><div class="legend" id="legend" role="group" aria-label="Projeye göre süz"></div></div></div>
       <div class="log-foot"><div class="day" id="day" aria-live="polite"></div><button class="btn js-days" type="button">Günlerin listesi</button></div>
     </div>
   </section>
@@ -570,7 +593,7 @@ p{text-wrap:pretty}
   <section class="end" id="iletisim" data-view="contact" data-nav="iletisim" aria-label="İletişim">
     <div class="w-hit" data-hit="19" aria-hidden="true"></div>
     <div class="end-t">
-      <h2 class="big" id="endT">Bu kaide<br>henüz boş</h2>
+      <h2 class="big" id="endT">Bu kaide <br>henüz boş</h2>
       <p>Aklında bir fikir varsa üstüne birlikte bir şey kuralım. <span class="nb">Ne olsun istersin?</span></p>
       <div class="mk" id="mk"><div class="mk-k" role="group" aria-label="Ne yapalım"><button type="button" data-k="oyun" aria-pressed="false">Oyun</button><button type="button" data-k="mod" aria-pressed="false">Mod</button><button type="button" data-k="uygulama" aria-pressed="false">Uygulama</button><button type="button" data-k="site" aria-pressed="false">Site</button></div><div class="mk-c" role="group" aria-label="Renk"><button type="button" data-c="#ff7a4a" aria-label="Turuncu" aria-pressed="true" style="--c:#ff7a4a"></button><button type="button" data-c="#f2446f" aria-label="Kırmızı" aria-pressed="false" style="--c:#f2446f"></button><button type="button" data-c="#8b5cf6" aria-label="Mor" aria-pressed="false" style="--c:#8b5cf6"></button><button type="button" data-c="#1fb79b" aria-label="Yeşil" aria-pressed="false" style="--c:#1fb79b"></button><button type="button" data-c="#ffc02e" aria-label="Sarı" aria-pressed="false" style="--c:#ffc02e"></button></div></div>
       <div class="end-a"><a class="btn solid" id="mail" href="mailto:yalcinemir234@gmail.com">E-posta yaz</a><button class="btn" id="copy" type="button">Adresi kopyala</button></div>
@@ -1127,9 +1150,9 @@ const LOG = [
   ['23 Ara', ['JoJo — 3.0.0', 'Kişisel site — Update 37, 38']],
   ['24 Ara', ['Kişisel site — Update 39, 40']],
   ['25 Ara', ['Skin Stealer — v8.5.0', 'Küllerin Saltanatı — Final 4', 'Gazipaşa Simülatörü — ilk sürüm', 'Mih Converter — 1.0', 'Kişisel site — Update 41, 42, 43']],
-  ['26 Ara', ['Kişisel site — Update 44, 45']]
+  ['26 Ara', ['Kişisel site — Update 44, 45, 46']]
 ];
-const LOG_COUNTS = [1, 7, 0, 2, 9, 4, 0, 4, 1, 0, 2, 4, 4, 5, 10, 0, 0, 0, 0, 0, 3, 1, 6, 5, 4, 6, 1, 6, 1, 2, 2, 3, 0, 6, 4, 1, 3, 6, 3, 3, 0, 0, 2, 2, 3, 2, 5, 0, 0, 0, 1, 2, 5, 5, 0, 3, 1, 1, 2, 6, 5, 1, 2, 2, 0, 1, 3, 1, 0, 0, 3, 2, 7, 2];
+const LOG_COUNTS = [1, 7, 0, 2, 9, 4, 0, 4, 1, 0, 2, 4, 4, 5, 10, 0, 0, 0, 0, 0, 3, 1, 6, 5, 4, 6, 1, 6, 1, 2, 2, 3, 0, 6, 4, 1, 3, 6, 3, 3, 0, 0, 2, 2, 3, 2, 5, 0, 0, 0, 1, 2, 5, 5, 0, 3, 1, 1, 2, 6, 5, 1, 2, 2, 0, 1, 3, 1, 0, 0, 3, 2, 7, 3];
 /* ======================================================
    MODEL KIT: every miniature is built from code, no model files
    ====================================================== */
@@ -1968,6 +1991,38 @@ function createStage(canvas, projects, log, prefs) {
   // while the log is on screen the ring waits out of sight below: at first where the text section left it, later where the journey picks it up
   const viewAt = (n, k) => n !== 'log' ? views[n]() : k === 2 ? views.about() : Object.assign(views.journey(), { oy: -1.15 });
   const st = { s: 0, city: -1.3, jy: 0, v: 0, p: 0, grow: 0, day: 0, dayT: 0, t: 0, spin: 0, par: [0, 0], parT: [0, 0], intro: 0 };
+  // Phones: the page measures the empty strip each section leaves for the picture (st.box, in pixels from the top)
+  // and the camera steps back until the subject fits inside it, so text and models never share a place.
+  const T15 = Math.tan(Math.PI / 12), fits = new Map();
+  let boxKey = null;
+  function fit(key, dir, l, pts, t, b, maxW) {
+    if (st.box !== boxKey) { fits.clear(); boxKey = st.box; }
+    key += vw + 'x' + vh; const hit = fits.get(key); if (hit) return hit;
+    const f = dir.clone().normalize().negate(), rt = new T.Vector3().crossVectors(f, v3(0, 1, 0)).normalize(), up = new T.Vector3().crossVectors(rt, f), F = vh / 2 / T15;
+    const ext = d => { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; pts.forEach(q => { const v = q.clone().sub(l), z = d + v.dot(f), x = F * v.dot(rt) / z, y = F * v.dot(up) / z; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }); return [x0, x1, y0, y1]; };
+    const span = pts.reduce((m, q) => Math.max(m, q.distanceTo(l)), 0); let a = span * 1.2 + 2, z = 260;
+    for (let i = 0; i < 28; i++) { const d = (a + z) / 2, e = ext(d); if (e[1] - e[0] > maxW || e[3] - e[2] > b - t) a = d; else z = d; }
+    const e = ext(z), o = { d: z, F, f, p: l.clone().addScaledVector(f, -z), l, ox: maxW < 1e5 ? (e[0] + e[1]) / 2 / vw : 0, oy: (vh / 2 - (e[2] + e[3]) / 2 - (t + b) / 2) / vh };
+    fits.set(key, o); return o;
+  }
+  const discs = (cz, list) => list.flatMap(([y, r]) => Array.from({ length: 12 }, (_, i) => v3(Math.sin(i / 12 * TAU) * r, y, cz + Math.cos(i / 12 * TAU) * r)));
+  const tall = projects.map(p => ({ weirdmageddon: 5.6, "kullerin-saltanati": 4.6, "mih-converter": 4 })[p.id]); // miniatures with something high above them
+  const fitWorld = (n, [t, b], h) => fit(n, v3(0, 3.6, 17.4), v3(0, 1.4, RAD), discs(RAD, [[-.55, 3.25], [h, 1.3]]), t, b, vw * .96);
+  const mixFit = (a, b, m) => m < .001 ? a : { p: a.p.clone().lerp(b.p, m), l: a.l, ox: a.ox + (b.ox - a.ox) * m, oy: a.oy + (b.oy - a.oy) * m };
+  const nameH = (t, b) => { const k = Math.min(.86, (b - t) * .55 / (vw * nameM.userData.r)); return [k * vw, k * vw * nameM.userData.r]; };
+  const narrow = {
+    hero() { const [t, b] = st.box.hero, h = nameH(t, b)[1]; return Object.assign({ f: 30, sh: 23.3 }, fit('h', v3(0, 11, 66), v3(0, 1.3, 0), [v3(0, -1, RAD + 2.6), v3(0, 3.6, -RAD), v3(0, 3.2, RAD)], t + h * .97, b, 1e6)); },
+    worlds() { const B = st.box.worlds, p = clamp(st.p, 0, B.length - 1), i = Math.floor(p), j = Math.min(B.length - 1, i + 1); return Object.assign({ f: 30, sh: 3.7 }, mixFit(fitWorld('w' + i, B[i], tall[i] || 3.3), fitWorld('w' + j, B[j], tall[j] || 3.3), p - i)); },
+    log() { const g = v3(0, -80, 0), P = []; [-4.9, 4.9].forEach(x => [-3.4, 3.4].forEach(z => { P.push(v3(x, -80.3, z), v3(x * .8, -77.6, z * .8)); })); return Object.assign({ f: 30, sh: 7 }, fit('l', v3(15.5, 17.1, 24.8), g, P, ...st.box.log, vw * .97)); },
+    journey() { const o = fit('j', v3(0, 15, 82), v3(0, 0, 0), [v3(0, -1, RAD + 2.6), v3(0, 4, -RAD)], ...st.box.journey, 1e6); return { f: 30, sh: 23.3, p: o.p, l: o.l, ox: 0, oy: o.oy + st.jy }; },
+    contact() { const o = fitWorld('c', st.box.contact, 4.7); return { f: 30, sh: 3.7, p: o.p, l: o.l, ox: o.ox, oy: o.oy + (st.cy || 0) }; },
+  };
+  Object.keys(narrow).forEach(k => { const w = views[k]; views[k] = () => st.box && !wide ? narrow[k]() : w(); });
+  // phones held sideways: step back a little; the ring stays away from the chapters
+  { const low = () => wide && vh <= 520, h = views.hero, g = views.log, j = views.journey, back = (o, k) => { o.p.sub(o.l).multiplyScalar(k).add(o.l); return o; };
+    views.hero = () => low() ? Object.assign(back(h(), 1.22), { oy: .1 }) : h(); views.log = () => low() ? Object.assign(back(g(), 1.3), { oy: -.05, ox: .03 }) : g(); views.journey = () => { const o = j(); if (low()) o.oy -= .8; return o; }; }
+  // the name stands on top of its strip, whatever the distance of the camera is
+  function nameFit() { const o = narrow.hero(), [t, b] = st.box.hero, [w, h] = nameH(t, b), s = vh / 2 - o.oy * vh - (t + h * .5), sn = -o.f.y, cs = Math.sqrt(1 - sn * sn), dy = s * o.d / (o.F * cs + s * sn); return [w * (o.d - dy * sn) / o.F, o.l.y + dy]; }
   const cA = new T.Color(), cB = new T.Color(), mixC = (o, a, b, m) => o.copy(cA.set(a)).lerp(cB.set(b), m);
   let skyNow = null, inkNow = '';
   const base = { sky: [new T.Color(), new T.Color(), new T.Color()], key: [new T.Color(), 1], name: [new T.Color(), new T.Color(), new T.Color()], stars: 0, clouds: 0, ink: 'light' };
@@ -2075,7 +2130,7 @@ function createStage(canvas, projects, log, prefs) {
     if (front && Math.max(inWorlds, onC) > .3) { const l = front.lamp, k = smooth(1 - Math.abs(front.i - sf) * 2.2) * Math.max(inWorlds, onC); front.spin.updateWorldMatrix(true, false); lamp.position.set(...l[2]).applyMatrix4(front.spin.matrixWorld); lamp.color.set(l[0]).convertSRGBToLinear(); lamp.intensity = l[1] * k * 1.6; } else lamp.intensity = 0;
 
     // name
-    nameM.visible = hero > .02; if (nameM.visible) { const nw = wide ? Math.min(NM.w, 28.5 * (vw / vh) * .96) : 27.8 * (vw / vh) * NM.w2; nameM.scale.set(nw, nw * nameM.userData.r, 1); nameM.position.set(0, wide ? NM.y : NM.y2, 0); nameU.bend.value.set(wide ? NM.z : NM.z2, (wide ? NM.d : NM.d2) / (nw * nameM.userData.r)); nameM.quaternion.copy(cam.quaternion); nameU.t.value = t; nameU.op.value = smooth(hero * 1.6 - .5); nameU.inn.value = smooth((st.intro - .35) / .65); const nc = Bs.name; nameU.a.value.set(nc[0]); nameU.b.value.set(nc[1]); nameU.c.value.set(nc[2]); }
+    nameM.visible = hero > .02; if (nameM.visible) { const nf = st.box && !wide ? nameFit() : null, nw = nf ? nf[0] : wide ? Math.min(NM.w, 28.5 * (vw / vh) * .96) : 27.8 * (vw / vh) * NM.w2; nameM.scale.set(nw, nw * nameM.userData.r, 1); nameM.position.set(0, nf ? nf[1] : wide ? NM.y : NM.y2, 0); nameU.bend.value.set(wide ? NM.z : NM.z2, (wide ? NM.d : NM.d2) / (nw * nameM.userData.r)); nameM.quaternion.copy(cam.quaternion); nameU.t.value = t; nameU.op.value = smooth(hero * 1.6 - .5); nameU.inn.value = smooth((st.intro - .35) / .65); const nc = Bs.name; nameU.a.value.set(nc[0]); nameU.b.value.set(nc[1]); nameU.c.value.set(nc[2]); }
 
 
     // two layers, each seen by its own camera: the ring (with the sky) and, over it, the city
@@ -2184,9 +2239,18 @@ function measure() {
   // phones change height while the address bar slides; only follow real changes
   const w = gl.clientWidth || innerWidth, h = gl.clientHeight || innerHeight;
   if (stage && (Math.abs(w - lastW) > 1 || Math.abs(h - lastH) > 120)) { lastW = w; lastH = h; stage.resize(w, h); }
+  // the strip that stays empty above (or below) the text of each section, for the 3D picture
+  if (stage) {
+    let box = null;
+    if (mob && !(innerHeight <= 520 && innerWidth > innerHeight)) {
+      const hd = bar.offsetHeight, up = (e, g = 14) => e.offsetTop - g, min = (t, b, m) => [t, Math.max(t + m, b)], q = $, lh = q('.log-head'), st = q('.strip');
+      box = { hero: min(hd - 4, up(q('.hero-row')), 200), worlds: arts.map(a => min(hd, up(q('.w-txt', a), 10), 90)), log: min(lh.offsetTop + lh.offsetHeight + 6, up(q('.log-foot'), 10), 90), journey: min(st.offsetTop + st.offsetHeight + 10, q('.way').offsetHeight - q('.tabs').offsetHeight - 12, 120), contact: min(hd, up(q('.end-t'), 10), 90) };
+    }
+    if (JSON.stringify(box) !== JSON.stringify(stage.st.box || null)) stage.st.box = box;
+  }
 }
 mobQ.addEventListener('change', () => { mob = mobQ.matches; deck.scrollLeft = Math.max(0, curW) * deck.clientWidth; measure(); });
-addEventListener('resize', measure); new ResizeObserver(measure).observe($('main'));
+addEventListener('resize', measure); { const ro = new ResizeObserver(measure); [$("main"), ...$$(".w-txt,.log-head,.strip,.hero-row,.end-t")].forEach(e => ro.observe(e)); }
 
 /* ---- scroll position to camera ---- */
 let trip = null, held = false; // see TRAVEL: where the scene is already heading while the old text still leaves
@@ -2201,7 +2265,7 @@ function scene_(dt, now) {
   const y = trip ? trip.y : scrollY, vh = M.vh; let k = 0; now = now || !!trip; for (let i = 1; i < secs.length; i++) if (y + vh > M.tops[i]) k = i;
   const t = k ? k - 1 + clamp((y + vh - M.tops[k]) / Math.min(vh, M.hs[k])) : 0;
   if (now) { line.s = t; line.sv = 0; } else spring(line, 's', t, 7.5, dt);
-  if (stage) { const s = stage.st; s.s = line.s; s.p = pos.p; s.v = pos.pv || 0; s.city = clamp((y - M.tops[3]) / (lastH || vh), -1.3, 1.3); s.jy = clamp((y - M.tops[4]) / (lastH || vh), -1, 0); }
+  if (stage) { const s = stage.st; s.s = line.s; s.p = pos.p; s.v = pos.pv || 0; s.city = clamp((y - M.tops[3]) / (lastH || vh), -1.3, 1.3); s.jy = clamp((y - M.tops[4]) / (lastH || vh), -1, s.box ? .6 : 0); if (s.box) s.cy = clamp((y - M.tops[5]) / (lastH || vh), -Math.max(0, vh - M.hs[5]) / (lastH || vh), 1); }
 }
 // which project is in front. On a wide screen the scroll only chooses the project; the way there is a spring of
 // its own, so a transition always runs to the end at the same calm pace and never stops halfway.
@@ -2221,7 +2285,7 @@ function sync(t, dt) {
   // reading
   if (Math.abs(y + vh - M.tops[2]) < vh * 2.4) { const n = clamp((vh * 1.02 - M.say + y) / (M.sayH + vh * .3)) * words.length; words.forEach((w, i) => { const on = i < n; if (w.on !== on) { w.on = on; w.classList.toggle('on', on); } }); }
   const ny = trip ? trip.y : y; let n = ''; for (let i = 0; i < secs.length; i++) if (ny + vh * .5 > M.tops[i]) n = secs[i].dataset.nav; if (n !== navNow) { navNow = n; pill(); navA.forEach(a => a.setAttribute('aria-current', a.hash === '#' + (n || 'top') || a.dataset.also === n && n !== '')); }
-  const inAbout = !held && y > M.tops[2] - 80 && y < M.tops[5] - vh * .4; if (bar.b !== inAbout) { bar.b = inAbout; bar.classList.toggle('blur', inAbout); }
+  const inAbout = !held && y > M.tops[2] - 80 && y < M.tops[5] - vh * .4 || mob && !held && (y > 24 && y < M.w0 - 60 || y > M.tops[5] + 16); if (bar.b !== inAbout) { bar.b = inAbout; bar.classList.toggle('blur', inAbout); }
 }
 // one highlight that slides to the section in front
 const navEl = $('.top nav'), pill = () => { const a = navNow ? $(`a[href="#${navNow}"]`, navEl) : null; navEl.classList.toggle('has', !!a); if (a) { navEl.style.setProperty('--x', a.offsetLeft + 'px'); navEl.style.setProperty('--w', a.offsetWidth + 'px'); } };
@@ -2465,7 +2529,7 @@ function makeLenis() { if (lenis) { lenis.destroy(); lenis = null; } if (prefs.s
   const show = () => {
     $$('.mk-k button', box).forEach(b => b.setAttribute('aria-pressed', b.dataset.k === kind)); $$('.mk-c button', box).forEach(b => b.setAttribute('aria-pressed', b.dataset.c === col)); box.classList.toggle('has', !!kind);
     if (stage) stage.plan(kind, col);
-    const t = kind ? 'Bu kaide<br>senin olabilir' : 'Bu kaide<br>henüz boş'; if (head.innerHTML !== t) { if (reduce) head.innerHTML = t; else head.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-16px)' }], { duration: 160, easing: 'ease-in' }).finished.then(() => { head.innerHTML = t; head.animate([{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.16,1,.3,1)' }); }, () => {}); }
+    const t = kind ? 'Bu kaide <br>senin olabilir' : 'Bu kaide <br>henüz boş'; if (head.innerHTML !== t) { if (reduce) head.innerHTML = t; else head.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-16px)' }], { duration: 160, easing: 'ease-in' }).finished.then(() => { head.innerHTML = t; head.animate([{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.16,1,.3,1)' }); }, () => {}); }
     mail.href = 'mailto:' + EMAIL + (kind ? '?subject=' + encodeURIComponent(`Bir ${kinds[kind]} fikrim var`) + '&body=' + encodeURIComponent(`Merhaba Emir,\n\nAklımda bir ${kinds[kind]} fikri var:\n\n`) : '');
   };
   box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.k) kind = b.dataset.k === kind ? '' : b.dataset.k; else { col = b.dataset.c; if (!kind) kind = 'oyun'; } show(); });
@@ -2485,8 +2549,8 @@ async function start() {
   const ready = fonts().then(r => document.fonts.check("900 40px \"Mona Sans\"", "EMİR") && r && r[0].length ? 1 : document.fonts.ready.then(fonts)), font = Promise.race([ready, new Promise(r => setTimeout(r, 3500))]);
   await font; const fit = () => { const m = document.createElement("span"); m.className = "big"; m.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font-size:100px"; document.body.append(m); PROJECTS.forEach((p, i) => { p.n = Math.max(6, ...p.title.split(" ").map(w => { m.textContent = w; return m.offsetWidth / 73.5 * 1.02; })).toFixed(2); $('.w-t', arts[i]).style.setProperty('--n', p.n); }); m.remove(); }; fit();
   // on a slow line the real letters can arrive later: draw the name again then
-  let drawn = false; ready.then(() => { if (drawn) { fit(); if (stage) { stage.drawName(); stage.cityLabels(); } } });
-  if (stage) { measure(); if (!lastW) { lastW = innerWidth; lastH = innerHeight; stage.resize(lastW, lastH); } us = stage.spots().map((q, i) => { const u = document.createElement('u'), c = PROJECTS[i] ? PROJECTS[i].accent : '#4f9ae8'; u.style.cssText = `left:${q.x}px;top:${q.y}px;--s:${q.s};--c:${c};--i:${Math.min(i, N - i)}`; ld.append(u); return u; }); await next(); ld.classList.add('go'); for (let i = 0; i < N; i++) { try { stage.build(i); if (arts[i]) arts[i].dataset.ink = stage.W[i].ink; } catch (e) { console.error(e); } us[i].classList.add('on'); $('#loadN').textContent = Math.min(i + 1, PROJECTS.length); do await next(); while (performance.now() - T0 < (i + 1) * 58); } stage.cityLabels(); stage.st.intro = .001; drawn = true; sync(0, 1); stage.frame(.016, .016); stage.warm(); stage.frame(.016, .016); await next(); }
+  let drawn = false; ready.then(() => { if (drawn) { fit(); measure(); if (stage) { stage.drawName(); stage.cityLabels(); } } });
+  if (stage) { measure(); if (!lastW) { lastW = innerWidth; lastH = innerHeight; stage.resize(lastW, lastH); } measure(); us = stage.spots().map((q, i) => { const u = document.createElement('u'), c = PROJECTS[i] ? PROJECTS[i].accent : '#4f9ae8'; u.style.cssText = `left:${q.x}px;top:${q.y}px;--s:${q.s};--c:${c};--i:${Math.min(i, N - i)}`; ld.append(u); return u; }); await next(); ld.classList.add('go'); for (let i = 0; i < N; i++) { try { stage.build(i); if (arts[i]) arts[i].dataset.ink = stage.W[i].ink; } catch (e) { console.error(e); } us[i].classList.add('on'); $('#loadN').textContent = Math.min(i + 1, PROJECTS.length); do await next(); while (performance.now() - T0 < (i + 1) * 58); } stage.cityLabels(); stage.st.intro = .001; drawn = true; sync(0, 1); stage.frame(.016, .016); stage.warm(); stage.frame(.016, .016); await next(); }
   makeLenis(); syncSet(); measure(); walk(scrollY, 0, true); scene_(0, true); running = true; last = performance.now(); requestAnimationFrame(loop);
   root.classList.add('ready');
   // the small pictures of the project list are fetched once the page is calm, so the list opens complete
