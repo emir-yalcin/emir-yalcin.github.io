@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="simge-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://emir-yalcin.github.io/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Emir Yalçın: oyun, mod ve uygulama geliştirici</title>
@@ -23,7 +25,12 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://emir-yalcin.github.io/">
 <meta property="og:image" content="https://emir-yalcin.github.io/projeler/ss/kapak.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Emir Yalçın yazısı ve çevresinde 17 projenin minyatürleri">
+<meta property="og:locale" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Emir Yalçın","url":"https://emir-yalcin.github.io/","sameAs":["https://github.com/emir-yalcin"],"description":"Oyun, mod ve uygulama geliştirici"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap" rel="stylesheet">
@@ -71,10 +78,13 @@ h2.big{font-size:clamp(40px,6.6vw,112px)}
 .top::before{content:"";position:absolute;inset:0 0 -34px;z-index:-1;background:linear-gradient(var(--s0) 48%,transparent);opacity:0;transition:opacity .5s;pointer-events:none}
 .top.blur::before{opacity:1}
 .mark{font-weight:900;font-stretch:125%;font-size:19px;letter-spacing:-.02em;padding:8px 0}
-.top nav{display:flex;gap:4px}
+.top nav{display:flex;gap:4px;position:relative}
+.top nav::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w,80px);transform:translateX(var(--x,0));border-radius:10px;background:color-mix(in srgb,currentColor 16%,transparent);opacity:0;transition:transform .8s var(--ease),width .8s var(--ease),opacity .4s}.top nav.has::before{opacity:1}
 .top nav a{padding:10px 14px;border-radius:10px;font-weight:600;font-size:15px;transition:background-color .3s}
 .top nav a:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
-.top nav a[aria-current="true"]{background:color-mix(in srgb,currentColor 16%,transparent)}
+.top nav a{position:relative}.top nav a[aria-current="true"]:hover{background:none}
+.skip{position:fixed;z-index:95;left:16px;top:-80px;padding:12px 18px;border-radius:10px;background:var(--ink);color:var(--ink-inv);font-weight:650}.skip:focus{top:12px}
+.nojs{position:relative;z-index:3;padding:110px var(--gut) 0;font-weight:600;max-width:60ch}.nojs a{text-decoration:underline}
 .tools{display:flex;gap:6px}
 .ib{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;transition:background-color .3s;position:relative}
 .ib:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
@@ -120,6 +130,8 @@ h2.w-t{font-size:min(104px,10.4svh,calc(100cqi / (var(--n) * .735)))}
 .w-t{opacity:1!important;transform:none!important}
 .world.on .w-txt>*,.world.on .wd{opacity:1;transform:none;transition:opacity .6s ease-out,transform 1s var(--ease);transition-delay:calc(.2s + var(--d,0) * 65ms)}
 .world.on .wd{--d:calc(1 + var(--i))}.w-txt>.w-d{--d:3}.w-txt>.w-f{--d:4}.w-txt>.w-a{--d:5}.w-txt>.w-m{--d:6}
+/* after a long turn of the ring the text waits until the miniature is nearly there */
+.tour .world.on .w-txt>*,.tour .world.on .wd{transition-delay:calc(.62s + var(--d,0) * 65ms)}
 .w-m{margin-top:20px;font-size:14.5px;font-weight:500}.w-d{margin-top:22px;font-size:clamp(16px,1.2vw,19px);max-width:52ch;font-weight:500}
 .w-f{margin-top:20px;font-weight:600;font-size:15.5px;max-width:420px}
 .w-f li{padding:7px 0;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent)}
@@ -144,10 +156,10 @@ h2.w-t{font-size:min(104px,10.4svh,calc(100cqi / (var(--n) * .735)))}
 .ab-row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:26px clamp(24px,4vw,70px);margin-top:clamp(80px,14vh,150px)}
 .ab-row>h2{font-weight:750;font-stretch:110%;font-size:clamp(21px,1.7vw,27px);line-height:1.15;letter-spacing:-.015em;position:sticky;top:100px;align-self:start}
 .ab-c p{font-weight:500}.ab-c h3{font-weight:750;font-stretch:108%;font-size:clamp(19px,1.5vw,24px);line-height:1.2;letter-spacing:-.01em}
-.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:30px clamp(30px,4.5vw,80px)}.ab-p p+p{margin-top:1em}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(30px,4.5vw,80px)}.ab-p p+p{margin-top:1em}
 .spec>div{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent);font-size:16px}.spec>div:last-child{border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent)}
 .spec dt{flex:none;opacity:.85}.spec dd{font-weight:650;text-align:right}.spec a{text-decoration:underline;text-underline-offset:3px}
-.work>div{display:grid;grid-template-columns:minmax(0,3.4fr) minmax(0,5fr);gap:8px clamp(24px,3vw,50px);padding:24px 0;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent)}
+.work>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px clamp(30px,4.5vw,80px);padding:24px 0;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent)}
 .work>div:first-child{border-top:0;padding-top:0}.work h3{grid-row:span 3}.work .tl{font-size:15px;opacity:.88}
 .pls{display:flex;flex-wrap:wrap;gap:4px 18px}.pls button{font-weight:650;font-size:16px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;min-height:32px}.pls button:hover{text-decoration-thickness:2px}
 .how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(30px,4.5vw,80px)}.how p{margin-top:8px}
@@ -169,17 +181,21 @@ h2.w-t{font-size:min(104px,10.4svh,calc(100cqi / (var(--n) * .735)))}
 .day li{font-size:14.5px;display:flex;gap:9px;margin-top:7px;line-height:1.35}.day li::before{content:"";width:11px;height:11px;border-radius:3px;background:var(--c);flex:none;margin-top:4px;box-shadow:0 0 0 1px color-mix(in srgb,currentColor 25%,transparent)}
 .log-r{width:min(400px,34vw)}.log-r>*{pointer-events:auto}.legend{display:flex;flex-wrap:wrap;gap:5px;margin-top:18px}
 .legend button{display:flex;align-items:center;gap:7px;min-height:34px;padding:0 11px;border-radius:10px;font-weight:600;font-size:13.5px;background:color-mix(in srgb,var(--ink-inv) 38%,transparent);transition:background-color .3s}
-.legend button::before{content:"";width:11px;height:11px;border-radius:3px;background:var(--c)}
+.legend button::before{content:"";width:11px;height:11px;border-radius:3px;background:var(--c);box-shadow:0 0 0 1px color-mix(in srgb,currentColor 38%,transparent)}
 .legend button[aria-pressed="true"],.legend button:hover{background:var(--ink);color:var(--ink-inv)}
-.days-list{padding:0 var(--gut);position:relative}
-.days-list summary{display:inline-flex;align-items:center;min-height:48px;font-weight:650;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.days-list ol{list-style:none;columns:3 280px;column-gap:40px;padding:18px 0 40px;font-size:15px}.days-list li{break-inside:avoid;padding-bottom:12px}.days-list li b{display:block;font-weight:800}
+.js-days{background:color-mix(in srgb,var(--ink-inv) 38%,transparent)}
+.gun{padding:calc(22px + env(safe-area-inset-top)) var(--gut) 70px}.gun h2{font-weight:900;font-stretch:125%;font-size:clamp(26px,2.6vw,40px);letter-spacing:-.02em;line-height:50px;padding-right:70px}
+.gun ol{list-style:none;columns:3 300px;column-gap:clamp(30px,4.5vw,80px);margin-top:26px}.gun li{break-inside:avoid;padding:14px 0 16px;border-top:1px solid var(--paper-line);font-size:15px;color:var(--paper-mute)}.gun li b{display:flex;justify-content:space-between;font-weight:750;font-size:17px;color:var(--paper-ink);margin-bottom:4px}.gun li span{font-weight:600;font-size:14.5px;color:var(--paper-mute)}
+#gun.open h2{animation:up .7s .04s var(--ease) backwards}#gun.open ol{animation:up .95s .14s var(--ease) backwards}
+
+
 
 /* journey */
 .way{padding:24svh 0 26svh}
 .way-head{padding:0 var(--gut);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 .months{display:flex;gap:6px;align-items:center}
-.months button{min-height:44px;padding:0 16px;border-radius:12px;font-weight:650}.months button[aria-pressed="true"]{background:var(--ink);color:var(--ink-inv)}
+.months button{min-height:44px;padding:0 16px;border-radius:10px;font-weight:650;transition:background-color .3s,color .3s}.months button[aria-pressed="true"]{background:var(--ink);color:var(--ink-inv)}
+.way-a{display:flex;gap:6px;margin-left:14px}.way-a button{width:44px;padding:0;display:grid;place-items:center;border:1px solid color-mix(in srgb,currentColor 34%,transparent)}.way-a button:not(:disabled):hover{background:color-mix(in srgb,currentColor 12%,transparent)}.way-a button:disabled{opacity:.35;cursor:default}.way-a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .strip{display:flex;margin-top:clamp(36px,6vh,70px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-left:var(--gut);padding:10px var(--gut) 20px;scrollbar-width:none;cursor:grab}
 .strip.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}.strip::-webkit-scrollbar{display:none}
 .chap{flex:0 0 clamp(270px,25vw,390px);scroll-snap-align:start;border-top:2px solid currentColor;padding:20px clamp(22px,2.4vw,40px) 0 0;position:relative}
@@ -188,12 +204,17 @@ h2.w-t{font-size:min(104px,10.4svh,calc(100cqi / (var(--n) * .735)))}
 
 /* contact */
 .end{height:100svh;min-height:600px;display:flex;flex-direction:column;justify-content:center;padding:90px var(--gut) 90px}
-.end-t{width:min(46vw,760px)}
-.end .spec{margin-top:34px;max-width:480px}
-.end h2{font-size:clamp(44px,6.7vw,122px)}
-.end p{margin:24px 0 30px;font-size:clamp(17px,1.3vw,20px);max-width:44ch;font-weight:500}
-.end-a{display:flex;flex-wrap:wrap;gap:10px}
-.foot{position:absolute;inset:auto var(--gut) calc(22px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;gap:20px;font-weight:600;font-size:15px}
+.end-t{width:min(46vw,760px);position:relative;z-index:2}
+/* the visitor chooses what stands on the empty pedestal */
+.mk{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}.mk-k{display:flex;gap:6px;flex-wrap:wrap}
+.mk-k button{min-height:44px;padding:0 16px;border-radius:10px;font-weight:650;border:1px solid color-mix(in srgb,currentColor 34%,transparent);transition:background-color .3s,color .3s}.mk-k button:hover{background:color-mix(in srgb,currentColor 12%,transparent)}.mk-k button[aria-pressed="true"]{background:var(--ink);color:var(--ink-inv);border-color:transparent}
+.mk-c{display:flex}.mk-c button{width:44px;height:44px;display:grid;place-items:center}.mk-c button::before{content:"";width:26px;height:26px;border-radius:8px;background:var(--c);transition:transform .5s var(--ease),box-shadow .3s}.mk-c button:hover::before{transform:scale(1.12)}.mk.has .mk-c button[aria-pressed="true"]::before{box-shadow:0 0 0 3px var(--s1),0 0 0 5px currentColor}
+.no-gl .mk-c,.no-gl .end .w-hit{display:none}
+.end p.adr{margin:16px 0 0;font-size:16px;font-weight:600;user-select:all}
+.end h2{font-size:clamp(44px,min(6.2vw,13svh),116px)}
+.end p{margin:22px 0 20px;font-size:clamp(17px,1.3vw,20px);max-width:44ch;font-weight:500}
+.end-a{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.foot{position:absolute;z-index:2;inset:auto var(--gut) calc(22px + env(safe-area-inset-bottom));display:flex;gap:10px 28px;flex-wrap:wrap;font-weight:600;font-size:15px;pointer-events:none}.foot nav{display:flex;gap:24px;pointer-events:auto}
 .foot button,.foot a{text-decoration:underline;text-underline-offset:4px}
 
 /* overlays */
@@ -236,7 +257,7 @@ h2.w-t{font-size:min(104px,10.4svh,calc(100cqi / (var(--n) * .735)))}
 .pj-t{position:relative;width:min(100%,680px);container-type:inline-size}
 .pj-t .w-k{margin-bottom:14px}.pj-t h2{font-size:min(92px,calc(100cqi / (var(--n) * .735)))}
 .pj-t>p{margin-top:18px;max-width:56ch;font-weight:500}
-.pj-b{padding:clamp(30px,5vw,70px) var(--gut) 90px;max-width:1500px;margin:0 auto}
+.pj-b{padding:clamp(30px,5vw,70px) var(--gut) 90px}
 .pj-b>*+*{margin-top:clamp(38px,5vw,64px)}
 .pj-b h3{font-weight:850;font-stretch:118%;font-size:clamp(23px,2.1vw,33px);letter-spacing:-.02em;margin-bottom:18px}
 .pj-i{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:34px clamp(30px,6vw,110px);align-items:start}
@@ -345,8 +366,9 @@ code{font:600 .92em var(--font);background:var(--paper2);color:var(--paper-ink);
   .log-in{padding:104px var(--gut) calc(var(--tab) + 14px)}.log-head{flex-direction:column;gap:6px}.log-head p{font-size:15.5px}.log-foot{flex-direction:column;align-items:stretch;gap:10px}.day{width:100%;padding:14px 16px}.day li{margin-top:5px}.day ul{max-height:96px;overflow:auto}
   .log-r{width:100%}.legend{margin:10px calc(var(--gut) * -1) 0;padding:0 var(--gut);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.legend::-webkit-scrollbar{display:none}.legend button{flex:none;min-height:42px}
   .chap{flex-basis:min(78vw,380px)}
-  .end{height:auto;min-height:100svh;justify-content:flex-end;padding:54svh var(--gut) calc(var(--tab) + 74px)}.end-t{width:100%;max-width:620px}.end p{margin:12px 0 18px}.end-a .btn{flex:1}
-  .foot{bottom:calc(var(--tab) + 16px);font-size:14px}
+  .end{height:auto;min-height:100svh;justify-content:flex-end;padding:49svh var(--gut) calc(var(--tab) + 74px)}.end-t{width:100%;max-width:620px}.end p{margin:8px 0 14px}.end-a .btn{flex:1}
+  .foot{bottom:calc(var(--tab) + 16px);font-size:14px}.foot nav{gap:16px}.way-a{display:none}.mk{gap:8px}.mk-k{width:100%}.mk-k button{flex:1;padding:0 6px}.end-a{margin-top:14px}.end .w-hit{display:none}
+  .log-foot{position:static}.js-days{position:absolute;right:var(--gut);top:106px;min-height:44px;font-size:15px;padding:0 14px}
   .toast{bottom:calc(var(--tab) + 18px)}
   .pj-b{padding-bottom:120px}
   .pj-bar{position:sticky;bottom:0;z-index:4;display:flex;gap:10px;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--paper-line)}.pj-bar .btn{flex:1}
@@ -366,12 +388,12 @@ code{font:600 .92em var(--font);background:var(--paper2);color:var(--paper-ink);
   .hero,.deck-w,.deck,.end,.log{min-height:0}.hero p,.log-head p,.legend,.w-d{display:none!important}.hero-act .btn{flex:none}
   .world{align-items:center;padding:50px var(--gut) calc(var(--tab) + 50px)}.w-txt{width:44%}h2.w-t{font-size:min(44px,calc(100cqi / (var(--n) * .735)))}.w-a .btn{min-height:44px;padding:0 14px;font-size:15px}
   .w-hit{inset:12% 0 14% auto;width:50%;height:auto}.pager{width:44%;right:auto;bottom:calc(var(--tab) + 6px)}.pager button{height:40px}
-  .log-in{padding-top:92px}.log-head h2.big{font-size:32px}.log-foot{position:absolute;right:var(--gut);bottom:calc(var(--tab) + 10px)}.day{width:270px;padding:12px 14px}
-  .end{padding:64px var(--gut) calc(var(--tab) + 50px)}.end-t{width:52%}.end h2{font-size:32px}
+  .log-in{padding-top:92px}.log-head h2.big{font-size:32px}.log-foot{position:absolute;right:var(--gut);bottom:calc(var(--tab) + 10px)}.day{width:270px;padding:12px 14px}.js-days{position:static}
+  .end{padding:64px var(--gut) calc(var(--tab) + 40px)}.end-t{width:50%}.end h2{font-size:28px;margin-bottom:14px}.end p{display:none}.end-a{margin-top:8px}.foot{bottom:calc(var(--tab) + 8px)}
   .game-bar{padding-top:2px;padding-bottom:2px}
 }@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}}
 /* long jumps: the text steps aside while the camera flies */
-main{transition:opacity .45s}.fly main{opacity:0;transition-duration:.22s}
+.fly main{pointer-events:none}
 .hero.pick{cursor:pointer}
 
 .idx-s{flex:1 1 190px;max-width:300px;min-height:46px;padding:0 16px;border-radius:13px;border:1.5px solid var(--paper-line);background:var(--paper2);color:inherit;font:600 16px var(--font)}.idx-s::placeholder{color:var(--paper-mute);opacity:1}
@@ -388,6 +410,8 @@ p{text-wrap:pretty}
 </style>
 </head>
 <body>
+<a class="skip" href="#hakkimda">İçeriğe geç</a>
+<noscript><style>.load{display:none}.hero-row,.top,.tabs{opacity:1;transform:none}</style><p class="nojs">Projeleri ve üç boyutlu sahneyi görmek için JavaScript gerekiyor. Bütün dosyalar burada da duruyor: <a href="https://github.com/emir-yalcin/emir-yalcin.github.io/releases">sürüm sayfaları</a></p></noscript>
 <canvas id="gl" aria-hidden="true"></canvas>
 <div class="load" id="load" aria-hidden="true"><p><b><span>Emir</span> <span>Yalçın</span></b><i><em id="loadN">0</em> / 17</i></p></div>
 <div class="veil" aria-hidden="true"></div>
@@ -494,13 +518,12 @@ p{text-wrap:pretty}
     <div class="log-in">
       <div class="log-hit" id="logHit"></div>
       <div class="log-head"><h2 class="big">67 gün,<br>173 çıkış</h2><div class="log-r"><p>14 Ekim ile 19 Aralık arasında yayınladığım her şey bir şehir oldu. Her parsel bir gün, her kat bir sürüm. Bir binayı seç, o gün ne çıktığını gör.</p><div class="legend" id="legend" role="group" aria-label="Projeye göre süz"></div></div></div>
-      <div class="log-foot"><div class="day" id="day" aria-live="polite"></div></div>
+      <div class="log-foot"><div class="day" id="day" aria-live="polite"></div><button class="btn js-days" type="button">Günlerin listesi</button></div>
     </div>
   </section>
-  <details class="days-list"><summary>Günleri liste olarak göster</summary><ol id="daysOl"></ol></details>
 
   <section class="way" id="yolculuk" data-view="journey" data-nav="yolculuk" aria-label="Yolculuk">
-    <div class="way-head"><h2 class="big">Yolculuk</h2><div class="months" id="months" role="group" aria-label="Ay seç"><button type="button" data-m="Ekim" aria-pressed="true">Ekim</button><button type="button" data-m="Kasım" aria-pressed="false">Kasım</button><button type="button" data-m="Aralık" aria-pressed="false">Aralık</button></div></div>
+    <div class="way-head"><h2 class="big">Yolculuk</h2><div class="months" id="months" role="group" aria-label="Ay seç"><button type="button" data-m="Ekim" aria-pressed="true">Ekim</button><button type="button" data-m="Kasım" aria-pressed="false">Kasım</button><button type="button" data-m="Aralık" aria-pressed="false">Aralık</button><span class="way-a"><button type="button" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" aria-label="İleri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></span></div></div>
     <div class="strip" id="strip" tabindex="0" aria-label="Bölümler, yana kaydır">
       <article class="chap"><time>Bölüm 01, 14 Ekim</time><h3>Kaset Kaydı Başlıyor</h3><p>İlk 3D korku oyunum: Backrooms evreninde bulunmuş bir VHS kaseti. Three.js ile ilk ciddi dünyam.</p></article>
       <article class="chap"><time>Bölüm 02, 15 Ekim</time><h3>Evrenler Arası</h3><p>Tek günde Portal Silahı'nın beş sürümü ve Aetheria. Rick'in silahıyla evrenler arasında zıplayan bir keşif oyunu doğdu.</p></article>
@@ -536,16 +559,19 @@ p{text-wrap:pretty}
   </section>
 
   <section class="end" id="iletisim" data-view="contact" data-nav="iletisim" aria-label="İletişim">
+    <div class="w-hit" data-hit="17" aria-hidden="true"></div>
     <div class="end-t">
-      <h2 class="big">Bu kaide<br>henüz boş</h2>
-      <p>Aklında bir oyun, bir mod ya da garip bir web fikri mi var? Yaz, üstüne birlikte bir şey kuralım.</p>
-      <div class="end-a"><a class="btn solid" href="mailto:yalcinemir234@gmail.com">E-posta yaz</a><button class="btn" id="copy" type="button">Adresi kopyala</button></div>
-      <dl class="spec"><div><dt>E-posta</dt><dd>yalcinemir234@gmail.com</dd></div><div><dt>GitHub</dt><dd><a href="https://github.com/emir-yalcin" target="_blank" rel="noopener">emir-yalcin</a></dd></div><div><dt>Bütün sürümler</dt><dd><a href="https://github.com/emir-yalcin/emir-yalcin.github.io/releases" target="_blank" rel="noopener">Sürüm sayfaları</a></dd></div></dl>
+      <h2 class="big" id="endT">Bu kaide<br>henüz boş</h2>
+      <p>Aklında bir fikir varsa üstüne birlikte bir şey kuralım. Ne olsun istersin?</p>
+      <div class="mk" id="mk"><div class="mk-k" role="group" aria-label="Ne yapalım"><button type="button" data-k="oyun" aria-pressed="false">Oyun</button><button type="button" data-k="mod" aria-pressed="false">Mod</button><button type="button" data-k="uygulama" aria-pressed="false">Uygulama</button><button type="button" data-k="site" aria-pressed="false">Site</button></div><div class="mk-c" role="group" aria-label="Renk"><button type="button" data-c="#ff7a4a" aria-label="Turuncu" aria-pressed="true" style="--c:#ff7a4a"></button><button type="button" data-c="#f2446f" aria-label="Kırmızı" aria-pressed="false" style="--c:#f2446f"></button><button type="button" data-c="#8b5cf6" aria-label="Mor" aria-pressed="false" style="--c:#8b5cf6"></button><button type="button" data-c="#1fb79b" aria-label="Yeşil" aria-pressed="false" style="--c:#1fb79b"></button><button type="button" data-c="#ffc02e" aria-label="Sarı" aria-pressed="false" style="--c:#ffc02e"></button></div></div>
+      <div class="end-a"><a class="btn solid" id="mail" href="mailto:yalcinemir234@gmail.com">E-posta yaz</a><button class="btn" id="copy" type="button">Adresi kopyala</button></div>
+      <p class="adr">yalcinemir234@gmail.com</p>
     </div>
-    <footer class="foot"><span>© 2026 Emir Yalçın</span><a href="#top">Başa dön</a></footer>
+    <footer class="foot"><span>© 2026 Emir Yalçın</span><nav aria-label="Alt bağlantılar"><a href="https://github.com/emir-yalcin" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/emir-yalcin/emir-yalcin.github.io/releases" target="_blank" rel="noopener">Bütün sürümler</a><a href="#top">Başa dön</a></nav></footer>
   </section></main>
 
 <div class="over" id="idx" role="dialog" aria-modal="true" aria-label="Bütün projeler"><button class="x js-close" aria-label="Kapat"></button><div class="scroll idx"><div class="idx-h"><h2>Projeler</h2><div class="idx-f" id="idxF" role="group" aria-label="Türe göre süz"><button type="button" data-f="" aria-pressed="true">Hepsi</button><button type="button" data-f="web" aria-pressed="false">Oyunlar</button><button type="button" data-f="mod" aria-pressed="false">Modlar</button><button type="button" data-f="app" aria-pressed="false">Uygulamalar</button></div><input class="idx-s" id="idxQ" type="search" placeholder="Ara: korku, uçak, Java" aria-label="Projelerde ara" autocomplete="off"><button class="btn" id="rnd" type="button">Rastgele git</button></div><p class="idx-0" id="idx0" role="status" hidden>Bu aramaya uyan proje yok.</p><div class="idx-g" id="idxG"></div></div></div>
+<div class="over" id="gun" role="dialog" aria-modal="true" aria-label="Günlerin listesi"><button class="x js-close" aria-label="Kapat"></button><div class="scroll gun"><h2>Gün gün çıkışlar</h2><ol id="daysOl"></ol></div></div>
 <div class="over" id="pj" role="dialog" aria-modal="true" aria-labelledby="pjT"><button class="x js-close" aria-label="Kapat"></button><div class="scroll" id="pjS"></div></div>
 <div class="game" id="game" role="dialog" aria-modal="true" aria-labelledby="gT"><div class="game-bar"><b id="gT"></b><button type="button" id="gFull">Tam ekran</button><a class="hs" id="gNew" target="_blank" rel="noopener">Yeni sekme</a><button type="button" id="gX">Kapat</button></div><div class="game-st" id="gS"><div class="game-w"><img id="gP" alt=""><span id="gW"></span></div></div></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Ekran görüntüsü"><img id="lbI" alt=""><p id="lbP"></p><button class="c" aria-label="Kapat"></button><button class="p" aria-label="Önceki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="n" aria-label="Sonraki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
@@ -1633,7 +1659,7 @@ Object.assign(WORLDS, {
 });
 
 /* the 18th plinth: nothing on it yet, only a plan */
-function emptyWorld({ kit, part, fx }) {
+function emptyWorld({ kit, part, screen }) {
   const g = new T.Group(), k = kit();
   k.base('#2f6ea8', '#245988', '#173c5e');
   for (let i = 1; i < 10; i++) { k.on(4.1, .004, i === 5 ? .02 : .008, '#9fd0f2', 0, .001, -2.05 + i * .41, { r: 0, m: 'glow', hot: .6 }); k.on(i === 5 ? .02 : .008, .004, 4.1, '#9fd0f2', -2.05 + i * .41, .001, 0, { r: 0, m: 'glow', hot: .6 }); }
@@ -1643,7 +1669,59 @@ function emptyWorld({ kit, part, fx }) {
   const lines = new T.Group(); g.add(lines); const lm = new T.LineBasicMaterial({ color: 0xeaf6ff, transparent: true, opacity: .9 }), add = (geo, x, y, z) => { const e = new T.LineSegments(new T.EdgesGeometry(geo, 20), lm); e.position.set(x, y, z); lines.add(e); };
   add(new T.BoxGeometry(1.3, .8, 1.1), .35, .4, .3); add(new T.ConeGeometry(1.05, .75, 4).rotateY(Math.PI / 4), .35, 1.175, .3); add(new T.BoxGeometry(.32, .5, .01), .35, .25, .86); add(new T.CylinderGeometry(.28, .28, 1.9, 12), -.75, .95, .35); add(new T.ConeGeometry(.4, .6, 12), -.75, 2.2, .35); add(new T.IcosahedronGeometry(.35, 0), 1.45, .55, -.75); add(new T.BoxGeometry(.4, .4, .4), 1.4, .2, 1.4);
   const jib = part(g, q => { q.box(3, .09, .09, Y, 1, 0, 0, { r: 0 }); q.box(.3, .22, .2, '#8fa0ab', -.55, -.08, 0); q.box(.04, .45, .04, Y, 0, .2, 0, { r: 0 }); q.box(1.75, .02, .02, Y, .85, .21, 0, { r: 0, rz: -.24 }); }, -1.35, 3.25, -1.35), load = part(jib, q => { q.box(.012, 1, .012, '#e9eef2', 0, .75, 0, { r: 0 }); q.box(.5, .5, .5, '#ff7a4a', 0, 0, 0, { r: .05 }); }, 1.8, -1.6, 0);
-  const l0 = new T.Color('#eaf6ff'), l1 = new T.Color('#16507f'); return { g, tint(d) { lm.color.copy(l0).lerp(l1, d); }, sky: null, acc: '#ffb02e', key: ['#fff1dc', 1.1], lamp: ['#ffd9a0', .6, [0, 2, 1]], tick(t) { jib.rotation.y = -.75 + Math.sin(t * .3) * .45; load.rotation.x = Math.sin(t * 1.1) * .05; load.rotation.z = Math.cos(t * .9) * .05; load.position.y = -1.6 + Math.sin(t * .3) * .25; lines.children.forEach((l, i) => { const u = clamp((t * .5 - i * .35) % 9 * 1.2); l.geometry.setDrawRange(0, Math.ceil(l.geometry.attributes.position.count * (u > 0 ? smooth(u) : 0) / 2) * 2); }); } };
+  // what a visitor can put on it: every piece is its own part, so the thing assembles itself
+  const dark = '#22303f', paper = '#f6f1e6';
+  const PLAN = {
+    oyun: c => [
+      [q => q.on(1.25, .4, 1.25, c, 0, 0, 0), -.75, 0, 1.15], [q => q.on(1.1, .85, 1.1, paper, 0, 0, 0), .5, 0, 1.0], [q => q.on(1.1, 1.3, 1.1, c, 0, 0, 0), 1.35, 0, .0], [q => q.on(1.0, 1.75, 1.0, paper, 0, 0, 0), .45, 0, -.85],
+      [q => { q.cyl(.03, .03, 1.0, '#e9eef2', 0, 0, 0, { seg: 10 }); q.box(.5, .3, .03, '#ff4d5e', .27, .84, 0, { r: 0 }); q.sph(.06, '#ffd23f', 0, 1.02, 0, { seg: 10 }); }, .45, 1.75, -.95],
+      ...[[-.75, .85, 1.15], [.5, 1.3, 1.0], [1.35, 1.75, 0]].map(([x, y, z]) => [q => q.cyl(.15, .15, .05, '#ffd23f', 0, -.025, 0, { rx: Math.PI / 2, m: 'gloss', seg: 24, hot: 1.5 }), x, y, z, 'coin']),
+      [q => { q.on(.26, .3, .22, dark, 0, .1, 0); q.on(.3, .26, .28, '#f2c9a2', 0, .4, 0); q.on(.32, .09, .3, c, 0, .62, 0); q.on(.09, .12, .12, dark, -.07, 0, 0); q.on(.09, .12, .12, dark, .07, 0, 0); }, -.75, .4, 1.15, 'hero'],
+    ],
+    mod: c => [
+      [q => { q.vox(2.9, .3, 2.5, '#7a5a3c', 0, 0, 0); q.vox(2.9, .16, 2.5, '#62b14b', 0, .3, 0); }, .35, 0, .55],
+      [q => { q.vox(1.2, .8, 1.1, '#b98a55', 0, 0, 0); q.vox(.3, .5, .02, '#5a3b22', 0, 0, .56); q.vox(.22, .22, .02, '#ffe9a0', -.38, .34, .56, { m: 'glow' }); q.vox(.22, .22, .02, '#ffe9a0', .38, .34, .56, { m: 'glow' }); }, .9, .46, .2],
+      [q => { for (let i = 0; i < 3; i++) q.vox(1.5 - i * .44, .22, 1.34, c, 0, i * .22, 0); }, .9, 1.26, .2],
+      [q => { q.vox(.24, .8, .24, '#6b4a2e', 0, 0, 0); q.vox(1, .44, 1, '#3f8f3c', 0, .7, 0); q.vox(.56, .34, .56, '#4ea547', 0, 1.14, 0); }, -.5, .46, .0],
+      [q => { q.vox(.42, .42, .6, c, 0, .26, 0); q.vox(.36, .36, .34, c, 0, .46, .42); for (const x of [-.09, .09]) q.vox(.08, .09, .01, dark, x, .62, .6); for (const [x, z] of [[-.13, -.2], [.13, -.2], [-.13, .2], [.13, .2]]) q.vox(.12, .26, .12, dark, x, 0, z); }, -.35, .46, 1.3, 'pet'],
+    ],
+    uygulama: c => [
+      [q => q.cyl(1.05, 1.15, .22, paper, 0, 0, 0, { seg: 48 }), .45, 0, .35],
+      [q => { q.box(1.3, 2.5, .14, dark, 0, 1.25, 0, { r: .07, m: 'gloss' }); }, .45, .2, .3, 'phone', c],
+      [q => { q.box(.95, .42, .07, paper, 0, 0, 0, { r: .03 }); q.box(.24, .24, .03, c, -.29, 0, .04, { r: .01 }); q.box(.42, .05, .02, dark, .1, .07, .04, { r: 0 }); q.box(.3, .05, .02, '#9fb0bd', .04, -.07, .04, { r: 0 }); }, -.75, 1.95, .75, 'float'],
+      [q => { q.box(.62, .62, .07, c, 0, 0, 0, { r: .03 }); q.box(.3, .07, .03, paper, 0, 0, .04, { r: 0 }); q.box(.07, .3, .03, paper, 0, 0, .04, { r: 0 }); }, 1.6, 1.15, .85, 'float'],
+      [q => { q.sph(.17, '#ff4d5e', 0, 0, 0, { m: 'gloss', seg: 20 }); }, 1.2, 2.72, .4, 'float'],
+    ],
+    site: c => [
+      [q => q.on(2.9, .2, 1.1, paper, 0, 0, 0), .3, 0, .3],
+      [q => q.box(2.9, 1.95, .14, dark, 0, .98, 0, { r: .06, m: 'gloss' }), .3, .2, .2, 'page', c],
+      [q => q.on(.5, .5, .5, c, 0, 0, 0), -1.1, 0, 1.45], [q => q.on(.75, .3, .5, paper, 0, 0, 0), -.3, 0, 1.5], [q => q.cyl(.27, .27, .45, c, 0, 0, 0), .55, 0, 1.5],
+      [q => { q.cone(.17, .42, '#ffffff', 0, -.05, 0, { seg: 3, sz: .35, rz: .5 }); q.box(.08, .26, .05, '#ffffff', .1, -.1, 0, { r: 0, rz: .5 }); }, 1.15, 1.0, .75, 'mouse'],
+    ],
+  };
+  const phoneUI = c => (x, w, h, t) => { x.fillStyle = paper; x.fillRect(0, 0, w, h); x.fillStyle = c; x.fillRect(0, 0, w, h * .34); x.fillStyle = '#fff'; x.font = F(800, w * .15); x.textAlign = 'left'; x.fillText('Merhaba', w * .1, h * .2); for (let i = 0; i < 5; i++) { const y = h * (.4 + i * .17) - (t * h * .035) % (h * .17); if (y < h * .345) continue; x.fillStyle = '#e4ddcd'; x.fillRect(w * .08, y, w * .84, h * .13); x.fillStyle = c; x.fillRect(w * .13, y + h * .03, w * .14, h * .07); x.fillStyle = dark; x.fillRect(w * .34, y + h * .035, w * (.3 + (i * 7 % 3) * .08), h * .02); x.fillStyle = '#9fa9b0'; x.fillRect(w * .34, y + h * .075, w * .3, h * .018); } };
+  const pageUI = c => (x, w, h, t) => { x.fillStyle = paper; x.fillRect(0, 0, w, h); x.fillStyle = '#dcd4c2'; x.fillRect(0, 0, w, h * .11); ['#ff5f57', '#febc2e', '#28c840'].forEach((k, i) => { x.fillStyle = k; x.beginPath(); x.arc(w * (.035 + i * .035), h * .055, h * .022, 0, 7); x.fill(); }); x.fillStyle = dark; x.fillRect(w * .07, h * .24, w * .38, h * .075); x.fillRect(w * .07, h * .345, w * .27, h * .075); x.fillStyle = '#9fa9b0'; for (let i = 0; i < 3; i++) x.fillRect(w * .07, h * (.49 + i * .05), w * (.36 - i * .05), h * .02); x.fillStyle = c; x.fillRect(w * .07, h * .7, w * .16, h * .1); x.save(); x.translate(w * .72, h * .52); for (let i = 0; i < 6; i++) { x.rotate(TAU / 6); x.globalAlpha = .35 + .65 * (.5 + .5 * Math.sin(t * 2 + i)); x.fillRect(h * .12, -h * .05, h * .17, h * .1); } x.restore(); };
+  let bits = [], old = [], born = 0, clock = 0, has = 0;
+  const pop = u => { u = clamp(u); const p = u - 1; return 1 + 2.5 * p * p * p + 1.5 * p * p; };
+  function plan(kind, c) {
+    old.forEach(o => drop(o)); old = bits; bits = []; born = clock + (old.length ? .22 : 0); has = kind ? 1 : 0; if (!kind) return;
+    PLAN[kind](c).forEach(([fn, x, y, z, act, col], i) => { const m = part(g, fn, x, y, z), o = { m, y, x, z, act, i, s: null }; if (act === 'phone') o.s = screen(m, 1.14, 2.32, 256, phoneUI(col), 0, 1.25, .078); if (act === 'page') o.s = screen(m, 2.72, 1.77, 512, pageUI(col), 0, .98, .078); m.scale.setScalar(.0001); bits.push(o); });
+  }
+  const drop = o => { g.remove(o.m); o.m.traverse(q => { if (q.geometry) q.geometry.dispose(); if (q.material && q.material.map) { q.material.map.dispose(); q.material.dispose(); } }); };
+  let full = 0; // 0 wire frame, 1 something stands here
+  function live(t, dt) {
+    clock += dt || 0; full = damp(full, has, 5, dt || 0); lines.scale.setScalar(Math.max(.0001, 1 - full)); lines.visible = full < .98;
+    if (old.length) { const u = clamp((clock - born + .22) / .22); old.forEach(o => { o.m.scale.setScalar(Math.max(.0001, 1 - u * u)); }); if (u >= 1) { old.forEach(drop); old = []; } }
+    bits.forEach(o => { const u = clamp((clock - born - o.i * .09) / .75), e = 1 - Math.pow(1 - u, 3), m = o.m; m.scale.setScalar(u ? pop(u) : .0001); let y = o.y + (1 - e) * 1.5; m.rotation.y = (1 - e) * -1.2;
+      if (o.s) o.s.tick(t);
+      if (o.act === 'coin') m.rotation.y = t * 2.4 + o.i; if (o.act === 'float') { y += Math.sin(t * 1.3 + o.i * 2) * .07; m.rotation.y += Math.sin(t * .8 + o.i) * .14; }
+      // the little figure hops up the steps and starts again
+      if (o.act === 'hero') { const S = [[-.75, .4, 1.15], [.5, .85, 1.0], [1.35, 1.3, 0], [.45, 1.75, -.6]], q = (t * .75) % 5, a = Math.min(3, Math.floor(q)), b = Math.min(3, a + 1), f = smooth((q - a - .35) / .5); const end = q >= 4 ? smooth((q - 4) / .35) : 0; m.position.x = S[a][0] + (S[b][0] - S[a][0]) * f; m.position.z = S[a][2] + (S[b][2] - S[a][2]) * f; y = S[a][1] + (S[b][1] - S[a][1]) * f + Math.sin(Math.PI * f) * .5 * (a < b ? 1 : 0) + (1 - e) * 1.5; if (end) { m.scale.multiplyScalar(Math.max(.0001, 1 - end)); } else if (q < .3) m.scale.multiplyScalar(Math.max(.0001, smooth(q / .3))); m.rotation.y = a < 3 ? Math.atan2(S[b][0] - S[a][0], S[b][2] - S[a][2]) : t * 3; }
+      if (o.act === 'pet') { m.position.x = o.x + Math.sin(t * .5) * .6; m.rotation.y = Math.cos(t * .5) > 0 ? 1.2 : -1.2; y += Math.abs(Math.sin(t * 5)) * .05; }
+      if (o.act === 'mouse') { m.position.x = o.x + Math.sin(t * .7) * .35; y += Math.cos(t * .9) * .25; }
+      m.position.y = y; });
+  }
+  const l0 = new T.Color('#eaf6ff'), l1 = new T.Color('#16507f'); return { g, plan, tint(d) { lm.color.copy(l0).lerp(l1, d); }, sky: null, acc: '#ffb02e', key: ['#fff1dc', 1.1], lamp: ['#ffd9a0', .6, [0, 2, 1]], tick(t, dt) { live(t, dt); jib.rotation.y = -.75 + Math.sin(t * .3) * .45; load.rotation.x = Math.sin(t * 1.1) * .05; load.rotation.z = Math.cos(t * .9) * .05; load.position.y = -1.6 + Math.sin(t * .3) * .25 + full * .95; load.scale.setScalar(1 - full * .35); lines.children.forEach((l, i) => { const u = clamp((t * .5 - i * .35) % 9 * 1.2); l.geometry.setDrawRange(0, Math.ceil(l.geometry.attributes.position.count * (u > 0 ? smooth(u) : 0) / 2) * 2); }); } };
 }
 /* ======================================================
    STAGE: one scene behind the whole page. The worlds stand on a ring; the
@@ -1771,7 +1849,16 @@ function createStage(canvas, projects, log, prefs) {
 
   let fly = null, yawS = 0; const pose = { p: v3(0, 0, 0), l: v3(0, 0, 0), ox: 0, oy: 0, r: 0 };
   // remember where the camera is now; the next frames travel from here to the live view
-  function takeOff(d) { fly = { u: 0, d, a: Object.assign({}, pose, { p: pose.p.clone(), l: pose.l.clone(), sky: cur.sky.map(c => c.clone()), stars: cur.stars, clouds: cur.clouds, key: cur.key.clone(), ki: cur.ki, city: cityNow }) }; }
+  // the speed the camera already has is carried over, so a new target in the middle of a flight bends the path instead of breaking it
+  const vel = { p: v3(0, 0, 0), l: v3(0, 0, 0), ox: 0, oy: 0, r: 0 }, was = { p: v3(0, 0, 0), l: v3(0, 0, 0), ox: 0, oy: 0, r: 0 };
+  const turnOf = d => { d %= TAU; return d > Math.PI ? d - TAU : d < -Math.PI ? d + TAU : d; };
+  function track(dt) {
+    if (dt > .001) { vel.p.copy(pose.p).sub(was.p).divideScalar(dt).clampLength(0, 60); vel.l.copy(pose.l).sub(was.l).divideScalar(dt).clampLength(0, 60); for (const k of ['ox', 'oy']) vel[k] = clamp((pose[k] - was[k]) / dt, -2, 2); vel.r = clamp(turnOf(pose.r - was.r) / dt, -3, 3); }
+    was.p.copy(pose.p); was.l.copy(pose.l); was.ox = pose.ox; was.oy = pose.oy; was.r = pose.r;
+  }
+  function takeOff(d) { fly = { u: 0, d, o: Object.assign({}, pose, { p: pose.p.clone(), l: pose.l.clone() }), v: { p: vel.p.clone(), l: vel.l.clone(), ox: vel.ox, oy: vel.oy, r: vel.r }, a: Object.assign({}, pose, { p: pose.p.clone(), l: pose.l.clone(), sky: cur.sky.map(c => c.clone()), stars: cur.stars, clouds: cur.clouds, key: cur.key.clone(), ki: cur.ki, city: cityNow, ink: res.ink }) }; }
+  // leaves within a frame or two, is fastest early and takes its time to settle
+  const glide = u => { const q = 1 - Math.pow(1 - u, 1.55); return q * q * q * (q * (6 * q - 15) + 10); };
   let cityNow = -1.3;
   // everything is drawn once behind the loading screen, so nothing has to be prepared while scrolling;
   // the time it takes also decides the resolution for this device
@@ -1810,9 +1897,9 @@ function createStage(canvas, projects, log, prefs) {
     const pk = (cam.position.distanceTo(look)) * .035; cam.position.x += st.par[0] * pk; cam.position.y += st.par[1] * -pk * .6;
     
 
-    let skyW = inWorlds, skyC = onC, skyX = null, tour = false, sf = slot, ext = A.sh + (B.sh - A.sh) * m, air = smooth(clamp((Math.abs(st.v) - 2.2) / 7)) * inWorlds, ox = A.ox + (B.ox - A.ox) * m, oy = A.oy + (B.oy - A.oy) * m, e = 1;
+    let fov = 30, lean = 0, skyW = inWorlds, skyC = onC, skyX = null, tour = false, sf = slot, ext = A.sh + (B.sh - A.sh) * m, air = smooth(clamp((Math.abs(st.v) - 2.2) / 7)) * inWorlds, ox = A.ox + (B.ox - A.ox) * m, oy = A.oy + (B.oy - A.oy) * m, e = 1;
     if (fl) {
-      fly.u = Math.min(1, fly.u + dt / fly.d); const q = fly.u; e = q < .5 ? 4 * q * q * q : 1 - Math.pow(2 - 2 * q, 3) / 2; const a = fly.a, l = (x, y) => x + (y - x) * e;
+      fly.u = Math.min(1, fly.u + dt / fly.d); e = glide(fly.u); const a = fly.a, O0 = fly.o, V0 = fly.v, kv = .3 * (1 - Math.exp(-fly.u * fly.d / .3)); a.p.copy(O0.p).addScaledVector(V0.p, kv); a.l.copy(O0.l).addScaledVector(V0.l, kv); a.ox = O0.ox + V0.ox * kv; a.oy = O0.oy + V0.oy * kv; a.r = O0.r + V0.r * kv; const l = (x, y) => x + (y - x) * e;
       const hid = st.s > 1.998 && st.s < 3.002, dir = Math.sign(st.s - a.s) || 1; skyW = l(a.w, inWorlds); skyC = l(a.c, onC); skyX = l(a.ox, ox);
       if (hid && a.hid) { /* the ring is out of sight at both ends */ }
       else if (hid) { cam.position.copy(a.p); look.copy(a.l); ox = a.ox; oy = a.oy + 1.25 * dir * e; ring.rotation.y = a.r; inWorlds = a.w; onC = a.c; hero = a.h; sf = a.slot; ext = a.sh; } // it leaves the way the page moves
@@ -1823,13 +1910,16 @@ function createStage(canvas, projects, log, prefs) {
         inWorlds = l(a.w, inWorlds); onC = l(a.c, onC); hero = l(a.h, hero);
         // from one project to a distant one: rise, let the ring turn below, come down again
         const b = Math.sin(Math.PI * e) * Math.min(1, Math.abs(dr) / 1.6) * Math.min(1, a.w + a.c) * Math.min(1, inWorlds + onC); cam.position.y += 6.5 * b; cam.position.z += 19 * b;
+        // the picture widens a touch and leans into the turn while it is fast
+        const rush = Math.sin(Math.PI * e); fov += 3.2 * rush; lean = clamp(dr, -1.6, 1.6) * -.022 * rush;
       }
-    }    if (tour) air = Math.max(air, smooth(clamp(Math.sin(Math.PI * e) * 1.7)));
+    }
+    if (tour) air = Math.max(air, smooth(clamp(Math.sin(Math.PI * e) * 1.7)));
     const ringOn = fl || st.s < 1.998 || st.s > 3.002; ring.visible = ringOn;
     cityNow = st.city; if (fl && Math.min(Math.abs(fly.a.city), Math.abs(st.city)) < 1) cityNow = fly.a.city + (st.city - fly.a.city) * e; const cityOn = Math.abs(cityNow) < 1.2;
     if (cityOn && Math.abs(cityNow) < .62) st.grow = Math.min(1, st.grow + dt / 1.9);
-    cam.lookAt(look); cam.setViewOffset(vw, vh, ox * vw, oy * vh, vw, vh);
-    Object.assign(pose, { s: st.s, hid: st.s > 1.998 && st.s < 3.002 && !fl, slot: sf, sh: ext, ox, oy, w: inWorlds, c: onC, h: hero, r: ring.rotation.y }); pose.p.copy(cam.position); pose.l.copy(look);
+    cam.lookAt(look); if (lean) cam.rotateZ(lean); cam.fov = fov; cam.setViewOffset(vw, vh, ox * vw, oy * vh, vw, vh);
+    Object.assign(pose, { s: st.s, hid: st.s > 1.998 && st.s < 3.002 && !fl, slot: sf, sh: ext, ox, oy, w: inWorlds, c: onC, h: hero, r: ring.rotation.y }); pose.p.copy(cam.position); pose.l.copy(look); track(dt);
     { let dy = (turn - yawS) % TAU; if (dy > Math.PI) dy -= TAU; if (dy < -Math.PI) dy += TAU; yawS += dy * (fl ? 1 - Math.exp(-3 * dt) : 1); }
     // sky and light follow the world in front
     const i0 = Math.floor(st.p), fr = st.p - i0, i1 = Math.min(projects.length - 1, i0 + 1), u = smooth((fr - .25) / .5), P0 = pal(i0), P1 = pal(i1), Bs = base, w = smooth((skyW - .25) / .6);
@@ -1869,11 +1959,11 @@ function createStage(canvas, projects, log, prefs) {
       const both = !sky.visible; R.autoClear = !both; if (both) R.clearDepth(); R.shadowMap.needsUpdate = true; R.render(scene, camC); R.autoClear = true;
       ring.visible = ringOn; nameM.visible = nameOn; lamp.intensity = li;
     }
-    res.ink = w > .5 ? (u > .5 ? P1.ink : P0.ink) : Bs.ink; res.base = Bs.ink; res.sky = cur.sky; res.idx = Math.round(st.p); res.front = front;
+    res.ink = w > .5 ? (u > .5 ? P1.ink : P0.ink) : Bs.ink; if (fl && e < .5) res.ink = fly.a.ink; res.base = Bs.ink; res.sky = cur.sky; res.idx = Math.round(st.p); res.front = front;
     return res;
   }
   let tickN = 0; R.shadowMap.autoUpdate = false;
-  return { spots, takeOff, warm, perf, pickWorld, get flying() { return !!fly && fly.u < 1; }, build, N, st, frame, resize, W, R, drawName, cityLabels, pickDay, setHot(i) { hot = i; }, setFilter(p) { filt = p; }, get hot() { return hot; },
+  return { plan: (k, c) => W[N - 1].plan(k, c), spots, takeOff, warm, perf, pickWorld, get flying() { return !!fly && fly.u < 1; }, build, N, st, frame, resize, W, R, drawName, cityLabels, pickDay, setHot(i) { hot = i; }, setFilter(p) { filt = p; }, get hot() { return hot; },
     lower() { if (dpr > 1.02 && prefs.quality !== 'high') { scale *= .86; resize(vw, vh); return true; } return false; }, setQuality() { scale = 1; const on = prefs.quality !== 'low'; if (R.shadowMap.enabled !== on) { R.shadowMap.enabled = on; scene.traverse(o => { if (o.material) o.material.needsUpdate = true; }); } resize(vw, vh); },
     scene, cam, views, NM };
 }
@@ -1926,7 +2016,7 @@ const words = $$('span', say);
 $$('[data-pl]').forEach(d => { d.innerHTML = d.dataset.pl.split('|').map(id => { const i = PROJECTS.findIndex(p => p.id === id); return `<button type="button" data-open="${i}">${PROJECTS[i].title}</button>`; }).join(''); });
 
 /* ---- log data for the city is prepared above, before the project texts ---- */
-$('#daysOl').innerHTML = DAYS.filter(d => d.list.length).map(d => `<li><b>${full(d.d)}</b>${d.list.map(o => o.s).join('<br>')}</li>`).join('');
+$('#daysOl').innerHTML = DAYS.filter(d => d.list.length).map(d => `<li><b>${full(d.d)}<span>${d.blocks.length} çıkış</span></b>${d.list.map(o => o.s).join('<br>')}</li>`).join('');
 $('#legend').innerHTML = Object.keys(LOGC).map(k => `<button type="button" aria-pressed="false" style="--c:${LOGC[k]}" data-p="${k}">${k}</button>`).join('');
 const dayBox = $('#day');
 function showDay(i) { const d = DAYS[i], n = d.blocks.length; dayBox.innerHTML = `<b>${full(d.d)}<span>${n ? n + ' çıkış' : 'Yayın yok'}</span></b><ul>${d.list.map(o => `<li style="--c:${o.c}">${o.s}</li>`).join('') || '<li style="--c:transparent">Bugün sadece fikir üretildi.</li>'}</ul>`; }
@@ -1939,7 +2029,10 @@ let stage = null, running = false;
 if (prefs.gl && window.THREE) stage = createStage($('#gl'), PROJECTS, { days: DAYS }, prefs);
 
 
-if (!stage) root.classList.add('no-gl');
+const flat = () => { root.classList.add('no-gl'); $$('.w-img').forEach(m => { if (m.dataset.src) m.src = m.dataset.src; }); };
+if (!stage) flat();
+// the graphics driver can take the scene away (sleep, driver update): show the pictures until it is back
+else { const c = $('#gl'); c.addEventListener('webglcontextlost', e => { e.preventDefault(); flat(); }); c.addEventListener('webglcontextrestored', () => { root.classList.remove('no-gl'); stage.setQuality(); stage.drawName(); }); }
 
 /* ---- day and night ---- */
 const isDayNow = () => { const h = new Date().getHours(); return h >= 7 && h < 19; };
@@ -1957,6 +2050,7 @@ function measure() {
   const y = scrollY, vh = innerHeight; M.vh = vh;
   M.tops = secs.map(s => s.getBoundingClientRect().top + y); M.hs = secs.map(s => s.offsetHeight);
   M.w0 = M.tops[1]; M.wh = stops[0].offsetHeight || vh; M.dw = deck.clientWidth || 1; { const r = say.getBoundingClientRect(); M.say = r.top + y; M.sayH = r.height; }
+  pill();
   // phones change height while the address bar slides; only follow real changes
   const w = gl.clientWidth || innerWidth, h = gl.clientHeight || innerHeight;
   if (stage && (Math.abs(w - lastW) > 1 || Math.abs(h - lastH) > 120)) { lastW = w; lastH = h; stage.resize(w, h); }
@@ -1965,6 +2059,7 @@ mobQ.addEventListener('change', () => { mob = mobQ.matches; deck.scrollLeft = Ma
 addEventListener('resize', measure); new ResizeObserver(measure).observe($('main'));
 
 /* ---- scroll position to camera ---- */
+let trip = null, held = false; // see TRAVEL: where the scene is already heading while the old text still leaves
 let curW = -1, navNow = null, ink = '', inkB = '';
 const navA = $$('.top nav a,.tabs a'), railA = $$('#rail a'), rail = $('#rail'), bar = $('#top-bar'), pager = $('#pager'), pgN = $('#pgN'), pgB = $('#pgB');
 // the scene follows the page through a soft spring, so a rough wheel or a flick never reaches the camera
@@ -1973,31 +2068,33 @@ let ys = 0;
 function spring(o, k, t, w, dt) { const q = w * dt, e = 1 / (1 + q + .48 * q * q + .235 * q * q * q), v = k + 'v', c = o[k] - t, m = ((o[v] || 0) + w * c) * dt; o[v] = ((o[v] || 0) - w * m) * e; o[k] = t + (c + m) * e; if (Math.abs(o[k] - t) < .0004 && Math.abs(o[v]) < .002) { o[k] = t; o[v] = 0; } }
 const line = { s: 0 };
 function scene_(dt, now) {
-  const y = scrollY, vh = M.vh; let k = 0; for (let i = 1; i < secs.length; i++) if (y + vh > M.tops[i]) k = i;
+  const y = trip ? trip.y : scrollY, vh = M.vh; let k = 0; now = now || !!trip; for (let i = 1; i < secs.length; i++) if (y + vh > M.tops[i]) k = i;
   const t = k ? k - 1 + clamp((y + vh - M.tops[k]) / Math.min(vh, M.hs[k])) : 0;
   if (now) { line.s = t; line.sv = 0; } else spring(line, 's', t, 7.5, dt);
   if (stage) { const s = stage.st; s.s = line.s; s.p = pos.p; s.v = pos.pv || 0; s.city = clamp((y - M.tops[3]) / (lastH || vh), -1.3, 1.3); s.jy = clamp((y - M.tops[4]) / (lastH || vh), -1, 0); }
-}// which project is in front. On a wide screen the scroll only chooses the project; the way there is a spring of
+}
+// which project is in front. On a wide screen the scroll only chooses the project; the way there is a spring of
 // its own, so a transition always runs to the end at the same calm pace and never stops halfway.
 const LASTP = PROJECTS.length - 1, pos = { p: 0, i: 0 };
 function walk(y, dt, now) {
+  if (trip) { pos.p = pos.i = trip.i; pos.pv = 0; return; }
   if (mob) { const t = clamp(deck.scrollLeft / M.dw, 0, LASTP); pos.i = Math.round(t); pos.pv = 0; pos.p = now || Math.abs(t - pos.p) < .001 ? t : damp(pos.p, t, 22, dt); return; }
   const r = clamp((y - M.w0) / M.wh, 0, LASTP); pos.i = Math.round(r); const t = clamp(pos.i + (r - pos.i) * .14, 0, LASTP);
   if (now) { pos.p = t; pos.pv = 0; return; }
   spring(pos, 'p', t, 5.4, dt);
-
-
 }
 function sync(t, dt) {
   const vh = M.vh, y = scrollY; ys = Math.abs(y - ys) < .3 ? y : damp(ys, y, lenis ? 14 : 9, dt);
   walk(y, dt); scene_(dt);
-  const wi = y > M.w0 - vh * .55 && y < M.w0 + M.hs[1] - vh * .45 ? pos.i : -1;
+  const wi = held ? -1 : y > M.w0 - vh * .55 && y < M.w0 + M.hs[1] - vh * .45 ? pos.i : -1;
   if (wi !== curW) { if (arts[curW]) arts[curW].classList.remove('on'); if (arts[wi]) arts[wi].classList.add('on'); railA.forEach((a, i) => a.setAttribute('aria-current', i === wi)); rail.classList.toggle('show', wi >= 0); curW = wi; if (wi >= 0) { pgN.textContent = wi + 1; pgB.style.transform = `scaleX(${(wi + 1) / PROJECTS.length})`; $('.pv', pager).disabled = wi === 0; $('.nx', pager).disabled = wi === LASTP; } }
   // reading
   if (Math.abs(y + vh - M.tops[2]) < vh * 2.4) { const n = clamp((vh * 1.02 - M.say + y) / (M.sayH + vh * .3)) * words.length; words.forEach((w, i) => { const on = i < n; if (w.on !== on) { w.on = on; w.classList.toggle('on', on); } }); }
-  let n = ''; for (let i = 0; i < secs.length; i++) if (y + vh * .5 > M.tops[i]) n = secs[i].dataset.nav; if (n !== navNow) { navNow = n; navA.forEach(a => a.setAttribute('aria-current', a.hash === '#' + (n || 'top') || a.dataset.also === n && n !== '')); }
-  const inAbout = y > M.tops[2] - 80 && y < M.tops[5] - vh * .4; if (bar.b !== inAbout) { bar.b = inAbout; bar.classList.toggle('blur', inAbout); }
+  const ny = trip ? trip.y : y; let n = ''; for (let i = 0; i < secs.length; i++) if (ny + vh * .5 > M.tops[i]) n = secs[i].dataset.nav; if (n !== navNow) { navNow = n; pill(); navA.forEach(a => a.setAttribute('aria-current', a.hash === '#' + (n || 'top') || a.dataset.also === n && n !== '')); }
+  const inAbout = !held && y > M.tops[2] - 80 && y < M.tops[5] - vh * .4; if (bar.b !== inAbout) { bar.b = inAbout; bar.classList.toggle('blur', inAbout); }
 }
+// one highlight that slides to the section in front
+const navEl = $('.top nav'), pill = () => { const a = navNow ? $(`a[href="#${navNow}"]`, navEl) : null; navEl.classList.toggle('has', !!a); if (a) { navEl.style.setProperty('--x', a.offsetLeft + 'px'); navEl.style.setProperty('--w', a.offsetWidth + 'px'); } };
 $('.pv', pager).addEventListener('click', () => goWorld(Math.max(0, curW - 1))); $('.nx', pager).addEventListener('click', () => goWorld(Math.min(LASTP, curW + 1)));
 /* ---- main loop with automatic quality ---- */
 let rest = 0, last = 0, slow = 0, cnt = 0, acc = 0, metaT = 0;
@@ -2028,12 +2125,12 @@ $$('.w-hit').forEach(b => {
   let id = null, x = 0, moved = 0, lt = 0; const w = () => stage && stage.W[+b.dataset.hit];
   b.addEventListener('pointerdown', e => { id = e.pointerId; x = e.clientX; moved = 0; lt = performance.now(); if (e.pointerType === 'touch' && mob) { id = null; return; } const o = w(); if (o) { o.drag = true; o.vyaw = 0; } if (e.pointerType === 'mouse') b.setPointerCapture(id); });
   b.addEventListener('pointermove', e => {
-    if (hoverable && e.pointerType === 'mouse') { tip.style.transform = `translate(${Math.min(e.clientX + 18, innerWidth - 170)}px,${e.clientY + 18}px)`; tip.textContent = 'Çevir ya da tıkla'; tip.classList.toggle('show', !moved || moved < 6); }
+    if (hoverable && e.pointerType === 'mouse') { tip.style.transform = `translate(${Math.min(e.clientX + 18, innerWidth - 170)}px,${e.clientY + 18}px)`; tip.textContent = +b.dataset.hit < PROJECTS.length ? 'Çevir ya da tıkla' : 'Çevirebilirsin'; tip.classList.toggle('show', !moved || moved < 6); }
     if (e.pointerId !== id) return; const dx = e.clientX - x; x = e.clientX; moved += Math.abs(dx); const o = w(), n = performance.now(); if (o) { o.yaw += dx * .0085; o.vyaw = clamp(dx * .0085 / Math.max(.008, (n - lt) / 1000), -9, 9); } lt = n; if (moved > 6) tip.classList.remove('show');
   });
   const up = () => { if (id === null) return; id = null; const o = w(); if (o) { o.drag = false; if (performance.now() - lt > 90) o.vyaw = 0; } };
   b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('pointerleave', () => tip.classList.remove('show'));
-  b.addEventListener('click', e => { if (moved > 6 && e.detail) return; openProject(+b.dataset.hit); });
+  if (+b.dataset.hit < PROJECTS.length) b.addEventListener('click', e => { if (moved > 6 && e.detail) return; openProject(+b.dataset.hit); });
 });
 const goWorld = i => jump(i < PROJECTS.length ? 'dunya-' + PROJECTS[i].id : 'iletisim');
 if (stage) {
@@ -2063,6 +2160,9 @@ const strip = $('#strip'), chaps = $$('.chap'), months = $$('#months button');
   const mOf = c => { const t = $('time', c).textContent; return ['Ekim', 'Kasım', 'Aralık'].find(m => t.includes(m)); };
   const first = m => chaps.find(c => mOf(c) === m);
   months.forEach(b => b.addEventListener('click', () => strip.scrollTo({ left: first(b.dataset.m).offsetLeft - parseFloat(getComputedStyle(strip).paddingLeft), behavior: reduce ? 'auto' : 'smooth' })));
+  // arrows for people without a touch pad; they rest at the two ends
+  const [wp, wn] = $$('.way-a button'), ends = () => { wp.disabled = strip.scrollLeft < 8; wn.disabled = strip.scrollLeft + strip.clientWidth > strip.scrollWidth - 8; };
+  const step = d => { const w = chaps[0].offsetWidth; strip.scrollBy({ left: d * Math.max(w, Math.floor(strip.clientWidth / w - .4) * w), behavior: reduce ? 'auto' : 'smooth' }); }; wp.addEventListener('click', () => step(-1)); wn.addEventListener('click', () => step(1)); strip.addEventListener('scroll', ends, { passive: true }); ends();
   let q = 0; strip.addEventListener('scroll', () => { if (q) return; q = requestAnimationFrame(() => { q = 0; const e = strip.scrollLeft + strip.clientWidth * .3; let c = chaps[0]; chaps.forEach(o => { if (o.offsetLeft < e) c = o; }); if (strip.scrollLeft + strip.clientWidth > strip.scrollWidth - 10) c = chaps[chaps.length - 1]; const m = mOf(c); months.forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m)); }); }, { passive: true });
 }
 
@@ -2081,18 +2181,44 @@ addEventListener('popstate', () => { drop(); if (after) { const f = after; after
 let after = null; const backThen = f => { if (layers.length) { after = f; history.back(); } else f(); };
 $$('.js-close').forEach(b => b.addEventListener('click', back));
 
-let flyT = 0;
+/* ======================================================
+   TRAVEL: every link inside the page goes through here.
+   The camera leaves in the same frame as the click. The old text moves off the way the page
+   is going, the page changes place while nothing of it is visible, and the text of the new
+   section comes in from the other side while the camera is still settling.
+   ====================================================== */
+const mainEl = $('main'), PIECES = ['.hero-row>div>*', '.w-txt>*,.pager', '.say,.ab-row>*', '.log-head>h2,.log-r>p,.legend button,.log-foot>*', '.way-head>*,.chap', '.end-t>*,.foot>*'];
+let goT = 0, outA = null, goDir = 1;
+function leave() { outA = mainEl.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translate3d(0,${-goDir * 56}px,0)` }], { duration: 230, easing: 'cubic-bezier(.45,0,.9,.55)', fill: 'forwards' }); }
+function arrive() {
+  if (!held) return; held = false; clearTimeout(goT); if (outA) { outA.cancel(); outA = null; } root.classList.remove('fly');
+  const y = scrollY, vh = innerHeight; let k = 0; M.tops.forEach((t, i) => { if (y + vh * .5 > t) k = i; });
+  if (k === 1 && !mob) return; // the project texts have their own entrance
+  let n = 0; for (const el of $$(PIECES[k], secs[k])) { const r = el.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > vh || r.right < 0 || r.left > innerWidth) continue; el.animate([{ opacity: 0, transform: `translate3d(0,${goDir * 46}px,0)` }, { opacity: getComputedStyle(el).opacity, transform: 'none' }], { duration: 950, delay: Math.min(n++, 14) * 42, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }); }
+}
+// whoever starts to scroll does not want to wait for the text
+for (const t of ['wheel', 'touchstart', 'keydown']) addEventListener(t, () => { if (held && !trip) arrive(); }, { passive: true });
 const jump = (id, now) => {
   let el = document.getElementById(id); if (!el) return; const wi = stops.indexOf(el), side = mob && wi >= 0; if (side) el = wrapW;
-  const y = id === 'top' ? 0 : Math.round(el.getBoundingClientRect().top + scrollY + (id === 'projeler' || side ? 2 : 0)), far = Math.abs(y - scrollY) > innerHeight * 2.2 || side && (Math.abs(wi - pos.i) > 2 || Math.abs(y - scrollY) > innerHeight * .6);
-  const put = () => { if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo({ top: y, behavior: 'instant' }); if (side) deck.scrollTo({ left: wi * deck.clientWidth, behavior: 'instant' }); ys = scrollY; walk(ys, 0, true); scene_(0, true); };
+  const vh = innerHeight, y = id === 'top' ? 0 : Math.min(document.documentElement.scrollHeight - vh, Math.round(el.getBoundingClientRect().top - (outA ? mainEl.getBoundingClientRect().top + scrollY : 0) + scrollY + (id === 'projeler' || side ? 2 : 0)));
+  const i = side ? wi : mob ? Math.round(deck.scrollLeft / M.dw) : Math.round(clamp((y - M.w0) / M.wh, 0, LASTP)), dy = y - scrollY, di = Math.abs(i - pos.i), here = curW >= 0 && !held, there = y >= M.w0 && y < M.w0 + M.hs[1] - vh * .5;
+  const roll = () => { if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo({ top: y, behavior: 'instant' }); if (side) deck.scrollTo({ left: wi * deck.clientWidth, behavior: 'instant' }); ys = scrollY; };
+  const put = () => { trip = null; roll(); walk(scrollY, 0, true); scene_(0, true); };
   if (now || reduce) return put();
-  if (!far && side) { deck.scrollTo({ left: wi * deck.clientWidth, behavior: 'smooth' }); if (Math.abs(y - scrollY) < innerHeight * .2) return; }
-  if (!far) return lenis ? lenis.scrollTo(y, { duration: 1.25, easing: u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2 }) : scrollTo({ top: y, behavior: 'smooth' });
-  // far away: the camera leaves for the new place directly instead of rushing past everything in between
-  root.classList.add('fly'); clearTimeout(flyT); flyT = setTimeout(() => { if (stage) stage.takeOff(2.1); put(); flyT = setTimeout(() => root.classList.remove('fly'), stage ? 1450 : 60); }, 220);
+  const soft = d => lenis ? lenis.scrollTo(y, { duration: d, easing: u => 1 - Math.pow(1 - u, 4) }) : scrollTo({ top: y, behavior: 'smooth' });
+  if (here && there && !mob) { // from project to project: the frame stays, only the ring turns
+    if (!di) return soft(.8);
+    if (di > 2 && stage) { root.classList.add('tour'); clearTimeout(goT); goT = setTimeout(() => root.classList.remove('tour'), 700); stage.takeOff(1.9); return put(); }
+    return roll();
+  }
+  if (here && side && di <= 2) { deck.scrollTo({ left: wi * deck.clientWidth, behavior: 'smooth' }); if (Math.abs(dy) > 4) soft(.8); return; }
+  if (!held && Math.abs(dy) < vh * .35 && !(side && di)) return soft(.9);
+  clearTimeout(goT); if (stage) stage.takeOff(1.75); const again = held && !trip; goDir = dy < 0 ? -1 : 1; root.classList.remove('tour'); root.classList.add('fly'); trip = { y, i };
+  const land = () => { put(); goT = setTimeout(arrive, stage ? 480 : 60); };
+  if (again) return land();
+  if (!held) { held = true; leave(); } goT = setTimeout(land, 240);
 };
-document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); const id = a.hash.slice(1); layers.length ? backThen(() => jump(id)) : jump(id); });
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a || a.classList.contains('skip')) return; e.preventDefault(); const id = a.hash.slice(1); layers.length ? backThen(() => jump(id)) : jump(id); });
 
 // content changes inside an open layer: out, exchange, in; the pictures are decoded before they are shown
 let swapN = 0;
@@ -2113,6 +2239,8 @@ function siftIdx() { const q = fold(idxQ.value.trim()).split(/\s+/); let n = 0; 
 $('#idxF').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('#idxF button').forEach(x => x.setAttribute('aria-pressed', x === b)); idxK = b.dataset.f; swapIn(idxG, siftIdx); });
 idxQ.addEventListener('input', siftIdx);
 let lastR = -1; $('#rnd').addEventListener('click', () => { let i; do i = Math.floor(Math.random() * PROJECTS.length); while (i === lastR || i === curW); lastR = i; backThen(() => goWorld(i)); });
+
+$('.js-days').addEventListener('click', () => push($('#gun')));
 
 /* project sheet, put together from the data above and the install texts in the template */
 const pj = $('#pj'), pjS = $('#pjS'), panels = $('#panels').content;
@@ -2200,6 +2328,18 @@ $('#setQ').addEventListener('click', e => { const b = e.target.closest('button')
 $('#setS').addEventListener('change', e => { prefs.smooth = e.target.checked; store.set('smooth', prefs.smooth ? '1' : '0'); makeLenis(); });
 $('#setG').addEventListener('change', e => { store.set('gl', e.target.checked ? '1' : '0'); location.reload(); });
 function makeLenis() { if (lenis) { lenis.destroy(); lenis = null; } if (prefs.smooth && hoverable && !reduce && window.Lenis) { lenis = new Lenis({ lerp: .11, wheelMultiplier: 1, prevent: n => n.closest && !!n.closest('.over,.set,.lb') }); if (layers.length) lenis.stop(); } }
+
+/* the empty pedestal: the visitor picks what should stand on it, and the letter starts with that choice */
+{
+  const kinds = { oyun: 'oyun', mod: 'Minecraft modu', uygulama: 'uygulama', site: 'web sitesi' }, box = $('#mk'), mail = $('#mail'), head = $('#endT'); let kind = '', col = $('.mk-c button', box).dataset.c;
+  const show = () => {
+    $$('.mk-k button', box).forEach(b => b.setAttribute('aria-pressed', b.dataset.k === kind)); $$('.mk-c button', box).forEach(b => b.setAttribute('aria-pressed', b.dataset.c === col)); box.classList.toggle('has', !!kind);
+    if (stage) stage.plan(kind, col);
+    const t = kind ? 'Bu kaide<br>senin olabilir' : 'Bu kaide<br>henüz boş'; if (head.innerHTML !== t) { if (reduce) head.innerHTML = t; else head.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-16px)' }], { duration: 160, easing: 'ease-in' }).finished.then(() => { head.innerHTML = t; head.animate([{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.16,1,.3,1)' }); }, () => {}); }
+    mail.href = 'mailto:' + EMAIL + (kind ? '?subject=' + encodeURIComponent(`Bir ${kinds[kind]} fikrim var`) + '&body=' + encodeURIComponent(`Merhaba Emir,\n\nAklımda bir ${kinds[kind]} fikri var:\n\n`) : '');
+  };
+  box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.k) kind = b.dataset.k === kind ? '' : b.dataset.k; else { col = b.dataset.c; if (!kind) kind = 'oyun'; } show(); });
+}
 
 const toastEl = $('#toast'); let toastT; function toast(s) { toastEl.textContent = s; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 2200); }
 $('#copy').addEventListener('click', () => { const ok = () => toast('Adres kopyalandı'), no = () => toast(EMAIL); navigator.clipboard ? navigator.clipboard.writeText(EMAIL).then(ok, no) : no(); });

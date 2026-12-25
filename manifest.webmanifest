@@ -1,0 +1,14 @@
+{
+  "name": "Emir Yalçın",
+  "short_name": "Emir Yalçın",
+  "description": "Oyunlar, Minecraft modları ve uygulamalar",
+  "lang": "tr",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1c4f7e",
+  "theme_color": "#1c4f7e",
+  "icons": [
+    { "src": "simge-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "simge-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
