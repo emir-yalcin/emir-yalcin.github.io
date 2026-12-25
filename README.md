@@ -22,7 +22,7 @@ Merhaba, ben Emir. Tarayıcıda çalışan oyunlar ve simülasyonlar, Minecraft 
 
 En çok **atmosferle** uğraşmayı seviyorum. Işık, ses ve mekân tasarımıyla oyuncuya bir his yaşatmaya çalışıyorum. Bir projeyi yayınlamak benim için işin başlangıcı; Backrooms oyunum 16 güncelleme aldı. Projelerimin hepsi **Türkçe**, arayüzden eşya isimlerine kadar.
 
-Bu depo kişisel sitemi ve projelerimin en güncel hallerini barındırıyor. Bu portfolyodaki her şey 14 Ekim ile 26 Aralık 2026 arasında, 74 günde 189 sürüm olarak yayınlandı.
+Bu depo kişisel sitemi ve projelerimin en güncel hallerini barındırıyor. Bu portfolyodaki her şey 14 Ekim ile 26 Aralık 2026 arasında, 74 günde 191 sürüm olarak yayınlandı.
 
 ### Projeler
 
@@ -46,7 +46,7 @@ Bu depo kişisel sitemi ve projelerimin en güncel hallerini barındırıyor. Bu
 | **AeroSim 3D PRO** | Uçuş, hava trafik kontrolü ve havayolu simülatörü | PC · Mobil |
 | **Aetheria** | Mini oyunlar, eğlence araçları ve müzik stüdyosu olan web deneyimi | PC · Mobil |
 | **Küllerin Saltanatı** | Birinci şahıs, co-op oynanabilen açık dünya dark fantasy RPG | PC · Mobil |
-| **Portal Silahı: Çoklu Evren** | 35 evrenli, çevrim içi oynanabilen 3D keşif oyunu | PC · Mobil |
+| **Portal Silahı: Çoklu Evren** | 50 evrenli, çevrim içi oynanabilen 3D keşif oyunu | PC · Mobil |
 
 - **Skin Stealer:** Escape the Backrooms'taki Deri Hırsızı'ndan ilham alan korku modu. Öldürdüğü oyuncunun kılığına giren bir yaratık, akıl sağlığı sistemi, on üç kabus, Kabusların Efendisi ile dört fazlı final savaşı, görevli bulmacalarıyla Backrooms seviyeleri (Level Fun+, The Hub kapılar tüneli, Kararmış Banliyö, Kütüphane, rüya zinciri ve daha fazlası) ve dört gizli son: Merdivenin Dibi, Pembe Ev, Boş Şehir ve Frontrooms. Geceleri kana bulanan Frutiger Aero, müzik susunca Particilerin ava çıktığı Playland ve 26 kıyafetlik M.E.G. ekipman dolabı.
 - **Gazipaşa Simülatörü:** Antalya'nın Gazipaşa ilçesi, gerçek harita ve yükseklik verisiyle: 45 binden fazla bina, sahil, seralar ve dağlar. Yürü, araba sür, uçak ya da drone kullan; saati ve havayı seç, arkadaşını oda koduyla çağır. Harita © OpenStreetMap katkıcıları (ODbL); öteki veri ve model kaynakları oyundaki haritanın altında, ticari değildir.
@@ -66,7 +66,7 @@ Bu depo kişisel sitemi ve projelerimin en güncel hallerini barındırıyor. Bu
 - **AeroSim 3D PRO:** Mega bir havalimanı, gerçekçi hava trafik kontrolü ve havayolu yönetimi: hat aç, kapı kur, filonu büyüt.
 - **Aetheria:** Sıkılmanın yasak olduğu bir dijital evren: 11 mini oyun, çark ve emoji bulmacası gibi eğlence araçları, seçimli hikâyeler, ritim kurabildiğin bir müzik stüdyosu ve nefes, pomodoro ve notlarla zen modu.
 - **Küllerin Saltanatı:** Ebedi gecenin altında, istersen arkadaşlarınla birlikte: Kor Yarığı, Kemik Çölü ve Solgun Mantar Korusu bölgeleri, sis kapılı arenalarda boss savaşları, hedefe kilitlenmeli dövüş, büyü kitabı, geçmişini hatırlatan yankılar ve dört farklı son.
-- **Portal Silahı: Çoklu Evren:** Portal silahını al ve 35 paralel evren arasında zıpla, istersen arkadaşlarınla birlikte: Jerryboree, Boyutlar Arası Gümrük, Kuş Dünyası, Gazorpazorp, Ölü AVM ve daha fazlası; her evrende saklı Mega Tohumlar.
+- **Portal Silahı: Çoklu Evren:** Portal silahını al ve 50 paralel evren arasında zıpla, istersen arkadaşlarınla birlikte: Mars Kolonisi, Dinozor Vadisi, Korsan Koyu, Dehşet Oteli, Gazorpazorp ve daha fazlası. Aynı evrende portal çifti aç, Schmeckle toplayıp silahını geliştir, saklı Mega Tohumları bul.
 
 ### Nasıl oynanır / indirilir?
 
@@ -93,7 +93,7 @@ Hi, I'm Emir. I build browser games and simulations, Minecraft mods and desktop 
 
 What I enjoy most is **atmosphere**: using light, sound and level design to make the player feel something. For me, releasing a project is only the beginning; my Backrooms game has had 16 updates. All of my projects are in **Turkish**, from the interface to the item names.
 
-This repository hosts my personal website and the latest version of each project. Everything in this portfolio was released between October 14 and December 26, 2026: 189 releases in 74 days.
+This repository hosts my personal website and the latest version of each project. Everything in this portfolio was released between October 14 and December 26, 2026: 191 releases in 74 days.
 
 ### Projects
 
@@ -117,7 +117,7 @@ This repository hosts my personal website and the latest version of each project
 | **AeroSim 3D PRO** | Flight, air traffic control and airline simulator | PC · Mobile |
 | **Aetheria** | Web experience with mini games, fun tools and a music studio | PC · Mobile |
 | **Küllerin Saltanatı** | First-person open-world dark fantasy RPG with co-op | PC · Mobile |
-| **Portal Silahı: Çoklu Evren** | 3D multiverse exploration game with 35 universes and online play | PC · Mobile |
+| **Portal Silahı: Çoklu Evren** | 3D multiverse exploration game with 50 universes and online play | PC · Mobile |
 
 - **Skin Stealer:** A horror mod inspired by the Skin Stealer from Escape the Backrooms. A creature that disguises itself as the players it kills, a sanity system, thirteen nightmares, a four-phase final fight against the Lord of Nightmares, Backrooms levels with puzzle quests (Level Fun+, The Hub tunnel of doors, a darkened suburb, a library, a chain of dreams and more) and four secret endings, plus a Frutiger Aero level that turns to blood at night, Playland and a 26-outfit M.E.G. wardrobe.
 - **Gazipaşa Simülatörü:** The coastal town of Gazipaşa in Antalya, built from real map and elevation data: over 45,000 buildings, beaches, greenhouses and mountains. Walk, drive, fly a plane or a drone, pick the hour and the weather, and invite a friend with a room code. Map © OpenStreetMap contributors (ODbL); all other data and model credits are listed under the in-game map. Non-commercial.
@@ -137,7 +137,7 @@ This repository hosts my personal website and the latest version of each project
 - **AeroSim 3D PRO:** A mega airport, realistic air traffic control and airline management: open routes, build gates and grow your fleet.
 - **Aetheria:** A digital world where boredom is not allowed: 11 mini games, fun tools like a spin wheel and emoji puzzles, choose-your-path stories, a music studio with a step sequencer and a zen corner with breathing, pomodoro and notes.
 - **Küllerin Saltanatı:** An eternal night you can share with friends in co-op: nine regions under an eclipsed sun, eight bosses in fog-gated arenas, lock-on combat, a spellbook, echoes of a forgotten past and four different endings.
-- **Portal Silahı: Çoklu Evren:** Grab the portal gun and jump between 35 parallel universes, alone or online with friends, hunting for the Mega Seed hidden in each one.
+- **Portal Silahı: Çoklu Evren:** Grab the portal gun and jump between 50 parallel universes, alone or online with friends. Open a pair of linked portals inside the same universe, collect Schmeckles to upgrade your gun, and hunt for the Mega Seed hidden in each world.
 
 ### How to play / download
 
