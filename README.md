@@ -22,7 +22,7 @@ Merhaba, ben Emir. Tarayıcıda çalışan oyunlar ve simülasyonlar, Minecraft 
 
 En çok **atmosferle** uğraşmayı seviyorum. Işık, ses ve mekân tasarımıyla oyuncuya bir his yaşatmaya çalışıyorum. Bir projeyi yayınlamak benim için işin başlangıcı; Backrooms oyunum 16 güncelleme aldı. Projelerimin hepsi **Türkçe**, arayüzden eşya isimlerine kadar.
 
-Bu depo kişisel sitemi ve projelerimin en güncel hallerini barındırıyor. Bu portfolyodaki her şey 14 Ekim ile 19 Aralık 2026 arasında, 67 günde 173 sürüm olarak yayınlandı.
+Bu depo kişisel sitemi ve projelerimin en güncel hallerini barındırıyor. Bu portfolyodaki her şey 14 Ekim ile 25 Aralık 2026 arasında, 73 günde 183 sürüm olarak yayınlandı.
 
 ### Projeler
 
@@ -46,11 +46,11 @@ Bu depo kişisel sitemi ve projelerimin en güncel hallerini barındırıyor. Bu
 | **Küllerin Saltanatı** | Birinci şahıs, co-op oynanabilen açık dünya dark fantasy RPG | PC · Mobil |
 | **Portal Silahı: Çoklu Evren** | 35 evrenli, çevrim içi oynanabilen 3D keşif oyunu | PC · Mobil |
 
-- **Skin Stealer:** Escape the Backrooms'taki Deri Hırsızı'ndan ilham alan korku modu. Öldürdüğü oyuncunun kılığına giren bir yaratık, akıl sağlığı sistemi, on üç kabus, Kabusların Efendisi ile final savaşı, görevli bulmacalarıyla Backrooms seviyeleri (Level Fun+, The Hub kapılar tüneli, Kararmış Banliyö, Kütüphane, rüya zinciri ve daha fazlası) ve dört gizli son: Merdivenin Dibi, Pembe Ev, Boş Şehir ve Frontrooms. Frutiger Aero ve Playland seviyeleri, 26 kıyafetlik M.E.G. ekipman dolabı.
+- **Skin Stealer:** Escape the Backrooms'taki Deri Hırsızı'ndan ilham alan korku modu. Öldürdüğü oyuncunun kılığına giren bir yaratık, akıl sağlığı sistemi, on üç kabus, Kabusların Efendisi ile dört fazlı final savaşı, görevli bulmacalarıyla Backrooms seviyeleri (Level Fun+, The Hub kapılar tüneli, Kararmış Banliyö, Kütüphane, rüya zinciri ve daha fazlası) ve dört gizli son: Merdivenin Dibi, Pembe Ev, Boş Şehir ve Frontrooms. Geceleri kana bulanan Frutiger Aero, müzik susunca Particilerin ava çıktığı Playland ve 26 kıyafetlik M.E.G. ekipman dolabı.
 - **ZENİT:** Akışı bozmadan koşmaya dayalı birinci şahıs parkur: duvar koşusu, duvardan sekme, kayma ve tırmanma. Sekiz bölüm, gizli kristaller, madalyalar, hayalet koşu ve arkadaşlarınla 8 kişilik çevrim içi yarış. Telefonda dokunmatik kontrollerle de oynanır.
 - **Superliminal:** Bir bloğu ya da eşyayı tut; uzağa bakınca dev, yakına bakınca minik olsun. Üstüne çık, üst üste diz, köprü kur ya da havada sabitle.
 - **Weirdmageddon:** Ormandaki heykelin başında ayini oku, Bill Cipher'la sözleşmeyi imzala; kızıl gökte açılan yarığın altında yedi dalga, Korku Piramidi ve üç aşamalı Bill savaşı.
-- **JoJo: Stand Legacy:** The World, Made in Heaven, King Crimson, Killer Queen, D4C, Mandom ve Wonder of U gibi Stand'lar; zamanı durdur, atla ya da hızlandır, arkadaşınla Stand düellosuna gir. Altı Stand yüksek detaylı 3D modellerle geliyor (Cyrone, El_Director ve OneShyGuy, CC BY 4.0; mod için uyarlandı).
+- **JoJo: Stand Legacy:** The World, Made in Heaven, King Crimson, Killer Queen, D4C, Mandom ve Wonder of U gibi Stand'lar; zamanı durdur, atla ya da hızlandır, arkadaşınla yedi arenadan birinde Stand düellosuna gir. Altı Stand yüksek detaylı 3D modellerle geliyor (Cyrone, El_Director ve OneShyGuy, CC BY 4.0; mod için uyarlandı).
 - **Singularity:** Işığı büken kütleçekimsel mercek ve Gargantua tarzı yığılma diskiyle karadelikler; kuasar, akdelik, pulsar ve solucan deliği gibi kozmik cisimler.
 - **gatitles:** İngilizce oyun altyazılarını ekrandan okuyup Türkçeye çevirir ve orijinalin üstüne yazar. Windows'un yerel OCR'ı, ~30 MB RAM, %0 GPU; oyuna hiçbir şey enjekte etmez.
 - **Emo:** "WhatsApp'tan Ahmet'e akşam geliyorum yaz" de; Emo mesajı yazıp gönderir. Türkçe ekleri ve takma adları anlar, kişiler yalnızca telefonda tutulur.
@@ -61,7 +61,7 @@ Bu depo kişisel sitemi ve projelerimin en güncel hallerini barındırıyor. Bu
 - **Backrooms: Kaset #1994:** Bulunmuş bir VHS kasetinden izlenen, floresan ışıklı sonsuz koridorlarda geçen birinci şahıs korku oyunu.
 - **AeroSim 3D PRO:** Mega bir havalimanı, gerçekçi hava trafik kontrolü ve havayolu yönetimi: hat aç, kapı kur, filonu büyüt.
 - **Aetheria:** Sıkılmanın yasak olduğu bir dijital evren: 11 mini oyun, çark ve emoji bulmacası gibi eğlence araçları, seçimli hikâyeler, ritim kurabildiğin bir müzik stüdyosu ve nefes, pomodoro ve notlarla zen modu.
-- **Küllerin Saltanatı:** Ebedi gecenin altında, istersen arkadaşlarınla birlikte: Kor Yarığı, Kemik Çölü ve Solgun Mantar Korusu bölgeleri, sis kapılı arenalarda boss savaşları, hedefe kilitlenmeli dövüş, büyü kitabı, Kayıp Sayfalar ve gizli bir son.
+- **Küllerin Saltanatı:** Ebedi gecenin altında, istersen arkadaşlarınla birlikte: Kor Yarığı, Kemik Çölü ve Solgun Mantar Korusu bölgeleri, sis kapılı arenalarda boss savaşları, hedefe kilitlenmeli dövüş, büyü kitabı, geçmişini hatırlatan yankılar ve dört farklı son.
 - **Portal Silahı: Çoklu Evren:** Portal silahını al ve 35 paralel evren arasında zıpla, istersen arkadaşlarınla birlikte: Jerryboree, Boyutlar Arası Gümrük, Kuş Dünyası, Gazorpazorp, Ölü AVM ve daha fazlası; her evrende saklı Mega Tohumlar.
 
 ### Nasıl oynanır / indirilir?
@@ -89,7 +89,7 @@ Hi, I'm Emir. I build browser games and simulations, Minecraft mods and desktop 
 
 What I enjoy most is **atmosphere**: using light, sound and level design to make the player feel something. For me, releasing a project is only the beginning; my Backrooms game has had 16 updates. All of my projects are in **Turkish**, from the interface to the item names.
 
-This repository hosts my personal website and the latest version of each project. Everything in this portfolio was released between October 14 and December 19, 2026: 173 releases in 67 days.
+This repository hosts my personal website and the latest version of each project. Everything in this portfolio was released between October 14 and December 25, 2026: 183 releases in 73 days.
 
 ### Projects
 
@@ -113,11 +113,11 @@ This repository hosts my personal website and the latest version of each project
 | **Küllerin Saltanatı** | First-person open-world dark fantasy RPG with co-op | PC · Mobile |
 | **Portal Silahı: Çoklu Evren** | 3D multiverse exploration game with 35 universes and online play | PC · Mobile |
 
-- **Skin Stealer:** A horror mod inspired by the Skin Stealer from Escape the Backrooms. A creature that disguises itself as the players it kills, a sanity system, thirteen nightmares, a final fight against the Lord of Nightmares, Backrooms levels with puzzle quests (Level Fun+, The Hub tunnel of doors, a darkened suburb, a library, a chain of dreams and more) and four secret endings, plus the Frutiger Aero and Playland levels and a 26-outfit M.E.G. wardrobe.
+- **Skin Stealer:** A horror mod inspired by the Skin Stealer from Escape the Backrooms. A creature that disguises itself as the players it kills, a sanity system, thirteen nightmares, a four-phase final fight against the Lord of Nightmares, Backrooms levels with puzzle quests (Level Fun+, The Hub tunnel of doors, a darkened suburb, a library, a chain of dreams and more) and four secret endings, plus a Frutiger Aero level that turns to blood at night, Playland and a 26-outfit M.E.G. wardrobe.
 - **ZENİT:** A first-person parkour game about keeping your flow: wall runs, wall jumps, slides and ledge climbs. Eight levels, hidden crystals, medals, a ghost of your best run and online races for up to 8 friends. Also playable on phones with touch controls.
 - **Superliminal:** Grab any block or prop; it grows when you look far away and shrinks when you look close. Stand on it, stack it, build bridges or pin it in mid-air.
 - **Weirdmageddon:** Chant the ritual at the statue in the woods, shake hands with Bill Cipher and survive seven waves under a torn red sky, the Fearamid and a three-phase boss fight.
-- **JoJo: Stand Legacy:** Stands like The World, Made in Heaven, King Crimson, Killer Queen, D4C, Mandom and Wonder of U; stop, skip or accelerate time, or duel a friend. Six Stands use high-detail 3D models (by Cyrone, El_Director and OneShyGuy, CC BY 4.0; adapted for the mod).
+- **JoJo: Stand Legacy:** Stands like The World, Made in Heaven, King Crimson, Killer Queen, D4C, Mandom and Wonder of U; stop, skip or accelerate time, or duel a friend in one of seven arenas. Six Stands use high-detail 3D models (by Cyrone, El_Director and OneShyGuy, CC BY 4.0; adapted for the mod).
 - **Singularity:** Black holes with gravitational lensing and Gargantua-style accretion disks, plus quasars, white holes, pulsars and wormholes.
 - **gatitles:** Reads English game subtitles from the screen, translates them into Turkish and draws them over the original. Native Windows OCR, ~30 MB RAM, 0% GPU, no injection into the game.
 - **Emo:** Say "text Ahmet on WhatsApp that I'm coming tonight" in Turkish and Emo writes and sends it. Understands Turkish suffixes and nicknames; contacts stay on the phone.
@@ -128,7 +128,7 @@ This repository hosts my personal website and the latest version of each project
 - **Backrooms: Kaset #1994:** A first-person horror game set in endless fluorescent-lit corridors, watched through a found VHS tape.
 - **AeroSim 3D PRO:** A mega airport, realistic air traffic control and airline management: open routes, build gates and grow your fleet.
 - **Aetheria:** A digital world where boredom is not allowed: 11 mini games, fun tools like a spin wheel and emoji puzzles, choose-your-path stories, a music studio with a step sequencer and a zen corner with breathing, pomodoro and notes.
-- **Küllerin Saltanatı:** An eternal night you can now share with friends in co-op: three new regions, boss fights in fog-gated arenas, lock-on combat, a spellbook, lost pages and a secret ending.
+- **Küllerin Saltanatı:** An eternal night you can share with friends in co-op: nine regions under an eclipsed sun, eight bosses in fog-gated arenas, lock-on combat, a spellbook, echoes of a forgotten past and four different endings.
 - **Portal Silahı: Çoklu Evren:** Grab the portal gun and jump between 35 parallel universes, alone or online with friends, hunting for the Mega Seed hidden in each one.
 
 ### How to play / download
