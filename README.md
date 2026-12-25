@@ -8,7 +8,7 @@
 
 [Türkçe](#türkçe) · [English](#english)
 
-<a href="https://emir-yalcin.github.io/"><img src="projeler/ss/kapak.jpg" alt="Emir Yalçın: 17 minyatür dünya" width="860"></a>
+<a href="https://emir-yalcin.github.io/"><img src="projeler/ss/kapak.jpg" alt="Emir Yalçın: 19 minyatür dünya" width="860"></a>
 
 </div>
 
@@ -22,19 +22,21 @@ Merhaba, ben Emir. Tarayıcıda çalışan oyunlar ve simülasyonlar, Minecraft 
 
 En çok **atmosferle** uğraşmayı seviyorum. Işık, ses ve mekân tasarımıyla oyuncuya bir his yaşatmaya çalışıyorum. Bir projeyi yayınlamak benim için işin başlangıcı; Backrooms oyunum 16 güncelleme aldı. Projelerimin hepsi **Türkçe**, arayüzden eşya isimlerine kadar.
 
-Bu depo kişisel sitemi ve projelerimin en güncel hallerini barındırıyor. Bu portfolyodaki her şey 14 Ekim ile 25 Aralık 2026 arasında, 73 günde 183 sürüm olarak yayınlandı.
+Bu depo kişisel sitemi ve projelerimin en güncel hallerini barındırıyor. Bu portfolyodaki her şey 14 Ekim ile 25 Aralık 2026 arasında, 73 günde 186 sürüm olarak yayınlandı.
 
 ### Projeler
 
 | Proje | Tür | Platform |
 |---|---|---|
 | **Skin Stealer** | Minecraft 1.20.1 Forge korku modu | Java · Minecraft |
+| **Gazipaşa Simülatörü** | Gerçek harita verisiyle kurulan, birlikte gezilebilen açık dünya | PC |
 | **ZENİT** | Çevrim içi yarışlı 3D parkur oyunu | PC · Mobil |
 | **Superliminal** | Zorunlu perspektif fiziği getiren Minecraft 1.20.1 Forge modu | Java · Minecraft |
 | **Weirdmageddon** | Esrarengiz Kasaba için hikâyeli Minecraft hayran modu | Java · Minecraft |
 | **JoJo: Stand Legacy** | Sekiz Stand, sinematik ultiler ve Stand düellosuyla Minecraft hayran modu | Java · Minecraft |
 | **Singularity** | Gerçekçi karadelikler getiren Minecraft modu | Java · Minecraft |
 | **gatitles** | Oyun altyazılarını gerçek zamanlı Türkçeye çeviren uygulama | Windows |
+| **Mih Converter** | YouTube ve TikTok linklerini MP4 ya da MP3'e çeviren uygulama | Windows |
 | **Emo** | Türkçe sesli mesaj asistanı | Android |
 | **Klima Kontrol** | Mitsubishi MSZ-AP25VG klima kumandası ve ESP8266 Wi-Fi IR köprüsü | Android |
 | **Instalerry** | Galerideki videoları Reels gibi izleten oynatıcı | Android |
@@ -47,12 +49,14 @@ Bu depo kişisel sitemi ve projelerimin en güncel hallerini barındırıyor. Bu
 | **Portal Silahı: Çoklu Evren** | 35 evrenli, çevrim içi oynanabilen 3D keşif oyunu | PC · Mobil |
 
 - **Skin Stealer:** Escape the Backrooms'taki Deri Hırsızı'ndan ilham alan korku modu. Öldürdüğü oyuncunun kılığına giren bir yaratık, akıl sağlığı sistemi, on üç kabus, Kabusların Efendisi ile dört fazlı final savaşı, görevli bulmacalarıyla Backrooms seviyeleri (Level Fun+, The Hub kapılar tüneli, Kararmış Banliyö, Kütüphane, rüya zinciri ve daha fazlası) ve dört gizli son: Merdivenin Dibi, Pembe Ev, Boş Şehir ve Frontrooms. Geceleri kana bulanan Frutiger Aero, müzik susunca Particilerin ava çıktığı Playland ve 26 kıyafetlik M.E.G. ekipman dolabı.
+- **Gazipaşa Simülatörü:** Antalya'nın Gazipaşa ilçesi, gerçek harita ve yükseklik verisiyle: 45 binden fazla bina, sahil, seralar ve dağlar. Yürü, araba sür, uçak ya da drone kullan; saati ve havayı seç, arkadaşını oda koduyla çağır. Harita © OpenStreetMap katkıcıları (ODbL); öteki veri ve model kaynakları oyundaki haritanın altında, ticari değildir.
 - **ZENİT:** Akışı bozmadan koşmaya dayalı birinci şahıs parkur: duvar koşusu, duvardan sekme, kayma ve tırmanma. Sekiz bölüm, gizli kristaller, madalyalar, hayalet koşu ve arkadaşlarınla 8 kişilik çevrim içi yarış. Telefonda dokunmatik kontrollerle de oynanır.
 - **Superliminal:** Bir bloğu ya da eşyayı tut; uzağa bakınca dev, yakına bakınca minik olsun. Üstüne çık, üst üste diz, köprü kur ya da havada sabitle.
 - **Weirdmageddon:** Ormandaki heykelin başında ayini oku, Bill Cipher'la sözleşmeyi imzala; kızıl gökte açılan yarığın altında yedi dalga, Korku Piramidi ve üç aşamalı Bill savaşı.
 - **JoJo: Stand Legacy:** The World, Made in Heaven, King Crimson, Killer Queen, D4C, Mandom ve Wonder of U gibi Stand'lar; zamanı durdur, atla ya da hızlandır, arkadaşınla yedi arenadan birinde Stand düellosuna gir. Altı Stand yüksek detaylı 3D modellerle geliyor (Cyrone, El_Director ve OneShyGuy, CC BY 4.0; mod için uyarlandı).
 - **Singularity:** Işığı büken kütleçekimsel mercek ve Gargantua tarzı yığılma diskiyle karadelikler; kuasar, akdelik, pulsar ve solucan deliği gibi kozmik cisimler.
 - **gatitles:** İngilizce oyun altyazılarını ekrandan okuyup Türkçeye çevirir ve orijinalin üstüne yazar. Windows'un yerel OCR'ı, ~30 MB RAM, %0 GPU; oyuna hiçbir şey enjekte etmez.
+- **Mih Converter:** Linki yapıştır, kaliteyi seç: 4K'ya kadar MP4 ya da 320 kbps MP3. Reklam yok, hesap istemez. FFmpeg, yt-dlp ve Deno ile çalışır; lisansları zip'in içinde. Yalnızca indirme iznin olan içerikler için.
 - **Emo:** "WhatsApp'tan Ahmet'e akşam geliyorum yaz" de; Emo mesajı yazıp gönderir. Türkçe ekleri ve takma adları anlar, kişiler yalnızca telefonda tutulur.
 - **Klima Kontrol:** Bütün modlar, her mod için ayrı sıcaklık hafızası, panjurlar, konfor senaryoları ve haftalık program; dört renk teması. Telefonun IR vericisiyle ya da kendi ESP8266 Wi-Fi köprüsüyle gerçek Mitsubishi IR protokolünü gönderir.
 - **Instalerry:** Telefonundaki videoları dikey bir akışta izle: kaydırarak geç, çift dokunarak beğen, basılı tutarak 2x hızda izle. Sinematik ortam ışığı ve göz koruma filtreleri.
@@ -89,19 +93,21 @@ Hi, I'm Emir. I build browser games and simulations, Minecraft mods and desktop 
 
 What I enjoy most is **atmosphere**: using light, sound and level design to make the player feel something. For me, releasing a project is only the beginning; my Backrooms game has had 16 updates. All of my projects are in **Turkish**, from the interface to the item names.
 
-This repository hosts my personal website and the latest version of each project. Everything in this portfolio was released between October 14 and December 25, 2026: 183 releases in 73 days.
+This repository hosts my personal website and the latest version of each project. Everything in this portfolio was released between October 14 and December 25, 2026: 186 releases in 73 days.
 
 ### Projects
 
 | Project | Type | Platform |
 |---|---|---|
 | **Skin Stealer** | Horror mod for Minecraft 1.20.1 Forge | Java · Minecraft |
+| **Gazipaşa Simülatörü** | Open world built from real map data, explorable with friends | PC |
 | **ZENİT** | 3D parkour game with online races | PC · Mobile |
 | **Superliminal** | Minecraft 1.20.1 Forge mod with forced-perspective physics | Java · Minecraft |
 | **Weirdmageddon** | Story-driven Gravity Falls fan mod for Minecraft | Java · Minecraft |
 | **JoJo: Stand Legacy** | Minecraft fan mod with eight Stands, cinematic ultimates and Stand duels | Java · Minecraft |
 | **Singularity** | Minecraft mod with realistic black holes | Java · Minecraft |
 | **gatitles** | Real-time game subtitle translator into Turkish | Windows |
+| **Mih Converter** | Turns YouTube and TikTok links into MP4 or MP3 | Windows |
 | **Emo** | Turkish voice messaging assistant | Android |
 | **Klima Kontrol** | Remote for a Mitsubishi MSZ-AP25VG air conditioner, with an ESP8266 Wi-Fi IR bridge | Android |
 | **Instalerry** | Player that turns your gallery videos into a Reels-style feed | Android |
@@ -114,12 +120,14 @@ This repository hosts my personal website and the latest version of each project
 | **Portal Silahı: Çoklu Evren** | 3D multiverse exploration game with 35 universes and online play | PC · Mobile |
 
 - **Skin Stealer:** A horror mod inspired by the Skin Stealer from Escape the Backrooms. A creature that disguises itself as the players it kills, a sanity system, thirteen nightmares, a four-phase final fight against the Lord of Nightmares, Backrooms levels with puzzle quests (Level Fun+, The Hub tunnel of doors, a darkened suburb, a library, a chain of dreams and more) and four secret endings, plus a Frutiger Aero level that turns to blood at night, Playland and a 26-outfit M.E.G. wardrobe.
+- **Gazipaşa Simülatörü:** The coastal town of Gazipaşa in Antalya, built from real map and elevation data: over 45,000 buildings, beaches, greenhouses and mountains. Walk, drive, fly a plane or a drone, pick the hour and the weather, and invite a friend with a room code. Map © OpenStreetMap contributors (ODbL); all other data and model credits are listed under the in-game map. Non-commercial.
 - **ZENİT:** A first-person parkour game about keeping your flow: wall runs, wall jumps, slides and ledge climbs. Eight levels, hidden crystals, medals, a ghost of your best run and online races for up to 8 friends. Also playable on phones with touch controls.
 - **Superliminal:** Grab any block or prop; it grows when you look far away and shrinks when you look close. Stand on it, stack it, build bridges or pin it in mid-air.
 - **Weirdmageddon:** Chant the ritual at the statue in the woods, shake hands with Bill Cipher and survive seven waves under a torn red sky, the Fearamid and a three-phase boss fight.
 - **JoJo: Stand Legacy:** Stands like The World, Made in Heaven, King Crimson, Killer Queen, D4C, Mandom and Wonder of U; stop, skip or accelerate time, or duel a friend in one of seven arenas. Six Stands use high-detail 3D models (by Cyrone, El_Director and OneShyGuy, CC BY 4.0; adapted for the mod).
 - **Singularity:** Black holes with gravitational lensing and Gargantua-style accretion disks, plus quasars, white holes, pulsars and wormholes.
 - **gatitles:** Reads English game subtitles from the screen, translates them into Turkish and draws them over the original. Native Windows OCR, ~30 MB RAM, 0% GPU, no injection into the game.
+- **Mih Converter:** Paste a link and pick a quality: MP4 up to 4K or MP3 at 320 kbps. No ads, no account. Runs on FFmpeg, yt-dlp and Deno, with their licences in the zip. Only for content you are allowed to download.
 - **Emo:** Say "text Ahmet on WhatsApp that I'm coming tonight" in Turkish and Emo writes and sends it. Understands Turkish suffixes and nicknames; contacts stay on the phone.
 - **Klima Kontrol:** Every mode with its own remembered temperature, vanes, comfort scenes, a weekly schedule and four colour themes. Sends the real Mitsubishi IR protocol through the phone's IR blaster or a custom ESP8266 Wi-Fi bridge.
 - **Instalerry:** Watch the videos on your phone in a vertical feed: swipe to skip, double-tap to like, hold for 2x speed. Cinematic ambient light and eye-comfort filters.
