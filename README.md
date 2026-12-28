@@ -8,7 +8,7 @@
 
 [Türkçe](#türkçe) · [English](#english)
 
-<a href="https://emir-yalcin.github.io/"><img src="projeler/ss/kapak.jpg" alt="Emir Yalçın: 19 minyatür dünya" width="860"></a>
+<a href="https://emir-yalcin.github.io/"><img src="projeler/ss/kapak.jpg" alt="Emir Yalçın: 20 minyatür dünya" width="860"></a>
 
 </div>
 
@@ -22,13 +22,14 @@ Merhaba, ben Emir. Tarayıcıda çalışan oyunlar ve simülasyonlar, Minecraft 
 
 En çok **atmosferle** uğraşmayı seviyorum. Işık, ses ve mekân tasarımıyla oyuncuya bir his yaşatmaya çalışıyorum. Bir projeyi yayınlamak benim için işin başlangıcı; Backrooms oyunum 16 güncelleme aldı. Projelerimin hepsi **Türkçe**, arayüzden eşya isimlerine kadar.
 
-Bu depo kişisel sitemi ve projelerimin en güncel hallerini barındırıyor. Bu portfolyodaki her şey 14 Ekim ile 26 Aralık 2026 arasında, 74 günde 191 sürüm olarak yayınlandı.
+Bu depo kişisel sitemi ve projelerimin en güncel hallerini barındırıyor. Bu portfolyodaki her şey 14 Ekim ile 28 Aralık 2026 arasında, 76 günde 193 sürüm olarak yayınlandı.
 
 ### Projeler
 
 | Proje | Tür | Platform |
 |---|---|---|
 | **Skin Stealer** | Minecraft 1.20.1 Forge korku modu | Java · Minecraft |
+| **The Stealer** | Türkçe seslendirmeli birinci şahıs korku oyunu | Windows |
 | **Gazipaşa Simülatörü** | Gerçek harita verisiyle kurulan, birlikte gezilebilen açık dünya | PC |
 | **ZENİT** | Çevrim içi yarışlı 3D parkur oyunu | PC · Mobil |
 | **Superliminal** | Zorunlu perspektif fiziği getiren Minecraft 1.20.1 Forge modu | Java · Minecraft |
@@ -49,6 +50,7 @@ Bu depo kişisel sitemi ve projelerimin en güncel hallerini barındırıyor. Bu
 | **Portal Silahı: Çoklu Evren** | 50 evrenli, çevrim içi oynanabilen 3D keşif oyunu | PC · Mobil |
 
 - **Skin Stealer:** Escape the Backrooms'taki Deri Hırsızı'ndan ilham alan korku modu. Öldürdüğü oyuncunun kılığına giren bir yaratık, akıl sağlığı sistemi, on üç kabus, Kabusların Efendisi ile dört fazlı final savaşı, görevli bulmacalarıyla Backrooms seviyeleri (Level Fun+, The Hub kapılar tüneli, Kararmış Banliyö, Kütüphane, rüya zinciri ve daha fazlası) ve dört gizli son: Merdivenin Dibi, Pembe Ev, Boş Şehir ve Frontrooms. Geceleri kana bulanan Frutiger Aero, müzik susunca Particilerin ava çıktığı Playland ve 26 kıyafetlik M.E.G. ekipman dolabı.
+- **The Stealer:** Yankı Arşiv'de gece vardiyasında 1974 kışından kalma köy kasetlerini dinliyorsun; dışarıda duyduğu her sesi taklit eden bir şey var. Çömel, dolaba saklan, teybi yem olarak bırak. Sekiz bölüm, altı farklı son, üç zorluk, oyun kolu desteği. Konuşmalar yapay zekâ ses modeliyle üretildi, gerçek kişi sesi yok. Ani korkutma ve yanıp sönen ışıklar içerir.
 - **Gazipaşa Simülatörü:** Antalya'nın Gazipaşa ilçesi, gerçek harita ve yükseklik verisiyle: 45 binden fazla bina, sahil, seralar ve dağlar. Yürü, araba sür, uçak ya da drone kullan; saati ve havayı seç, arkadaşını oda koduyla çağır. Harita © OpenStreetMap katkıcıları (ODbL); öteki veri ve model kaynakları oyundaki haritanın altında, ticari değildir.
 - **ZENİT:** Akışı bozmadan koşmaya dayalı birinci şahıs parkur: duvar koşusu, duvardan sekme, kayma ve tırmanma. Sekiz bölüm, gizli kristaller, madalyalar, hayalet koşu ve arkadaşlarınla 8 kişilik çevrim içi yarış. Telefonda dokunmatik kontrollerle de oynanır.
 - **Superliminal:** Bir bloğu ya da eşyayı tut; uzağa bakınca dev, yakına bakınca minik olsun. Üstüne çık, üst üste diz, köprü kur ya da havada sabitle.
@@ -73,11 +75,12 @@ Bu depo kişisel sitemi ve projelerimin en güncel hallerini barındırıyor. Bu
 - **Oynamak için:** [emir-yalcin.github.io](https://emir-yalcin.github.io/) adresini aç, projelerin arasında aşağı kaydır (telefonda yana kaydır) ve **Oyna** düğmesine bas. Üç boyutlu minyatürü sürükleyerek çevirebilir, tıklayarak ekran görüntülerini ve ayrıntıları açabilirsin. Tarayıcı oyunları kurulum olmadan doğrudan sitede açılır.
 - **İndirmek için:** sağdaki **[Releases](https://github.com/emir-yalcin/emir-yalcin.github.io/releases)** kısmına bak. Her projenin en güncel sürümü ve kurulum adımları orada.
 - **Skin Stealer kurulumu:** Minecraft 1.20.1 için Forge'u kur, `.jar` dosyasını `.minecraft/mods` klasörüne koy ve Forge profiliyle oyunu başlat.
+- **The Stealer kurulumu:** 983 MB'lık zip'i indir, bir klasöre çıkar ve `The Stealer.exe`'yi aç (Windows 64 bit). İmzasız olduğu için Windows uyarırsa “Ek bilgi” ve “Yine de çalıştır” de.
 - **Android uygulamaları:** `.apk` dosyasını telefona indirip kur; bilinmeyen kaynaklardan yüklemeye izin vermen gerekebilir.
 
 ### Kullandığım araçlar
 
-Three.js · WebGL · JavaScript · GLSL · Web Audio · HTML/CSS · GSAP · Java (Minecraft Forge) · C# (WPF) · Whisper · Vosk · Kotlin · Jetpack Compose (Android) · ESP8266 / Arduino
+Three.js · WebGL · JavaScript · GLSL · Web Audio · HTML/CSS · GSAP · Godot (GDScript) · Java (Minecraft Forge) · C# (WPF) · Whisper · Vosk · Kotlin · Jetpack Compose (Android) · ESP8266 / Arduino
 
 ### İletişim
 
@@ -93,13 +96,14 @@ Hi, I'm Emir. I build browser games and simulations, Minecraft mods and desktop 
 
 What I enjoy most is **atmosphere**: using light, sound and level design to make the player feel something. For me, releasing a project is only the beginning; my Backrooms game has had 16 updates. All of my projects are in **Turkish**, from the interface to the item names.
 
-This repository hosts my personal website and the latest version of each project. Everything in this portfolio was released between October 14 and December 26, 2026: 191 releases in 74 days.
+This repository hosts my personal website and the latest version of each project. Everything in this portfolio was released between October 14 and December 28, 2026: 193 releases in 76 days.
 
 ### Projects
 
 | Project | Type | Platform |
 |---|---|---|
 | **Skin Stealer** | Horror mod for Minecraft 1.20.1 Forge | Java · Minecraft |
+| **The Stealer** | First-person horror game, fully voiced in Turkish | Windows |
 | **Gazipaşa Simülatörü** | Open world built from real map data, explorable with friends | PC |
 | **ZENİT** | 3D parkour game with online races | PC · Mobile |
 | **Superliminal** | Minecraft 1.20.1 Forge mod with forced-perspective physics | Java · Minecraft |
@@ -120,6 +124,7 @@ This repository hosts my personal website and the latest version of each project
 | **Portal Silahı: Çoklu Evren** | 3D multiverse exploration game with 50 universes and online play | PC · Mobile |
 
 - **Skin Stealer:** A horror mod inspired by the Skin Stealer from Escape the Backrooms. A creature that disguises itself as the players it kills, a sanity system, thirteen nightmares, a four-phase final fight against the Lord of Nightmares, Backrooms levels with puzzle quests (Level Fun+, The Hub tunnel of doors, a darkened suburb, a library, a chain of dreams and more) and four secret endings, plus a Frutiger Aero level that turns to blood at night, Playland and a 26-outfit M.E.G. wardrobe.
+- **The Stealer:** You work the night shift at a sound archive, listening to village tapes from the winter of 1974, while something outside imitates every voice it hears. Crouch, hide in lockers, leave the recorder behind as bait. Eight chapters, six endings, three difficulty levels and gamepad support. Voices were made with an AI voice model; no real person's voice was used. Contains jump scares and flashing lights.
 - **Gazipaşa Simülatörü:** The coastal town of Gazipaşa in Antalya, built from real map and elevation data: over 45,000 buildings, beaches, greenhouses and mountains. Walk, drive, fly a plane or a drone, pick the hour and the weather, and invite a friend with a room code. Map © OpenStreetMap contributors (ODbL); all other data and model credits are listed under the in-game map. Non-commercial.
 - **ZENİT:** A first-person parkour game about keeping your flow: wall runs, wall jumps, slides and ledge climbs. Eight levels, hidden crystals, medals, a ghost of your best run and online races for up to 8 friends. Also playable on phones with touch controls.
 - **Superliminal:** Grab any block or prop; it grows when you look far away and shrinks when you look close. Stand on it, stack it, build bridges or pin it in mid-air.
@@ -144,11 +149,12 @@ This repository hosts my personal website and the latest version of each project
 - **To play:** open [emir-yalcin.github.io](https://emir-yalcin.github.io/), scroll through the worlds and press **Oyna** (Play). Drag a 3D miniature to turn it, or click it for screenshots and details. Browser games open right on the site, nothing to install.
 - **To download:** check **[Releases](https://github.com/emir-yalcin/emir-yalcin.github.io/releases)** on the right. Each project's latest build and setup steps are there.
 - **Installing Skin Stealer:** install Forge for Minecraft 1.20.1, put the `.jar` file in your `.minecraft/mods` folder and start the game with the Forge profile.
+- **Installing The Stealer:** download the 983 MB zip, extract it to a folder and run `The Stealer.exe` (64-bit Windows). The file is unsigned, so if Windows warns you, choose “More info” and “Run anyway”.
 - **Android apps:** download the `.apk` to your phone and install it; you may need to allow installs from unknown sources.
 
 ### Tools I use
 
-Three.js · WebGL · JavaScript · GLSL · Web Audio · HTML/CSS · GSAP · Java (Minecraft Forge) · C# (WPF) · Whisper · Vosk · Kotlin · Jetpack Compose (Android) · ESP8266 / Arduino
+Three.js · WebGL · JavaScript · GLSL · Web Audio · HTML/CSS · GSAP · Godot (GDScript) · Java (Minecraft Forge) · C# (WPF) · Whisper · Vosk · Kotlin · Jetpack Compose (Android) · ESP8266 / Arduino
 
 ### Contact
 

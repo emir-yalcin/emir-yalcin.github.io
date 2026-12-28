@@ -14,20 +14,22 @@
     var t = null, h = new Date().getHours(), d = document.documentElement;
     try { t = localStorage.getItem('theme'); } catch (e) {}
     var day = t === 'light' || (t !== 'dark' && h >= 7 && h < 19);
+    var g = function (k, v) { try { return localStorage.getItem(k) || v; } catch (e) { return v; } };
+    d.dataset.pal = g('renk', 'okyanus'); d.dataset.text = g('yazi', 'n'); if (g('anim', '1') === '0') d.classList.add('calm');
     d.dataset.theme = day ? 'day' : 'night'; d.dataset.ink = day ? 'dark' : 'light';
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   })();
 </script>
-<meta name="description" content="Emir Yalçın'ın 19 projesi, üç boyutlu minyatür dünyalar olarak: tarayıcıda oynanan oyunlar ve simülasyonlar, Minecraft modları, Windows ve Android uygulamaları.">
+<meta name="description" content="Emir Yalçın'ın 20 projesi, üç boyutlu minyatür dünyalar olarak: tarayıcıda oynanan oyunlar ve simülasyonlar, bir korku oyunu, Minecraft modları, Windows ve Android uygulamaları.">
 <meta name="theme-color" content="#1c4f7e">
 <meta property="og:title" content="Emir Yalçın: oyun, mod ve uygulama geliştirici">
-<meta property="og:description" content="Tarayıcıda gezilen 19 minyatür dünya: oyunlar, Minecraft modları ve uygulamalar.">
+<meta property="og:description" content="Tarayıcıda gezilen 20 minyatür dünya: oyunlar, Minecraft modları ve uygulamalar.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://emir-yalcin.github.io/">
 <meta property="og:image" content="https://emir-yalcin.github.io/projeler/ss/kapak.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Emir Yalçın yazısı ve çevresinde 19 projenin minyatürleri">
+<meta property="og:image:alt" content="Emir Yalçın yazısı ve çevresinde 20 projenin minyatürleri">
 <meta property="og:locale" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Emir Yalçın","url":"https://emir-yalcin.github.io/","sameAs":["https://github.com/emir-yalcin"],"description":"Oyun, mod ve uygulama geliştirici"}</script>
@@ -45,6 +47,15 @@
   color-scheme:dark;
 }
 :root[data-theme="day"]{--paper:#fbf8f0;--paper2:#efe9db;--paper-ink:#12283b;--paper-mute:#52636f;--paper-line:rgba(18,40,59,.15);--s0:#3d97d6;--s1:#fbeccf;--s2:#fff8e6;color-scheme:light}
+/* colour themes; the 3D sky of each one is in stage.js (SKIES) */
+:root[data-pal="gunbatimi"]{--paper:#24121f;--paper2:#341b2b;--paper-ink:#f8efe9;--paper-mute:#cbb0ae;--s0:#170a22;--s1:#6d2844;--s2:#e07a45}
+:root[data-pal="gunbatimi"][data-theme="day"]{--paper:#fff8ee;--paper2:#f6e6d3;--paper-ink:#3a1626;--paper-mute:#7a5557;--paper-line:rgba(58,22,38,.15);--s0:#ef8f62;--s1:#ffe0b4;--s2:#fff2da}
+:root[data-pal="orman"]{--paper:#0c2019;--paper2:#143026;--paper-ink:#eff5ea;--paper-mute:#a5bfae;--s0:#04130f;--s1:#17503f;--s2:#6da562}
+:root[data-pal="orman"][data-theme="day"]{--paper:#fbfaef;--paper2:#e9ebd6;--paper-ink:#0c2a1f;--paper-mute:#4d6757;--paper-line:rgba(12,42,31,.15);--s0:#74b892;--s1:#eff1d2;--s2:#fcfae6}
+:root[data-pal="kiraz"]{--paper:#26111f;--paper2:#371b2d;--paper-ink:#f9eff2;--paper-mute:#ceadba;--s0:#1a0a18;--s1:#5e2747;--s2:#d77f94}
+:root[data-pal="kiraz"][data-theme="day"]{--paper:#fff7f4;--paper2:#f6e2e0;--paper-ink:#3a1329;--paper-mute:#7a5264;--paper-line:rgba(58,19,41,.15);--s0:#ee9fb4;--s1:#fdeae6;--s2:#fff7f1}
+:root[data-pal="grafit"]{--paper:#15181b;--paper2:#21262b;--paper-ink:#f1f2f3;--paper-mute:#a9b0b7;--s0:#08090b;--s1:#2b3037;--s2:#69717b}
+:root[data-pal="grafit"][data-theme="day"]{--paper:#fafaf8;--paper2:#e8e9e7;--paper-ink:#14181c;--paper-mute:#525a62;--paper-line:rgba(20,24,28,.15);--s0:#b4bcc4;--s1:#efefeb;--s2:#ffffff}
 [data-ink="dark"]{--ink:#0c2234;--ink-inv:#fffaf0;color:var(--ink)}
 [data-ink="light"]{--ink:#f6f3ea;--ink-inv:#0c1b2c;color:var(--ink)}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -82,9 +93,6 @@ h2.big{font-size:clamp(40px,6.6vw,112px)}
 .mark{display:flex;align-items:center;gap:11px}.logo{overflow:visible;flex:none}.mark .logo{height:36px;width:auto}
 .logo path{stroke-width:20;stroke-linejoin:round}.l-e{fill:currentColor;stroke:currentColor}.l-t{fill:#5fd0d6;stroke:#5fd0d6}.l-r{fill:#f9713a;stroke:#f9713a}.l-s{fill:#062038;opacity:.3;transform-box:fill-box;transform-origin:center}.l-b{fill:#ffc13d}
 .l-b,.l-s,.logo path{transition:transform .5s var(--ease)}@media (hover:hover){.mark:hover .l-b{transform:translateY(-34px)}.mark:hover .l-s{transform:scale(.62)}.mark:hover .l-e{transform:translate(-9px,5px)}.mark:hover .l-r{transform:translate(9px,5px)}.mark:hover .l-t{transform:translateY(-10px)}}
-.load .logo{display:block;height:clamp(92px,13vh,132px);margin:0 auto 20px}
-.load .l-e{animation:lgE .8s var(--ease) backwards}.load .l-r{animation:lgR .8s .07s var(--ease) backwards}.load .l-t{animation:lgT .8s .14s var(--ease) backwards}.load .l-s{animation:fadeS .4s .6s backwards}.load .l-b{animation:lgB .85s .3s cubic-bezier(.3,1.5,.5,1) backwards}
-@keyframes lgE{from{opacity:0;transform:translate(-90px,50px)}}@keyframes lgR{from{opacity:0;transform:translate(90px,50px)}}@keyframes lgT{from{opacity:0;transform:translateY(-90px)}}@keyframes lgB{from{opacity:0;transform:translateY(-190px)}}@keyframes fadeS{from{opacity:0}}
 .top nav{display:flex;gap:4px;position:relative}
 .top nav::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w,80px);transform:translateX(var(--x,0));border-radius:10px;background:color-mix(in srgb,currentColor 16%,transparent);opacity:0;transition:transform .8s var(--ease),width .8s var(--ease),opacity .4s}.top nav.has::before{opacity:1}
 .top nav a{padding:10px 14px;border-radius:10px;font-weight:600;font-size:15px;transition:background-color .3s}
@@ -110,8 +118,9 @@ section{position:relative}
 
 /* hero */
 .hero{height:100svh;min-height:560px;display:flex;align-items:flex-end;padding:0 var(--gut) calc(30px + env(safe-area-inset-bottom))}
-.hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;width:100%;opacity:0;transform:translateY(26px);transition:opacity 1s 1.25s,transform 1.3s 1.25s var(--ease)}
-.ready .hero-row{opacity:1;transform:none}
+.hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;width:100%}
+.hero-row>div>*{transition:opacity .8s ease-out,transform 1.1s var(--ease);transition-delay:calc((.75s + var(--o,0) * 110ms) * var(--iv,1))}.hero-row>div>:nth-child(2){--o:1}.fresh>*{--o:2}.fresh>:nth-child(2){--o:3}
+html:not(.landed) .hero-row>div>*{opacity:0;transform:translateY(30px)}
 .hero p{max-width:33ch;font-size:clamp(17px,1.35vw,21px);line-height:1.42;font-weight:500}
 .hero-act{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
 .no-gl .hero h1{position:absolute;left:var(--gut);top:24%;width:auto;height:auto;clip-path:none;font-size:13vw}
@@ -308,40 +317,67 @@ code{font:600 .92em var(--font);background:var(--paper2);color:var(--paper-ink);
 .lb .c{top:16px;right:16px}.lb .p{left:16px;top:calc(50% - 26px)}.lb .n{right:16px;top:calc(50% - 26px)}
 
 /* settings */
-.set{position:fixed;z-index:40;top:calc(70px + env(safe-area-inset-top));right:var(--gut);width:min(330px,calc(100vw - 2*var(--gut)));padding:20px;border-radius:14px;background:var(--paper);color:var(--paper-ink);box-shadow:0 24px 70px rgba(4,16,30,.35);visibility:hidden;opacity:0;transform:translate3d(0,-14px,0) scale(.8);transform-origin:calc(100% - 22px) -20px;transition:opacity .18s ease-in,transform .24s cubic-bezier(.5,0,.8,.4),visibility 0s .24s}
-.set>div{opacity:0;transform:translate3d(0,-14px,0);transition:opacity .15s,transform 0s .24s}
-.set.open>div{opacity:1;transform:none;transition:opacity .4s ease-out,transform .75s var(--ease);transition-delay:calc(.06s + var(--o,0) * 60ms)}.set>:nth-child(2){--o:1}.set>:nth-child(3){--o:2}
+.set{position:fixed;z-index:40;top:calc(66px + env(safe-area-inset-top));right:var(--gut);width:min(390px,calc(100vw - 24px));max-height:calc(100svh - 84px - env(safe-area-inset-top));display:flex;flex-direction:column;border-radius:14px;background:var(--paper);color:var(--paper-ink);--ink:var(--paper-ink);--ink-inv:var(--paper);box-shadow:0 24px 70px rgba(4,10,20,.4);overflow:hidden;visibility:hidden;opacity:0;transform:translate3d(0,-14px,0) scale(.86);transform-origin:calc(100% - 22px) -20px;transition:opacity .18s ease-in,transform .24s cubic-bezier(.5,0,.8,.4),visibility 0s .24s,background-color .6s,color .4s}
+.set.open{visibility:visible;opacity:1;transform:none;transition:opacity .22s ease-out,transform .6s cubic-bezier(.2,1.2,.35,1),visibility 0s,background-color .6s,color .4s}
+.set-h{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 8px 20px}.set-h h2{font-weight:850;font-stretch:115%;font-size:22px;letter-spacing:-.015em}.set-h button{width:44px;height:44px;border-radius:10px;display:grid;place-items:center}.set-h button:hover{background:var(--paper2)}.set-h svg{width:18px;height:18px}
+.set-s{overflow-y:auto;overscroll-behavior:contain;padding:4px 20px 20px;scrollbar-width:thin}
+.set-s>div{opacity:0;transform:translate3d(0,-14px,0);transition:opacity .15s,transform 0s .24s}
+.set.open .set-s>div{opacity:1;transform:none;transition:opacity .4s ease-out,transform .7s var(--ease);transition-delay:calc(.05s + var(--o,0) * 45ms)}.set-s>:nth-child(2){--o:1}.set-s>:nth-child(3){--o:2}.set-s>:nth-child(4){--o:3}.set-s>:nth-child(5){--o:4}.set-s>:nth-child(n+6){--o:5}
 .set-b svg{transition:transform .7s var(--ease)}.set-b[aria-expanded="true"] svg{transform:rotate(90deg)}
-.set.open{visibility:visible;opacity:1;transform:none;transition:opacity .22s ease-out,transform .62s cubic-bezier(.2,1.25,.35,1),visibility 0s}
-.set h3{font-weight:750;font-size:15px;margin-bottom:8px}.set>div+div{margin-top:18px}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;padding:3px;border-radius:11px;background:var(--paper2);position:relative}
-.seg::before{content:"";position:absolute;z-index:0;left:3px;top:3px;bottom:3px;width:calc((100% - 12px) / 3);border-radius:9px;background:var(--paper-ink);transform:translateX(calc(var(--k,0) * (100% + 3px)));transition:transform .5s var(--ease)}
-.seg button{min-height:40px;border-radius:10px;font-weight:650;font-size:14.5px}.seg button{position:relative;transition:color .25s}.seg button[aria-checked="true"]{color:var(--paper)}
-.set label{display:flex;justify-content:space-between;align-items:center;font-weight:650;font-size:15px;min-height:44px;cursor:pointer}
-.set input{appearance:none;width:46px;height:27px;border-radius:14px;background:var(--paper2);position:relative;transition:background-color .3s;cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--paper-line)}.set input::after{content:"";position:absolute;left:4px;top:4px;width:19px;height:19px;border-radius:50%;background:var(--paper-mute);transition:transform .4s var(--ease),background-color .3s}.set input:checked{background:var(--paper-ink)}.set input:checked::after{transform:translateX(19px);background:var(--paper)}
+.set h3{display:flex;justify-content:space-between;font-weight:700;font-size:15px;margin-bottom:8px}.set h3 small{font-weight:600;font-size:14px;color:var(--paper-mute);font-variant-numeric:tabular-nums}.set-s>div+div{margin-top:18px}
+.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.sw button{display:grid;justify-items:center;gap:6px;font-weight:600;font-size:12.5px;line-height:1.1;white-space:nowrap;color:var(--paper-mute);padding-bottom:4px}
+.sw i{width:100%;height:52px;border-radius:10px;border:3px solid var(--paper);box-shadow:0 0 0 1px var(--paper-line);transition:box-shadow .3s,transform .5s var(--ease)}.sw button:hover i{transform:translateY(-2px)}.sw button[aria-checked="true"]{color:var(--paper-ink)}.sw button[aria-checked="true"] i{box-shadow:0 0 0 2.5px var(--paper-ink)}
+.seg{--n:3;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px;padding:3px;border-radius:11px;background:var(--paper2);position:relative}
+.seg::before{content:"";position:absolute;z-index:0;left:3px;top:3px;bottom:3px;width:calc((100% - 6px - (var(--n) - 1) * 3px) / var(--n));border-radius:9px;background:var(--paper-ink);transform:translateX(calc(var(--k,0) * (100% + 3px)));transition:transform .5s var(--ease)}
+.seg button{position:relative;min-height:40px;border-radius:9px;font-weight:650;font-size:14px;white-space:nowrap;letter-spacing:-.01em;transition:color .25s}.seg button[aria-checked="true"]{color:var(--paper)}
+.set label{display:flex;justify-content:space-between;align-items:center;gap:14px;font-weight:650;font-size:15px;line-height:1.25;min-height:48px;cursor:pointer;border-top:1px solid var(--paper-line)}.set label:last-child{border-bottom:1px solid var(--paper-line)}.set label small{display:block;font-weight:500;font-size:13.5px;color:var(--paper-mute)}.set label:has(:disabled){opacity:.45;cursor:default}
+.set input{appearance:none;flex:none;width:46px;height:27px;border-radius:14px;background:var(--paper2);position:relative;transition:background-color .3s;cursor:inherit;box-shadow:inset 0 0 0 1.5px var(--paper-line)}.set input::after{content:"";position:absolute;left:4px;top:4px;width:19px;height:19px;border-radius:50%;background:var(--paper-mute);transition:transform .4s var(--ease),background-color .3s}.set input:checked{background:var(--paper-ink)}.set input:checked::after{transform:translateX(19px);background:var(--paper)}
+.set-f{display:flex;gap:8px}.set-f .btn{flex:1;min-height:46px;font-size:15px;padding:0 12px}.set-f .btn:disabled{opacity:.4}.no-gl .gl-o,.no-gl #setP,.no-gl .set label:has(#setI){display:none}
+/* larger text */
+:is([data-text="b"],[data-text="c"]) :is(.hero-row p,.hero-row .btn,.fresh,.w-k,.w-d,.w-f,.w-m,.w-a,.ab-c,.log-head p,.day,.chap p,.chap time,.end p,.pj-b,.pj-t>p,.gun ol){zoom:1.12}
+[data-text="c"] :is(.hero-row p,.hero-row .btn,.fresh,.w-k,.w-d,.w-f,.w-m,.w-a,.ab-c,.log-head p,.day,.chap p,.chap time,.end p,.pj-b,.pj-t>p,.gun ol){zoom:1.24}
 
 .toast{position:fixed;z-index:90;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;padding:13px 20px;border-radius:14px;background:var(--paper-ink);color:var(--paper);font-weight:650;transition:opacity .3s,transform .6s var(--ease);pointer-events:none;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* loading */
-.load{position:fixed;inset:0;z-index:80;overflow:hidden;color:var(--ink);background:linear-gradient(var(--s0),var(--s1));visibility:visible;transition:background-color .1s,visibility 0s 1.6s}
-.load::before{content:"";position:absolute;inset:0;z-index:-1;background:inherit;transition:opacity .9s ease-out}
-.load{background:none}.load::before{background:linear-gradient(var(--s0),var(--s1) 78%,var(--s2) 130%)}
+/* ------ the opening: the logo is drawn and put together, every finished miniature lights its place on the ring,
+   then the logo flies into the header, the lights turn into the worlds and the name rises letter by letter ------ */
+.load{position:fixed;inset:0;z-index:80;overflow:hidden;visibility:visible;transition:visibility 0s 1.9s}
+.load::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--s0),var(--s1) 78%,var(--s2) 130%);transition:opacity .8s ease-out}
 :root[data-theme="day"] .load{color:#0c2234}:root[data-theme="night"] .load{color:#f6f3ea}
-.load p{position:absolute;left:0;right:0;top:34%;text-align:center;transition:opacity .4s,transform .7s cubic-bezier(.5,0,.8,.4)}
-@media (min-width:901px){.load p{top:38%}}
-.load b{display:block;font-weight:800;font-stretch:120%;font-size:clamp(30px,3.6vw,54px);line-height:1.1;padding-bottom:.14em;letter-spacing:-.02em;overflow:hidden}
-.load b span{display:inline-block;animation:rise 1s var(--ease) backwards}.load b span+span{animation-delay:.09s}@keyframes rise{from{transform:translateY(105%)}}
-.load i{display:block;font-style:normal;font-weight:600;font-size:16px;margin-top:8px;font-variant-numeric:tabular-nums;animation:up .8s .25s var(--ease) backwards}.load em{font-style:normal}
-/* one mark per pedestal, lying flat like the ring itself */
-.load u{position:absolute;width:104px;height:42px;margin:-21px 0 0 -52px;transform:scale(calc(var(--s) * .16));opacity:0;transition:transform .7s var(--ease),opacity .4s}
-.load u::before{content:"";position:absolute;inset:0;border-radius:50%;background:currentColor}
-.load u::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--c);opacity:0;transition:opacity .35s}
-.load.go u{opacity:.34}.load u.on{transform:scale(calc(var(--s) * .62));opacity:1!important}.load u.on::after{opacity:1}
-.ready .load{visibility:hidden}.ready .load::before{opacity:0}.ready .load p{opacity:0;transform:translateY(-26px)}
-.ready .load u.on{transform:scale(calc(var(--s) * 1.5));opacity:0!important;transition:transform .8s var(--ease),opacity .5s ease-in;transition-delay:calc(.08s + var(--i) * 130ms)}
-.load.cut,.load.cut *{transition-duration:.3s!important;transition-delay:0s!important}
-.top,.tabs{opacity:0;transform:translate3d(0,-22px,0);transition:opacity .9s 1s,transform 1.2s 1s var(--ease),color .4s}.tabs{transform:translate3d(0,100%,0)}
-.ready .top,.ready .tabs{opacity:1;transform:none}
+.ld-c{position:absolute;z-index:2;left:50%;top:0;transform-origin:50% 0;text-align:center;visibility:hidden}.seat .ld-c{visibility:visible}
+.ld-c .logo{display:block;height:128px;width:auto;margin:22px auto 16px;transform-origin:0 0;will-change:transform}
+.ld-c b{display:block;font-weight:800;font-stretch:120%;font-size:44px;line-height:1.1;padding:.04em 0 .12em;letter-spacing:-.02em;overflow:hidden;white-space:pre}
+.ld-c s{text-decoration:none;display:inline-block}.seat s{animation:ldS .8s calc(.42s + var(--i) * 38ms) var(--ease) backwards}@keyframes ldS{from{transform:translateY(115%)}}
+.ld-c p{display:flex;justify-content:center;align-items:center;margin-top:6px;font-weight:600;font-size:16px;line-height:24px;height:24px;white-space:nowrap;font-variant-numeric:tabular-nums}.seat p{animation:fadeS .5s .6s backwards}.ld-c em{font-style:normal;margin-right:.3em}
+.ld-c p span{display:flex;align-items:center;gap:8px;margin-left:14px}.ld-c p span:not(:empty)::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--c)}
+@keyframes fadeS{from{opacity:0}}
+.ld-w path{fill:none;stroke:currentColor;stroke-width:4;stroke-dasharray:1 1}.seat .ld-w path{animation:ldW .75s cubic-bezier(.5,0,.2,1) backwards,ldF .3s .8s forwards}.seat .ld-w path+path{animation-delay:.08s,.8s}.seat .ld-w path+path+path{animation-delay:.16s,.8s}
+@keyframes ldW{from{stroke-dashoffset:1}}@keyframes ldF{to{opacity:0}}
+.seat .l-e{animation:lgE .75s .38s var(--ease) backwards}.seat .l-r{animation:lgR .75s .46s var(--ease) backwards}.seat .l-t{animation:lgT .75s .54s var(--ease) backwards,ldT .5s 1.02s ease-out}
+.seat .ld-b{animation:lgB .5s .62s cubic-bezier(.5,0,1,.7) backwards,ldH 1s 1.12s infinite}.seat .l-s{animation:fadeS .3s .95s backwards,ldU 1s 1.12s infinite}
+.seat .ld-b .l-b{transform-box:fill-box;transform-origin:50% 100%;animation:ldQ 1s 1.12s infinite}
+@keyframes lgE{from{opacity:0;transform:translate(-70px,40px)}}@keyframes lgR{from{opacity:0;transform:translate(70px,40px)}}@keyframes lgT{from{opacity:0;transform:translateY(-70px)}}@keyframes lgB{from{opacity:0;transform:translateY(-170px)}}
+/* the ball lands, the lid gives way, and it keeps hopping until everything is built */
+@keyframes ldT{35%{transform:translateY(13px)}}
+@keyframes ldH{0%,100%{transform:none;animation-timing-function:cubic-bezier(.1,.6,.4,1)}48%{transform:translateY(-46px);animation-timing-function:cubic-bezier(.6,0,.9,.4)}}
+@keyframes ldU{0%,100%{transform:none}48%{transform:scale(.6)}}@keyframes ldQ{0%,100%{transform:scale(1.13,.84)}12%,88%{transform:scale(.95,1.06)}48%{transform:none}}
+/* the ring: a thin line that runs from place to place, and a light with a beam where a miniature is ready */
+.ld-o{position:absolute;inset:0;width:100%;height:100%}.ld-o polygon{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;opacity:.42;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset .25s linear,opacity .35s}
+.load u{position:absolute;width:104px;height:40px;margin:-20px 0 0 -52px;transform:scale(calc(var(--s) * .14));opacity:0;transition:transform .8s cubic-bezier(.2,1.7,.4,1),opacity .4s}
+.load u::before{content:"";position:absolute;inset:0;border-radius:50%;background:currentColor;transition:background-color .3s,box-shadow .4s}
+.load u::after{content:"";position:absolute;left:14%;right:14%;bottom:50%;height:84px;background:linear-gradient(transparent,var(--c));clip-path:polygon(0 0,100% 0,88% 100%,12% 100%);transform:scaleY(0);transform-origin:50% 100%;opacity:0}
+.load.go u{opacity:.3}.load u.on{transform:scale(calc(var(--s) * .58));opacity:1}.load u.on::before{background:var(--c);box-shadow:0 0 0 7px color-mix(in srgb,var(--c) 28%,transparent)}
+.load u.on::after{animation:ldB 1s var(--ease) both}@keyframes ldB{0%{transform:scaleY(0);opacity:.95}45%{transform:scaleY(1);opacity:.75}100%{transform:scaleY(.62);opacity:.34}}
+.ready .load{visibility:hidden}.ready .load::before{opacity:0}.ready .ld-o polygon{opacity:0}
+.ready .ld-c b,.ready .ld-c p{opacity:0;transform:translateY(-10px);transition:opacity .2s ease-out,transform .24s ease-in}.ready .ld-c s{animation:none}.ready .ld-c .logo *{animation-iteration-count:1}.landed .ld-c{visibility:hidden}
+.ready .load u.on{transform:scale(calc(var(--s) * 1.35));opacity:0;transition:transform .7s var(--ease),opacity .45s ease-in;transition-delay:calc(var(--i) * 85ms * var(--iv,1))}
+.load.cut,.load.cut *,.load.cut::before{transition-duration:.25s!important;transition-delay:0s!important;animation:none!important}
+/* the header takes over once the logo has landed */
+.mark .logo{opacity:0}.landed .mark .logo{opacity:1}
+.mark span{clip-path:inset(-10% 100% -10% 0);transform:translateX(-12px);transition:clip-path .8s var(--ease),transform .8s var(--ease)}.landed .mark span{clip-path:inset(-10% -4% -10% 0);transform:none}
+.top nav a,.top .tools>*{opacity:0;transform:translateY(-16px);transition:opacity .6s ease-out,transform .8s var(--ease),background-color .3s;transition-delay:calc((.12s + var(--o,0) * 55ms) * var(--iv,1)),calc((.12s + var(--o,0) * 55ms) * var(--iv,1)),0s}.landed .top nav a,.landed .top .tools>*{opacity:1;transform:none}
+.top nav a:nth-child(2){--o:1}.top nav a:nth-child(3){--o:2}.top nav a:nth-child(4){--o:3}.top nav a:nth-child(5){--o:4}.tools>*{--o:5}.tools>:nth-child(2){--o:6}.tools>:nth-child(3){--o:7}
+.tabs{transform:translate3d(0,100%,0);transition:transform 1s calc(.2s * var(--iv,1)) var(--ease)}.landed .tabs{transform:none}
 @media (max-width:1180px){.two{grid-template-columns:1fr}}
 /* ------ phones and tablets: tab bar at the thumb, projects are swiped ------ */
 @media (max-width:900px),(max-aspect-ratio:9/10){
@@ -393,13 +429,15 @@ code{font:600 .92em var(--font);background:var(--paper2);color:var(--paper-ink);
 /* phones held sideways */
 @media (max-height:520px) and (orientation:landscape){
   :root{--tab:46px}.tabs a{flex-direction:row;gap:7px}.tabs svg{width:19px;height:19px}
-  .hero,.deck-w,.deck,.end,.log{min-height:0}.hero p,.log-head p,.legend,.w-d{display:none!important}.hero-act .btn{flex:none}
+  .hero,.deck-w,.deck,.end,.log{min-height:0}.hero p,.log-head p,.legend,.w-d{display:none!important}.hero-act .btn{flex:none}.hero-row>div{max-width:none}.hero-act .btn{padding-inline:16px;font-size:15px}.hero-act{justify-content:space-between}
   .world{align-items:center;padding:50px var(--gut) calc(var(--tab) + 50px)}.w-txt{width:44%}h2.w-t{font-size:min(44px,calc(100cqi / (var(--n) * .735)))}.w-a .btn{min-height:44px;padding:0 14px;font-size:15px}
   .w-hit{inset:12% 0 14% auto;width:50%;height:auto}.pager{width:44%;right:auto;bottom:calc(var(--tab) + 6px)}.pager button{height:40px}
   .log-in{padding-top:92px}.log-head h2.big{font-size:32px}.log-foot{position:absolute;right:var(--gut);bottom:calc(var(--tab) + 10px)}.day{width:270px;padding:12px 14px}.js-days{position:static}
   .end{padding:64px var(--gut) calc(var(--tab) + 40px)}.end-t{width:50%}.end h2{font-size:28px;margin-bottom:14px}.end p{display:none}.end-a{margin-top:8px}.foot{bottom:calc(var(--tab) + 8px)}
   .game-bar{padding-top:2px;padding-bottom:2px}
-}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+}
+.calm *,.calm *::before,.calm *::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}}
 /* long jumps: the text steps aside while the camera flies */
 .fly main{pointer-events:none}
 .hero.pick{cursor:pointer}
@@ -438,13 +476,18 @@ p{text-wrap:pretty}
 @media (max-height:520px) and (orientation:landscape){.way{padding-top:92px}}
 @media (max-width:350px){.btn{padding-inline:10px}.idx-f button{padding:0 6px;font-size:14px}.log-head h2.big{font-size:30px}}
 @media (max-width:350px){.idx-g b{font-size:14.5px}.gun h2{font-size:23px}}
+@media (max-width:760px){
+  /* settings come up from below, where the thumb is */
+  .set{inset:auto 0 0;width:auto;max-height:min(82svh,720px);border-radius:16px 16px 0 0;z-index:46;transform:translate3d(0,40px,0);transform-origin:50% 100%;padding-bottom:env(safe-area-inset-bottom)}
+}
+@media (max-width:380px){.seg button{font-size:13px}.sw button{font-size:11.5px}.set-s{padding-inline:14px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#hakkimda">İçeriğe geç</a>
-<noscript><style>.load{display:none}.hero-row,.top,.tabs{opacity:1;transform:none}</style><p class="nojs">Projeleri ve üç boyutlu sahneyi görmek için JavaScript gerekiyor. Bütün dosyalar burada da duruyor: <a href="https://github.com/emir-yalcin/emir-yalcin.github.io/releases">sürüm sayfaları</a></p></noscript>
+<noscript><style>.load{display:none}html:not(.landed) .hero-row>div>*,.top nav a,.mark .logo{opacity:1;transform:none}.mark span{clip-path:none}.tabs{transform:none}</style><p class="nojs">Projeleri ve üç boyutlu sahneyi görmek için JavaScript gerekiyor. Bütün dosyalar burada da duruyor: <a href="https://github.com/emir-yalcin/emir-yalcin.github.io/releases">sürüm sayfaları</a></p></noscript>
 <canvas id="gl" aria-hidden="true"></canvas>
-<div class="load" id="load" aria-hidden="true"><p><svg class="logo" viewBox="-152 -180 304 318" aria-hidden="true"><path class="l-r" d="M23.0 1.0L129.9 -60.7L129.9 49.0L23.0 110.7Z"/><path class="l-t" d="M0.0 -26.6L-106.9 -88.3L0.0 -150.0L106.9 -88.3Z"/><ellipse class="l-s" cy="-90" rx="40" ry="20"/><path class="l-e" d="M-23.0 1.0L-129.9 -60.7L-129.9 49.0L-23.0 110.7L-23.0 102.2L-87.1 65.1L-87.1 23.1L-23.0 60.1L-23.0 51.6L-87.1 14.5L-87.1 -27.5L-23.0 9.5Z"/><circle class="l-b" cy="-132" r="44"/></svg><b><span>Emir</span> <span>Yalçın</span></b><i><em id="loadN">0</em> / 19</i></p></div>
+<div class="load" id="load" aria-hidden="true"><svg class="ld-o" id="ldO"><polygon pathLength="1"/></svg><div class="ld-c" id="ldC"><svg class="logo" id="ldL" viewBox="-152 -180 304 318"><g class="ld-w"><path pathLength="1" d="M-23.0 1.0L-129.9 -60.7L-129.9 49.0L-23.0 110.7L-23.0 102.2L-87.1 65.1L-87.1 23.1L-23.0 60.1L-23.0 51.6L-87.1 14.5L-87.1 -27.5L-23.0 9.5Z"/><path pathLength="1" d="M23.0 1.0L129.9 -60.7L129.9 49.0L23.0 110.7Z"/><path pathLength="1" d="M0.0 -26.6L-106.9 -88.3L0.0 -150.0L106.9 -88.3Z"/></g><path class="l-r" d="M23.0 1.0L129.9 -60.7L129.9 49.0L23.0 110.7Z"/><path class="l-t" d="M0.0 -26.6L-106.9 -88.3L0.0 -150.0L106.9 -88.3Z"/><ellipse class="l-s" cy="-90" rx="40" ry="20"/><path class="l-e" d="M-23.0 1.0L-129.9 -60.7L-129.9 49.0L-23.0 110.7L-23.0 102.2L-87.1 65.1L-87.1 23.1L-23.0 60.1L-23.0 51.6L-87.1 14.5L-87.1 -27.5L-23.0 9.5Z"/><g class="ld-b"><circle class="l-b" cy="-132" r="44"/></g></svg><b><s style="--i:0">E</s><s style="--i:1">m</s><s style="--i:2">i</s><s style="--i:3">r</s> <s style="--i:4">Y</s><s style="--i:5">a</s><s style="--i:6">l</s><s style="--i:7">ç</s><s style="--i:8">ı</s><s style="--i:9">n</s></b><p><em id="loadN">0</em> / 20<span id="loadP"></span></p></div></div>
 <div class="veil" aria-hidden="true"></div>
 
 <header class="top" id="top-bar">
@@ -461,11 +504,15 @@ p{text-wrap:pretty}
   </div>
 </header>
 
-<aside class="set" id="set" aria-label="Ayarlar">
-  <div><h3>Gökyüzü</h3><div class="seg" id="setSky" role="radiogroup" aria-label="Gökyüzü"><button type="button" role="radio" data-v="light">Gündüz</button><button type="button" role="radio" data-v="dark">Gece</button><button type="button" role="radio" data-v="auto">Saate göre</button></div></div>
-  <div><h3>3D kalitesi</h3><div class="seg" id="setQ" role="radiogroup" aria-label="3D kalitesi"><button type="button" role="radio" data-v="low">Düşük</button><button type="button" role="radio" data-v="auto">Otomatik</button><button type="button" role="radio" data-v="high">Yüksek</button></div></div>
-  <div><label>Yumuşak kaydırma<input type="checkbox" id="setS" checked></label><label>3D sahne<input type="checkbox" id="setG" checked></label></div>
-</aside>
+<aside class="set" id="set" role="dialog" aria-label="Ayarlar"><div class="set-h"><h2>Ayarlar</h2><button type="button" id="setX" aria-label="Ayarları kapat"></button></div><div class="set-s">
+  <div><h3>Renk teması</h3><div class="sw" id="setPal" role="radiogroup" aria-label="Renk teması"><button type="button" role="radio" data-v="okyanus"><i style="background:linear-gradient(#050d22,#1c4f7e 55%,#2f9aa8)"></i>Okyanus</button><button type="button" role="radio" data-v="gunbatimi"><i style="background:linear-gradient(#170a22,#6d2844 50%,#e07a45)"></i>Gün batımı</button><button type="button" role="radio" data-v="orman"><i style="background:linear-gradient(#04130f,#17503f 50%,#6da562)"></i>Orman</button><button type="button" role="radio" data-v="kiraz"><i style="background:linear-gradient(#1a0a18,#5e2747 45%,#d77f94)"></i>Kiraz</button><button type="button" role="radio" data-v="grafit"><i style="background:linear-gradient(#08090b,#2b3037 50%,#69717b)"></i>Grafit</button></div></div>
+  <div><h3>Gökyüzü</h3><div class="seg" id="setSky" style="--n:3" role="radiogroup" aria-label="Gökyüzü"><button type="button" role="radio" data-v="light">Gündüz</button><button type="button" role="radio" data-v="dark">Gece</button><button type="button" role="radio" data-v="auto">Saate göre</button></div></div>
+  <div class="gl-o"><h3>Hava</h3><div class="seg" id="setAir" style="--n:4" role="radiogroup" aria-label="Hava"><button type="button" role="radio" data-v="yok">Açık</button><button type="button" role="radio" data-v="kar">Kar</button><button type="button" role="radio" data-v="yagmur">Yağmur</button><button type="button" role="radio" data-v="ates">Ateş böceği</button></div></div>
+  <div><h3>Yazı boyutu</h3><div class="seg" id="setTxt" style="--n:3" role="radiogroup" aria-label="Yazı boyutu"><button type="button" role="radio" data-v="n">Normal</button><button type="button" role="radio" data-v="b">Büyük</button><button type="button" role="radio" data-v="c">Çok büyük</button></div></div>
+  <div class="gl-o"><h3>3D kalitesi<small id="fps"></small></h3><div class="seg" id="setQ" style="--n:3" role="radiogroup" aria-label="3D kalitesi"><button type="button" role="radio" data-v="low">Düşük</button><button type="button" role="radio" data-v="auto">Otomatik</button><button type="button" role="radio" data-v="high">Yüksek</button></div></div>
+  <div><label><span>Animasyonlar<small>Kapatınca site sakinleşir</small></span><input type="checkbox" id="setA" checked></label><label><span>Açılış animasyonu</span><input type="checkbox" id="setI" checked></label><label><span>Yumuşak kaydırma</span><input type="checkbox" id="setS" checked></label><label><span>3D sahne<small>Kapatınca yerine resimler gelir</small></span><input type="checkbox" id="setG" checked></label></div>
+  <div class="set-f"><button type="button" class="btn" id="setP">Açılışı izle</button><button type="button" class="btn" id="setR">Sıfırla</button></div>
+</div></aside>
 
 <nav class="tabs" aria-label="Bölümler">
   <a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5v8.5h-5.5V14h-5v5.5H4z"/></svg>Giriş</a>
@@ -492,7 +539,7 @@ p{text-wrap:pretty}
   <section id="projeler" data-view="worlds" data-nav="projeler" aria-label="Projeler"></section>
 
   <section class="about" id="hakkimda" data-view="about" data-nav="hakkimda" aria-label="Hakkımda">
-    <p class="say" id="say">Ben Emir. Oyun, mod ve uygulama yapıyorum. İlk oyunum Backrooms'u 14 Ekim'de yayınladım; 74 günde 19 proje ve 191 sürüm çıktı. Hepsini kendim tasarlayıp kodluyorum.</p>
+    <p class="say" id="say">Ben Emir. Oyun, mod ve uygulama yapıyorum. İlk oyunum Backrooms'u 14 Ekim'de yayınladım; 76 günde 20 proje ve 193 sürüm çıktı. Hepsini kendim tasarlayıp kodluyorum.</p>
 
     <div class="ab-row">
       <h2>Kısaca ben</h2>
@@ -505,7 +552,7 @@ p{text-wrap:pretty}
         <dl class="spec">
           <div><dt>Ad</dt><dd>Emir Yalçın</dd></div>
           <div><dt>Ne yapıyor</dt><dd>Oyun, mod, uygulama</dd></div>
-          <div><dt>Yazdığı diller</dt><dd>JavaScript, Java, Kotlin, C#</dd></div>
+          <div><dt>Yazdığı diller</dt><dd>JavaScript, Java, Kotlin, C#, GDScript</dd></div>
           <div><dt>İlk proje</dt><dd>Backrooms, 14 Ekim</dd></div>
           <div><dt>En çok güncellenen</dt><dd id="kTop">Skin Stealer</dd></div>
           <div><dt>En yoğun gün</dt><dd>28 Ekim, 10 çıkış</dd></div>
@@ -518,6 +565,7 @@ p{text-wrap:pretty}
       <h2>Neler yapıyorum</h2>
       <div class="ab-c work">
         <div><h3>Tarayıcı oyunları</h3><p>Kurulum istemeyen üç boyutlu oyunlar ve simülasyonlar. Yedisi telefonda da oynanır, beşine arkadaşlarını çağırabilirsin.</p><p class="tl">Three.js, WebGL, shader, Web Audio, Canvas</p><div class="pls" data-pl="backrooms|portal-silahi|kullerin-saltanati|zenit|aero-drift|aerosim|aetheria|gazipasa"></div></div>
+        <div><h3>Bilgisayar oyunu</h3><p>The Stealer: karlar altındaki bir ses arşivinde geçen, Türkçe seslendirmeli korku oyunu. Windows'a indirilip oynanıyor.</p><p class="tl">Godot, GDScript, shader</p><div class="pls" data-pl="the-stealer"></div></div>
         <div><h3>Minecraft modları</h3><p>1.20.1 Forge için beş mod: korku, perspektif fiziği, Stand'lar, karadelikler ve Weirdmageddon. Yaratıkların, seviyelerin ve seslerin adları Türkçe.</p><p class="tl">Java, Minecraft Forge, Gradle</p><div class="pls" data-pl="skin-stealer|jojo|weirdmageddon|singularity|superliminal"></div></div>
         <div><h3>Android uygulamaları</h3><p>Üç uygulama: sesle mesaj atan asistan, klima kumandası ve videoları Reels gibi oynatan galeri.</p><p class="tl">Kotlin, Jetpack Compose, Media3, ESP8266</p><div class="pls" data-pl="emo|klima|instalerry"></div></div>
         <div><h3>Windows araçları</h3><p>Türkçe komut anlayan masaüstü asistanı, oyun altyazılarını anında çeviren küçük bir araç ve linkten MP4 ya da MP3 çıkaran dönüştürücü.</p><p class="tl">C#, WPF, WebView2, OCR, Whisper, FFmpeg</p><div class="pls" data-pl="pardux|gatitles|mih-converter"></div></div>
@@ -537,7 +585,7 @@ p{text-wrap:pretty}
     <div class="ab-row">
       <h2>Merak edilenler</h2>
       <div class="ab-c faq">
-        <details><summary>Oyunları oynamak için bir şey kurmam gerekiyor mu?</summary><p>Hayır. Yedi tarayıcı oyunu bu sitenin içinde açılır. İstersen aynı oyunu tek bir HTML dosyası olarak indirip bilgisayarında da çalıştırabilirsin.</p></details>
+        <details><summary>Oyunları oynamak için bir şey kurmam gerekiyor mu?</summary><p>Tarayıcı oyunları için hayır, bu sitenin içinde açılırlar. Yalnızca The Stealer bilgisayara indirilir: zip'i çıkarıp çalıştırman yeter. İstersen aynı oyunu tek bir HTML dosyası olarak indirip bilgisayarında da çalıştırabilirsin.</p></details>
         <details><summary>Hangi oyunlar arkadaşlarla oynanıyor?</summary><p>ZENİT, Aero Drift, Küllerin Saltanatı ve Portal Silahı çevrim içi oynanabiliyor. JoJo: Stand Legacy'de de oyuncular arası Stand düellosu var.</p></details>
         <details><summary>Modlar hangi Minecraft sürümünde çalışıyor?</summary><p>Hepsi Minecraft 1.20.1 ve Forge için. Dosyayı <code>.minecraft/mods</code> klasörüne koyman yeterli; adım adım kurulum her modun ayrıntı ekranında yazıyor.</p></details>
         <details><summary>Dosyaları nereden indiriyorum?</summary><p>Her projenin ayrıntı ekranındaki indirme düğmesinden. Bütün sürümler GitHub'daki sürüm sayfalarımda duruyor.</p></details>
@@ -548,7 +596,7 @@ p{text-wrap:pretty}
   <section class="log" id="gunluk" data-view="log" data-nav="gunluk" aria-label="Üretim günlüğü">
     <div class="log-in">
       <div class="log-hit" id="logHit"></div>
-      <div class="log-head"><h2 class="big">74 gün,<br>191 çıkış</h2><div class="log-r"><p>14 Ekim ile 26 Aralık arasında yayınladığım her şey bir şehir oldu. Her parsel bir gün, her kat bir sürüm. Bir binayı seç, o gün ne çıktığını gör.</p><div class="legend" id="legend" role="group" aria-label="Projeye göre süz"></div></div></div>
+      <div class="log-head"><h2 class="big">76 gün,<br>193 çıkış</h2><div class="log-r"><p>14 Ekim ile 28 Aralık arasında yayınladığım her şey bir şehir oldu. Her parsel bir gün, her kat bir sürüm. Bir binayı seç, o gün ne çıktığını gör.</p><div class="legend" id="legend" role="group" aria-label="Projeye göre süz"></div></div></div>
       <div class="log-foot"><div class="day" id="day" aria-live="polite"></div><button class="btn js-days" type="button">Günlerin listesi</button></div>
     </div>
   </section>
@@ -587,12 +635,13 @@ p{text-wrap:pretty}
       <article class="chap"><time>Bölüm 29, 19 Aralık</time><h3>Kartların Arkası</h3><p>Artık her projenin kartında ayrıntılı bilgiler, çoğunda da büyütülebilen ekran görüntüleri var. Oyunlar tek dokunuşla yine doğrudan karttan açılıyor.</p></article>
       <article class="chap"><time>Bölüm 30, 23 Aralık</time><h3>Minyatür Dünyalar</h3><p>Site baştan kuruldu: her projenin artık kaydırdıkça önüne gelen, elinle çevirebildiğin üç boyutlu bir minyatürü var. Halkada bir kaide hâlâ boş.</p></article>
       <article class="chap"><time>Bölüm 31, 25 Aralık</time><h3>Dördüncü Final ve Gazipaşa</h3><p>Küllerin Saltanatı'nın dünyası baştan modellendi: yeni yerler, yankılar ve dört farklı son. Skin Stealer 8.5'te Frutiger Aero'ya kanlı gece, final savaşına üç ara sahne geldi; JoJo 3.0'da düellolar dört yeni arenaya taşındı. İki yeni proje de aynı gün geldi: gerçek haritadan kurulan Gazipaşa Simülatörü ve Mih Converter.</p></article>
-      <article class="chap"><time>Bölüm 32, 26 Aralık (şimdi)</time><h3>Elli Evren</h3><p>Portal Silahı bir ay sonra döndü: Mars'tan Dinozor Vadisi'ne on beş yeni evren, aynı evrende açılan portal çifti ve Rick'in garaj mağazası. Site de yeni logosuna kavuştu, telefonda üst üste binen bölümler düzeldi. Ve hikâye devam ediyor…</p></article>
+      <article class="chap"><time>Bölüm 32, 26 Aralık</time><h3>Elli Evren</h3><p>Portal Silahı bir ay sonra döndü: Mars'tan Dinozor Vadisi'ne on beş yeni evren, aynı evrende açılan portal çifti ve Rick'in garaj mağazası. Site de yeni logosuna kavuştu, telefonda üst üste binen bölümler düzeldi.</p></article>
+      <article class="chap"><time>Bölüm 33, 28 Aralık (şimdi)</time><h3>The Stealer</h3><p>Bu kez Godot ile bir bilgisayar oyunu yaptım: karlı bir ses arşivinde geçen, sesini duyup taklit eden bir canavardan kaçtığın korku oyunu. Site de aynı gün yeni açılışına, renk temalarına ve daha dolu bir ayarlar paneline kavuştu. Ve hikâye devam ediyor…</p></article>
     </div>
   </section>
 
   <section class="end" id="iletisim" data-view="contact" data-nav="iletisim" aria-label="İletişim">
-    <div class="w-hit" data-hit="19" aria-hidden="true"></div>
+    <div class="w-hit" data-hit="20" aria-hidden="true"></div>
     <div class="end-t">
       <h2 class="big" id="endT">Bu kaide <br>henüz boş</h2>
       <p>Aklında bir fikir varsa üstüne birlikte bir şey kuralım. <span class="nb">Ne olsun istersin?</span></p>
@@ -820,6 +869,18 @@ p{text-wrap:pretty}
         <a class="btn" href="https://github.com/emir-yalcin/emir-yalcin.github.io/releases/tag/instalerry-v1.7.0" target="_blank" rel="noopener" data-cursor="link"><span>Sürüm sayfası ↗</span></a></div>
         <p class="install-note">Android · Kotlin + Jetpack Compose · Media3 ExoPlayer · İnternet gerekmez, videolar telefondan çıkmaz.</p>
       </div>
+      <div class="install" id="pl-stealer">
+        <h3>The Stealer'ı kur</h3>
+        <p>Karaağıl kasetlerini dinlemeye başladığın gece dışarıdaki şey de seni dinlemeye başlıyor. Seni görmeden önce duyuyor, tanıdığın insanların sesiyle çağırıyor. Tanıdık bir ses, tanıdık biri demek değil.</p>
+        <div class="steps">
+          <div class="step"><b>01</b><h4>İndir</h4><p><code>The-Stealer-v3.zip</code> 983 MB, Windows 64 bit için.</p></div>
+          <div class="step"><b>02</b><h4>Klasöre çıkar</h4><p>Zip'e sağ tıkla, “Tümünü ayıkla” de. Zip'in içinden çalıştırma.</p></div>
+          <div class="step"><b>03</b><h4>Kulaklığını tak</h4><p><code>The Stealer.exe</code>'yi aç, kurulum yok. Dijital imzası olmadığı için Windows uyarırsa “Ek bilgi”, sonra “Yine de çalıştır”.</p></div>
+        </div>
+        <div class="install-actions"><a class="btn solid" href="https://github.com/emir-yalcin/emir-yalcin.github.io/releases/download/the-stealer-v3/The-Stealer-v3.zip"><span>⬇ Zip'i indir (983 MB)</span></a>
+        <a class="btn" href="https://github.com/emir-yalcin/emir-yalcin.github.io/releases/tag/the-stealer-v3" target="_blank" rel="noopener"><span>Sürüm sayfası ↗</span></a></div>
+        <p class="install-note">Ani korkutma ve yanıp sönen ışıklar var. Oyun yavaşsa Ayarlar > Grafik bölümünden daha düşük bir düzey seç. Konuşmalar yapay zekâ ses modeliyle üretildi, hiçbir gerçek kişinin sesi kullanılmadı; bütün kaynaklar zip'teki “Emeği geçenler” dosyasında.</p>
+      </div>
       <div class="install" id="pl-mih">
         <h3>Mih Converter'ı kur</h3>
         <p>YouTube ve TikTok linklerini MP4 videoya ya da MP3 sese çeviren Windows uygulaması. Linki yapıştır, kaliteyi seç, Dönüştür'e bas. Reklam yok, hesap açman gerekmez; iş bilgisayarında yapılır ve dosya İndirilenler'deki Mih Converter klasörüne kaydedilir.</p>
@@ -893,7 +954,7 @@ p{text-wrap:pretty}
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sysReduce = matchMedia('(prefers-reduced-motion: reduce)').matches; let reduce = sysReduce;
 const hoverable = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const EMAIL = 'yalcinemir234@gmail.com';
 
@@ -904,6 +965,9 @@ const PROJECTS = [
   { title:'Skin Stealer', accent:'#5fd35f', plat:'Java · Minecraft', feats:['Kılık değiştiren yaratık','Dört fazlı final savaşı','Görevli Backrooms seviyeleri'], cat:'Minecraft Forge Modu', ver:'v8.5.0', draw:'mc', mod:true,
     desc:'Escape the Backrooms\'taki Deri Hırsızı\'ndan ilham alan korku modu. Öldürdüğü oyuncunun kılığına giren bir yaratık, akıl sağlığı sistemi, on üç kabus, dört fazlı bir final savaşı, görevli Backrooms seviyeleri ve dört gizli son.',
     chips:['Java','Forge 1.20.1','Minecraft'], file:'projeler/skin-stealer/skinstealer-8.5.0.jar' },
+  { title:'The Stealer', accent:'#e0483e', plat:'Windows', feats:['Sesini duyan ve taklit eden canavar','Baştan sona Türkçe seslendirme','Sekiz bölüm, altı farklı son'], cat:'Birinci Şahıs Korku Oyunu', ver:'v3', draw:'backrooms', app:true, game:true, panel:'pl-stealer', isNew:'Yeni',
+    desc:'Yankı Arşiv\'de gece vardiyasındasın, işin eski kasetleri dinlemek. Kasetlerden birinde 1974 kışında Karaağıl köyünde kaydedilmiş sesler var; dışarıda da duyduğu her sesi taklit eden bir şey. Çömel, dolaba saklan, teybi yem olarak bırak ve seni çağıran her sese cevap verme.',
+    chips:['Godot 4.8','GDScript'], file:'https://github.com/emir-yalcin/emir-yalcin.github.io/releases/download/the-stealer-v3/The-Stealer-v3.zip' },
   { title:'Gazipaşa Simülatörü', accent:'#ffb347', plat:'PC', feats:['45 bin bina, gerçek harita','Yürü, sür, uç ya da drone kullan','Arkadaşınla aynı şehirde'], cat:'Açık Dünya Simülasyonu', ver:'İlk sürüm', draw:'aero',
     desc:'Antalya\'nın Gazipaşa ilçesi, gerçek harita ve yükseklik verisiyle tarayıcıda. Sokaklarında yürü, sahil yolunda araba sür, uçakla dağların üstünden geç ya da drone ile gez. Saati ve havayı kendin seç, istersen bir arkadaşını oda koduyla yanına çağır.',
     chips:['Three.js','OpenStreetMap','WebRTC'], file:'projeler/gazipasa.html' },
@@ -956,7 +1020,7 @@ const PROJECTS = [
   { title:'Küllerin Saltanatı', accent:'#ff7a3d', plat:'PC · Mobil', feats:['Arkadaşlarınla co-op','Sekiz boss, dört farklı son','Kilitlenmeli dövüş ve büyüler'], cat:'Açık Dünya RPG', ver:'Final 4', draw:'fantasy',
     desc:'Ebedi gecenin altında, arkadaşlarınla da oynayabildiğin birinci şahıs dark fantasy dünyası. Final 4 ile dünyası baştan kuruldu: tutulmuş bir güneş, gerçek dokular ve kayıtlı sesler, sekiz yeni keşif noktası, kim olduğunu hatırlatan yankılar ve dört farklı son.',
     chips:['Three.js','RPG','Co-op'], file:'projeler/kullerin-saltanati.html' },
-  { title:'Portal Silahı: Çoklu Evren', accent:'#7cff5a', plat:'PC · Mobil', feats:['50 paralel evren','Aynı evrende portal çifti','Arkadaşlarınla çevrim içi'], cat:'Keşif Oyunu', ver:'Update 9', isNew:true, draw:'portal',
+  { title:'Portal Silahı: Çoklu Evren', accent:'#7cff5a', plat:'PC · Mobil', feats:['50 paralel evren','Aynı evrende portal çifti','Arkadaşlarınla çevrim içi'], cat:'Keşif Oyunu', ver:'Update 9', draw:'portal',
     desc:'Rick Sanchez\'in portal silahını al ve 50 paralel evren arasında zıpla. Bu güncellemeyle Mars kolonisi, Dinozor Vadisi, Korsan Koyu ve Küllerin Katedrali gibi on beş yeni evren geldi; artık aynı evrenin içine de iki portal açabilir, topladığın Schmeckle\'larla silahını geliştirebilirsin.',
     chips:['Three.js','Çok oyunculu','Shader'], file:'projeler/portal-silahi.html' },
 ];
@@ -967,6 +1031,12 @@ const PROJECTS = [
    ====================================================== */
 const DETAILS = {
   'Skin Stealer': { id:'skin-stealer', shots:['Level Fun\'a giden otoparkta Deri Hırsızı','Mahalle Bekçisi ve projektör gözü','M.E.G. malikanesinin bahçesi','Evlerde devriye gezen Wretch','Seviye 94, gündüz','26 kıyafetlik ekipman dolabı','Frutiger Aero\'da kanlı gece'] },
+  'The Stealer': { id:'the-stealer', shots:['Yankı Arşiv, ilk gece','Girişte Halil abi','Kasetlerin temizlendiği stüdyo','Aşağıdaki arşiv','Karaağıl köyü','Dinleme odası','Kapıda biri var, sesi Aylin\'in sesi','Sesini duydu'],
+    keys:[['WASD, fare','Yürü, bak'],['Shift','Koş; sesini bütün kat duyar'],['Ctrl','Çömel, neredeyse sessiz'],['E','Kullan, dolaba gir ya da çık'],['F','El feneri'],['Q','Teybi yere bırak'],['Tab','Defter: notlar ve kasetler'],['Esc','Duraklat']],
+    groups:[
+      ['Hikâye',['Dört gece, bir gündüz ve karlar altında bir köy','Halil, Aylin ve 1974\'te ses kaydeden Nermin Soylu','Notlar, kasetler ve hepsini tutan bir defter','Kararlarına ve cevap verdiğin seslere göre altı son']],
+      ['Canavar',['Sesle avlanır: koşarsan duyar, çömelirsen kaçırır','Duyduğu sesleri taklit edip seni çağırır','Hep aynı dolaba saklanırsan öğrenir','Teybi uzağa bırakırsan sesine gider']],
+      ['Ayarlar',['Hikâye, Normal ve Kâbus zorlukları','Tuşların hepsi değiştirilebilir, oyun kolu desteklenir','Altyazı boyutu, renk filtresi, yanıp sönen ışıkları kapatma','İlk açılışta görüntü kalitesini ekran kartına göre seçer']]] },
   'Gazipaşa Simülatörü': { id:'gazipasa', rel:'gazipasa-1', shots:['Sahil yakınında portakal ağaçları','Uçakla sahilin ve dağların üstünde','Gece, pencereler ve sokak lambaları yanınca','Kumsal ve Akdeniz','Drone ile parkın ve kavşağın üstünde','Havalimanı ve seralar','Yağmurda şehir merkezi','Büyük harita: tıkladığın yere gidersin'],
     about:['Gazipaşa\'yı gerçek verilerden kurdum: yollar ve binalar haritadan, dağlar yükseklik ölçümlerinden, ağaçlar uydudan çıkarılan taç yüksekliklerinden geliyor. Haritada 45 binden fazla bina ve 5 bin yol parçası var; mahalle ve sokak adları yanından geçerken ekrana yazılıyor.','Görev ya da puan yok. Tanıdığın bir sokağı bul, sahile in, köylere çık ya da havalimanının üstünden geç.'],
     note:'Klavye ve fare gerekir, telefonda oynanmaz. Dosya 27 MB, ilk açılış biraz sürebilir; ekran kartı olan bir bilgisayar önerilir. Harita © OpenStreetMap katkıcıları (ODbL), araba modeli Ddiaz Design (CC BY-NC-SA 4.0), yükseklik verisi FABDEM (CC BY-NC-SA 4.0). Bütün kaynaklar oyundaki haritanın altında yazıyor; proje ticari değildir.',
@@ -1152,9 +1222,11 @@ const LOG = [
   ['23 Ara', ['JoJo — 3.0.0', 'Kişisel site — Update 37, 38']],
   ['24 Ara', ['Kişisel site — Update 39, 40']],
   ['25 Ara', ['Skin Stealer — v8.5.0', 'Küllerin Saltanatı — Final 4', 'Gazipaşa Simülatörü — ilk sürüm', 'Mih Converter — 1.0', 'Kişisel site — Update 41, 42, 43']],
-  ['26 Ara', ['Portal Silahı — Update 9', 'Kişisel site — Update 44, 45, 46, 47']]
+  ['26 Ara', ['Portal Silahı — Update 9', 'Kişisel site — Update 44, 45, 46, 47']],
+  ['27 Ara', []],
+  ['28 Ara', ['The Stealer — v3', 'Kişisel site — Update 48']]
 ];
-const LOG_COUNTS = [1, 7, 0, 2, 9, 4, 0, 4, 1, 0, 2, 4, 4, 5, 10, 0, 0, 0, 0, 0, 3, 1, 6, 5, 4, 6, 1, 6, 1, 2, 2, 3, 0, 6, 4, 1, 3, 6, 3, 3, 0, 0, 2, 2, 3, 2, 5, 0, 0, 0, 1, 2, 5, 5, 0, 3, 1, 1, 2, 6, 5, 1, 2, 2, 0, 1, 3, 1, 0, 0, 3, 2, 7, 5];
+const LOG_COUNTS = [1, 7, 0, 2, 9, 4, 0, 4, 1, 0, 2, 4, 4, 5, 10, 0, 0, 0, 0, 0, 3, 1, 6, 5, 4, 6, 1, 6, 1, 2, 2, 3, 0, 6, 4, 1, 3, 6, 3, 3, 0, 0, 2, 2, 3, 2, 5, 0, 0, 0, 1, 2, 5, 5, 0, 3, 1, 1, 2, 6, 5, 1, 2, 2, 0, 1, 3, 1, 0, 0, 3, 2, 7, 5, 0, 2];
 /* ======================================================
    MODEL KIT: every miniature is built from code, no model files
    ====================================================== */
@@ -1801,6 +1873,51 @@ function emptyWorld({ kit, part, screen }) {
   const l0 = new T.Color('#eaf6ff'), l1 = new T.Color('#16507f'); return { g, plan, tint(d) { lm.color.copy(l0).lerp(l1, d); }, sky: null, acc: '#ffb02e', key: ['#fff1dc', 1.1], lamp: ['#ffd9a0', .6, [0, 2, 1]], tick(t, dt) { live(t, dt); jib.rotation.y = -.75 + Math.sin(t * .3) * .45; load.rotation.x = Math.sin(t * 1.1) * .05; load.rotation.z = Math.cos(t * .9) * .05; load.position.y = -1.6 + Math.sin(t * .3) * .25 + full * .95; load.scale.setScalar(1 - full * .35); lines.children.forEach((l, i) => { const u = clamp((t * .5 - i * .35) % 9 * 1.2); l.geometry.setDrawRange(0, Math.ceil(l.geometry.attributes.position.count * (u > 0 ? smooth(u) : 0) / 2) * 2); }); } };
 }
 Object.assign(WORLDS, {
+  // the archive in the snow: a recorder that keeps turning, and something at the gate that has learned the voices
+  'The Stealer'({ kit, part, screen, motes }) {
+    const g = new T.Group(), k = kit(), r = rng(1974);
+    k.base('#dfe8f2', '#5b6b80', '#333f52');
+    for (let i = 0; i < 26; i++) { const x = -1.9 + r() * 3.8, z = -1.9 + r() * 3.8; k.add(new T.SphereGeometry(.16 + r() * .2, 12, 6, 0, TAU, 0, Math.PI / 2), '#eef4fb', x, -.01, z, { sy: .22 }); }
+    // the building: ribbed metal walls, snow on the roof, two lit windows
+    const bx = -.42, bz = -1.08;
+    k.on(2.9, 1.02, 1.36, '#2f4a3c', bx, 0, bz, { r: 0 }); for (let i = 0; i < 24; i++) { if (i > 9 && i < 15) continue; k.on(.035, 1.02, .03, '#3d5d4c', bx - 1.39 + i * .121, 0, bz + .69, { r: 0 }); } for (let i = 0; i < 11; i++) k.on(.03, 1.02, .035, '#3d5d4c', bx + 1.46, 0, bz - .62 + i * .122, { r: 0 });
+    k.on(3.04, .07, 1.5, '#22332a', bx, 1.02, bz, { r: 0 }); k.on(2.98, .11, 1.44, '#f3f8fd', bx, 1.08, bz, { r: .05 }); k.on(.36, .2, .3, '#7d8b98', bx + .8, 1.16, bz - .2, { r: .02 }); k.on(.38, .05, .32, '#f3f8fd', bx + .8, 1.36, bz - .2, { r: .02 });
+    for (const x of [-1.0, .98]) { k.on(.58, .42, .03, '#1d2a24', bx + x, .34, bz + .7, { r: 0 }); k.on(.52, .36, .03, '#ffcf87', bx + x, .37, bz + .712, { r: 0, m: 'glow' }); k.on(.02, .36, .035, '#1d2a24', bx + x, .37, bz + .714, { r: 0 }); k.on(.52, .02, .035, '#1d2a24', bx + x, .54, bz + .714, { r: 0 }); }
+    k.on(.5, .74, .04, '#6f7c86', bx, 0, bz + .7, { r: .01 }); k.on(.2, .4, .045, '#b9d3e2', bx - .11, .24, bz + .703, { r: 0, m: 'gloss' }); k.on(.2, .4, .045, '#b9d3e2', bx + .11, .24, bz + .703, { r: 0, m: 'gloss' });
+    // porch with the company sign
+    k.on(1.3, .05, .62, '#28382f', bx, .86, bz + .98, { r: 0 }); k.on(1.32, .06, .64, '#f3f8fd', bx, .91, bz + .98, { r: .03 }); for (const s of [-1, 1]) k.on(.045, .86, .045, '#1f2b25', bx + s * .58, 0, bz + 1.24, { r: 0 });
+    k.on(1.36, .3, .05, '#a3191f', bx, .98, bz + 1.27, { r: .01 });
+    // pines behind it
+    const pine = (x, z, h) => { k.cyl(.04, .055, .2, '#4b3a2c', x, 0, z, { seg: 7 }); for (let i = 0; i < 4; i++) { const R = (.36 - i * .075) * h, y = .14 + i * .27 * h; k.cone(R, .44 * h, '#24473a', x, y, z, { seg: 9 }); k.cone(R * .66, .3 * h, '#eaf2fa', x, y + .155 * h, z, { seg: 9 }); } };
+    pine(1.72, -1.72, 1.45); pine(1.3, -1.9, 1.05); pine(1.86, -.98, 1.1); pine(-1.98, -.05, .8);
+    // iron gate on the right
+    for (let i = 0; i < 11; i++) { const z = -.42 + i * .13; k.on(.022, .84 + Math.sin(i / 10 * Math.PI) * .16, .022, '#1a1f26', 1.96, 0, z, { r: 0 }); k.cone(.022, .07, '#1a1f26', 1.96, .84 + Math.sin(i / 10 * Math.PI) * .16, z, { seg: 6 }); } k.on(.03, .03, 1.34, '#1a1f26', 1.96, .2, .23, { r: 0 }); k.on(.03, .03, 1.34, '#1a1f26', 1.96, .72, .23, { r: 0 }); for (const z of [-.52, .98]) { k.on(.16, 1.0, .16, '#6d6156', 1.95, 0, z, { r: .02 }); k.on(.2, .08, .2, '#f3f8fd', 1.95, 1.0, z, { r: .03 }); }
+    // lamp post
+    k.cyl(.03, .045, 1.32, '#171c23', .78, 0, .02, { seg: 10 }); k.cyl(.075, .05, .05, '#171c23', .78, 1.3, .02, { seg: 12 }); k.cone(.12, .1, '#171c23', .78, 1.5, .02, { seg: 12 });
+    // steps in the snow; they only go one way
+    for (let i = 0; i < 9; i++) k.on(.06, .006, .11, '#9fb2c8', 1.62 - i * .15, .004, .52 + i * .11 + (i % 2) * .09, { r: 0, ry: -1 });
+    // the reel recorder, as big as it feels on a night shift
+    const rx = -.72, rz = 1.12; k.on(1.72, .1, .74, '#3a2a1e', rx, 0, rz, { r: .02 }); k.on(1.62, 1.0, .5, '#6b4a30', rx, .1, rz - .04, { r: .05 }); k.on(1.5, .9, .04, '#c9ced3', rx, .15, rz + .21, { r: .02, m: 'metal' }); k.on(1.38, .16, .03, '#22272d', rx, .2, rz + .235, { r: .01 }); for (let i = 0; i < 5; i++) k.on(.13, .07, .05, i === 1 ? '#d8362b' : '#e9e4d6', rx - .56 + i * .17, .24, rz + .25, { r: .012, m: 'gloss' });
+    k.on(.18, .13, .06, '#2b3138', rx, .43, rz + .25, { r: .02, m: 'metal' }); for (const s of [-1, 1]) k.cyl(.03, .03, .05, '#8b949c', rx + s * .22, .47, rz + .25, { rx: Math.PI / 2, seg: 12, m: 'metal' });
+    k.build(g);
+    const sign = screen(g, 1.3, .24, 520, (x, w, h) => { x.fillStyle = '#b01d23'; x.fillRect(0, 0, w, h); x.fillStyle = '#fff'; x.font = F(800, 62); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('YANKI ARŞİV A.Ş.', w / 2, h / 2 + 4); }, bx, 1.13, bz + 1.3, { fps: .01 });
+    const meter = screen(g, .5, .11, 200, (x, w, h, t) => { x.fillStyle = '#0c1013'; x.fillRect(0, 0, w, h); for (let i = 0; i < 20; i++) { const a = Math.abs(Math.sin(t * 5 + i * .7) * Math.sin(t * 2.3 + i * .31)); x.fillStyle = i > 14 ? '#ff4a3a' : '#7fe0a0'; x.fillRect(6 + i * 9.6, h - 6 - a * (h - 12), 6, a * (h - 12)); } }, rx + .4, .28, rz + .255, { fps: 16 });
+    const reel = x => part(g, q => { q.cyl(.31, .31, .012, '#3c2a22', 0, 0, 0, { rx: Math.PI / 2, seg: 40, m: 'gloss' }); q.tor(.335, .018, '#e8ecef', 0, 0, .03, { m: 'metal' }); q.cyl(.09, .09, .05, '#e8ecef', 0, -.005, .02, { rx: Math.PI / 2, m: 'metal' }); for (let i = 0; i < 3; i++) { const a = i / 3 * TAU; q.box(.07, .26, .014, '#e8ecef', Math.sin(a) * .2, Math.cos(a) * .2, .035, { rz: -a, r: 0, m: 'metal' }); } }, x, .76, rz + .245);
+    const R1 = reel(rx - .37), R2 = reel(rx + .37);
+    const bulb = part(g, q => q.sph(.075, '#ffd79a', 0, 0, 0, { seg: 14, m: 'glow' }), .78, 1.42, .02);
+    // it is far too tall, and it holds its head the way you do when you listen
+    const it = part(g, q => { const c = '#b9aea6', d = '#8c8079'; for (const s of [-1, 1]) { q.box(.075, .62, .08, d, s * .075, .32, 0, { r: .03, rz: s * .03 }); q.box(.05, .5, .055, c, s * .215, .93, .02, { r: .02, rz: s * .13 }); q.box(.042, .52, .045, c, s * .25, .47, .07, { r: .02, rx: -.12 }); for (let i = 0; i < 3; i++) q.box(.012, .14, .012, d, s * .25 + (i - 1) * .02, .16, .1, { r: 0, rx: -.1 }); } q.box(.27, .56, .15, c, 0, .92, 0, { r: .07 }); for (let i = 0; i < 4; i++) q.box(.2 - i * .015, .013, .02, d, 0, 1.08 - i * .075, .072, { r: 0 }); q.box(.07, .14, .07, c, 0, 1.24, .02, { r: .02 }); });
+    const head = part(it, q => { q.sph(.125, '#c3b8b0', 0, .1, 0, { sy: 1.32, sz: .95, seg: 18 }); q.box(.075, .17, .03, '#1a0f0e', 0, .0, .108, { r: .012, rx: .12 }); for (const s of [-1, 1]) q.sph(.036, '#191414', s * .05, .135, .098, { seg: 10 }); }, 0, 1.3, .03);
+    const eyes = part(head, q => { for (const s of [-1, 1]) q.sph(.017, '#ffffff', s * .05, .135, .13, { seg: 8, m: 'glow' }); });
+    const snow = motes(g, 90, '#ffffff', 2.4, [4, 2.6, 4], [.06, -.3, .03], { add: false, op: .85 });
+    const spot = [[1.6, .2, -1.2], [1.42, .92, -.5], [1.2, 1.55, .1]];
+    return { g, sky: ['#03060d', '#14233b', '#4a607e'], ink: 'light', acc: '#ff8f7f', key: ['#b9cdf0', .72], lamp: ['#ffc67a', 1.7, [.78, 1.42, .3]], stars: .7,
+      tick(t, dt, f, d) { R1.rotation.z = -t * 1.3; R2.rotation.z = -t * 1.55; if (f > .25) meter.tick(t); snow.tick(t, d);
+        // whenever the lamp fails it is somewhere else
+        const u = t % 5.4, n = Math.floor(t / 5.4) % 3, off = u < .16 || u > .3 && u < .42 || u > 5.1 && Math.sin(u * 90) > 0; bulb.visible = !off; this.lamp[1] = off ? .12 : 1.7;
+        const p = spot[u < .16 ? (n + 2) % 3 : n]; it.position.set(p[0], 0, p[1]); it.rotation.y = p[2]; head.rotation.z = Math.sin(t * .7) * .1 + .24; head.rotation.y = Math.sin(t * .43) * .2; it.scale.setScalar(1 + Math.sin(t * 1.4) * .006); eyes.visible = u > .3; } };
+  },
+
   // the coast town: sea, beach, greenhouses, orange trees and a car on the coast road
   'Gazipaşa Simülatörü'({ kit, part, fx, motes }) {
     const g = new T.Group(), k = kit(), r = rng(907);
@@ -1882,9 +1999,14 @@ Object.assign(WORLDS, {
    STAGE: one scene behind the whole page. The worlds stand on a ring; the
    camera moves between views and the sky takes on the colours of the world in front.
    ====================================================== */
-const SKY = { // the page's own sky, used outside the worlds
-  night: { sky: ['#050d22', '#1c4f7e', '#2f9aa8'], stars: 1, clouds: .25, ink: 'light', key: ['#cfe3ff', .95], name: ['#fffdf5', '#c4eef0', '#5cc6d2'] },
-  day: { sky: ['#3d97d6', '#fbeccf', '#fff8e6'], stars: 0, clouds: 1, ink: 'dark', key: ['#fff3dc', 1.3], name: ['#0b2337', '#103f63', '#17648f'] },
+// the page's own sky, used outside the worlds: every colour theme has a night and a day
+const sky_ = (sky, name, stars, clouds, ink, key) => ({ sky, name, stars, clouds, ink, key });
+const SKIES = {
+  okyanus: { night: sky_(['#050d22', '#1c4f7e', '#2f9aa8'], ['#fffdf5', '#c4eef0', '#5cc6d2'], 1, .25, 'light', ['#cfe3ff', .95]), day: sky_(['#3d97d6', '#fbeccf', '#fff8e6'], ['#0b2337', '#103f63', '#17648f'], 0, 1, 'dark', ['#fff3dc', 1.3]) },
+  gunbatimi: { night: sky_(['#170a22', '#6d2844', '#e07a45'], ['#fffaf0', '#ffdcb8', '#ff9d6b'], .8, .5, 'light', ['#ffdcc2', 1]), day: sky_(['#ef8f62', '#ffe0b4', '#fff2da'], ['#3a1626', '#6b2738', '#9c3b34'], 0, .9, 'dark', ['#ffe6c4', 1.3]) },
+  orman: { night: sky_(['#04130f', '#17503f', '#6da562'], ['#fdfff2', '#d6efc4', '#86cf80'], .9, .3, 'light', ['#dcf2dd', .95]), day: sky_(['#74b892', '#eff1d2', '#fcfae6'], ['#0c2a1f', '#1a4a35', '#2f6d3c'], 0, 1, 'dark', ['#fff6da', 1.3]) },
+  kiraz: { night: sky_(['#1a0a18', '#5e2747', '#d77f94'], ['#fff9f8', '#ffd3dc', '#f796ad'], .8, .35, 'light', ['#ffe0ea', .95]), day: sky_(['#ee9fb4', '#fdeae6', '#fff7f1'], ['#3a1329', '#6f2347', '#a33b5e'], 0, 1, 'dark', ['#fff0ea', 1.3]) },
+  grafit: { night: sky_(['#08090b', '#2b3037', '#69717b'], ['#ffffff', '#d8dde3', '#98a2ad'], .7, .2, 'light', ['#eaf0f8', .95]), day: sky_(['#b4bcc4', '#efefeb', '#ffffff'], ['#14181c', '#343b43', '#58626c'], 0, .8, 'dark', ['#ffffff', 1.25]) },
 };
 function createStage(canvas, projects, log, prefs) {
   const mobile = matchMedia('(pointer: coarse)').matches || innerWidth < 760;
@@ -1929,12 +2051,28 @@ function createStage(canvas, projects, log, prefs) {
   const place = (w, i) => { const a = i / N * TAU, h = new T.Group(); h.position.set(Math.sin(a) * RAD, 0, Math.cos(a) * RAD); h.rotation.y = a; w.spin = new T.Group(); w.spin.add(w.g); h.add(w.spin); w.h = h; w.yaw = 0; w.vyaw = 0; w.i = i; ring.add(h); W[i] = w; h.traverse(o => { if (o.isPoints || (o.material && o.material.isShaderMaterial)) o.castShadow = false; }); };
   const build = i => place(i < projects.length ? (WORLDS[projects[i].title] || emptyWorld)(K) : emptyWorld(K), i);
 
+  // ---- weather, chosen in the settings: one cloud of points around the camera, moved on the graphics card
+  const airU = { t: { value: 0 }, k: { value: 0 }, op: { value: 0 }, dpr: { value: 1 }, c: { value: new T.Color('#ffffff') }, sh: { value: new T.Vector2() } };
+  const airM = (() => {
+    const n = mobile ? 420 : 900, P = new Float32Array(n * 3), S = new Float32Array(n), r = rng(48), g = new T.BufferGeometry(); for (let i = 0; i < n; i++) { P[i * 3] = r(); P[i * 3 + 1] = r(); P[i * 3 + 2] = r(); S[i] = r(); }
+    g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('s', new T.BufferAttribute(S, 1));
+    const m = new T.Points(g, new T.ShaderMaterial({ uniforms: airU, transparent: true, depthWrite: false,
+      vertexShader: `attribute float s;uniform float t,k,dpr;uniform vec2 sh;varying float a,z;void main(){vec3 p=position;float f=k<1.5?.05+s*.05:k<2.5?.9+s*.4:.008;
+        p.y=fract(p.y-t*f);p.x=fract(p.x+sh.x+(k<1.5?sin(t*.5+s*40.)*.012+t*.008:k<2.5?0.:sin(t*.23+s*50.)*.05));p.z=fract(p.z+sh.y+(k>2.5?cos(t*.19+s*70.)*.05:0.));
+        z=4.+p.z*30.;gl_Position=vec4((p.x-.5+(k>1.5&&k<2.5?(p.y-.5)*.03:0.))*2.3*z,(p.y-.5)*2.3*z,projectionMatrix[2][2]*-z+projectionMatrix[3][2],z);
+        a=smoothstep(4.,7.,z)*(k>2.5?pow(.5+.5*sin(t*(1.+s*1.6)+s*60.),2.)*step(s,.16):.85);gl_PointSize=(k<1.5?1.1+s*1.5:k<2.5?5.:3.)*dpr*(k<2.5?26.:20.)/z+(k>2.5?2.*dpr:0.);}`,
+      fragmentShader: `uniform vec3 c;uniform float op,k;varying float a,z;void main(){vec2 q=gl_PointCoord-.5;float m=k>1.5&&k<2.5?smoothstep(.055,.0,abs(q.x))*smoothstep(.5,.1,abs(q.y))*.5:smoothstep(.5,.12,length(q));if(m<.01)discard;gl_FragColor=vec4(c,m*a*op);}` }));
+    m.frustumCulled = false; m.renderOrder = 30; m.visible = false; scene.add(m); return m;
+  })();
+  const AIR = { kar: [1, '#ffffff', '#8fa9bf'], yagmur: [2, '#d5ecff', '#3f6d91'], ates: [3, '#ffd873', '#c96a12'] };
+
   // ---- the name, standing in the middle of the ring
-  const nameU = { map: { value: null }, a: { value: new T.Color() }, b: { value: new T.Color() }, c: { value: new T.Color() }, t: { value: 0 }, op: { value: 1 }, inn: { value: 0 }, bend: { value: new T.Vector2(6, 0) } };
+
+  const nameU = { map: { value: null }, a: { value: new T.Color() }, b: { value: new T.Color() }, c: { value: new T.Color() }, t: { value: 0 }, op: { value: 1 }, inn: { value: 0 }, bend: { value: new T.Vector2(6, 0) }, lt: { value: Array.from({ length: 10 }, () => new T.Vector4(2, 2, 0, 0)) } };
   const nameM = new T.Mesh(new T.PlaneGeometry(1, 1, 40, 1), new T.ShaderMaterial({ uniforms: nameU, transparent: true, depthWrite: true,
     // the word is bent around the ring: its two ends lie further back and a little lower, so the miniatures at the sides stand in front of them
     vertexShader: 'uniform vec2 bend;varying vec2 v;varying float e;void main(){v=uv;float q=position.x*2.;q*=q;q=q*q*.6+q*.4;e=q;gl_Position=projectionMatrix*modelViewMatrix*vec4(position.x,position.y-q*bend.y,position.z-q*bend.x,1.);}',
-    fragmentShader: `uniform sampler2D map;uniform vec3 a,b,c;uniform float t,op,inn;varying vec2 v;varying float e;void main(){float m=texture2D(map,v).a;float g=v.x*.85+(1.-v.y)*.35+sin(v.x*5.+t*.5)*.07+sin(v.y*3.-t*.4)*.06;vec3 k=mix(a,b,smoothstep(.2,.62,g));k=mix(k,c,smoothstep(.6,1.02,g));float sw=v.x+(1.-v.y)*.12-fract(t*.07)*2.2+.5;k=mix(k,vec3(1.),exp(-sw*sw*90.)*.4);float w=smoothstep(0.,.25,inn*1.3-v.x*.9-.05);gl_FragColor=vec4(k,m*op*w);if(gl_FragColor.a<.05)discard;}` }));
+    fragmentShader: `uniform sampler2D map;uniform vec3 a,b,c;uniform float t,op,inn;uniform vec4 lt[10];varying vec2 v;varying float e;void main(){float m,gl=0.;if(inn>=1.)m=texture2D(map,v).a;else{m=0.;for(int i=0;i<10;i++){vec4 q=lt[i];if(v.x>=q.x&&v.x<q.y&&v.y>=q.z&&v.y<q.w){float p=clamp((inn*1.75-float(i)*.082)/.93,0.,1.),c=p-1.,b=1.+2.2*c*c*c+1.2*c*c,s=v.y+(1.-b)*(q.w-q.z);if(p>0.&&s>=q.z&&s<q.w)m=texture2D(map,vec2(v.x,s)).a;gl=(1.-p)*(1.-p);}}}float g=v.x*.85+(1.-v.y)*.35+sin(v.x*5.+t*.5)*.07+sin(v.y*3.-t*.4)*.06;vec3 k=mix(a,b,smoothstep(.2,.62,g));k=mix(k,c,smoothstep(.6,1.02,g));float sw=v.x+(1.-v.y)*.12-fract(t*.07)*2.2+.5;k=mix(k,vec3(1.),exp(-sw*sw*90.)*.4);k=mix(k,vec3(1.),gl*.7);gl_FragColor=vec4(k,m*op);if(gl_FragColor.a<.05)discard;}` }));
   nameM.renderOrder = 1; scene.add(nameM);
   const NM = { y: 3.9, z: 7.2, d: .45, w: 46.7, y2: 7.1, z2: 5.6, d2: .33, w2: 1.16 };
   function drawName() {
@@ -1943,16 +2081,16 @@ function createStage(canvas, projects, log, prefs) {
     x.font = font(400); if ('fontStretch' in x) x.fontStretch = 'expanded'; const wd = lines.map(l => x.measureText(l).width / 400), s = c.width * .97 / Math.max(...wd);
     // both lines are set to the same width
     const sz = lines.map((l, i) => two ? c.width * .97 / wd[i] : s), asc = .93, H = sz.reduce((q, v) => q + v * asc, 0) + sz[0] * .3; c.height = Math.ceil(H);
-    x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillStyle = '#fff'; let y = sz[0] * .06;
-    lines.forEach((l, i) => { x.font = font(sz[i]); if ('fontStretch' in x) x.fontStretch = 'expanded'; y += sz[i] * asc; x.fillText(l, c.width / 2, y); });
-    const tex = new T.CanvasTexture(c); if (nameU.map.value) nameU.map.value.dispose(); nameU.map.value = tex; nameM.userData.r = c.height / c.width;
+    x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillStyle = '#fff'; let y = sz[0] * .06, ln = 0; const lts = nameU.lt.value; lts.forEach(g => g.set(2, 2, 0, 0));
+    lines.forEach((l, i) => { x.font = font(sz[i]); if ('fontStretch' in x) x.fontStretch = 'expanded'; y += sz[i] * asc; x.fillText(l, c.width / 2, y); const L = [...l], x0 = c.width / 2 - x.measureText(l).width / 2, top = i ? y - sz[i] * .78 : 0, bot = two && !i ? y + sz[1] * (asc - .78) : c.height; L.forEach((ch, k) => { if (ch === ' ') return; const at = n => (x0 + x.measureText(L.slice(0, n).join('')).width) / c.width, g = lts[ln++]; g.set(k ? at(k) : 0, k === L.length - 1 ? 1 : at(k + 1), Math.max(0, 1 - bot / c.height), Math.min(1, 1 - top / c.height)); }); });
+    const tex = new T.CanvasTexture(c); if (nameU.map.value) nameU.map.value.dispose(); nameU.map.value = tex; nameM.userData.r = c.height / c.width; fits.clear();
   }
 
   // ---- the log as a city: one plot per day, one storey per release
   const city = new T.Group(); city.position.set(0, -80, 0); scene.add(city);
-  const days = log.days, cell = .86, floors = [], tiles = [];
-  { const k = K.kit(0); k.plate(10.6 * cell + .5, 7 * cell + .9, .3, .35, '#f4efe4', -.04); k.plate(10.6 * cell + .1, 7 * cell + .5, .22, .3, '#c9bfae', -.32); k.build(city); }
-  days.forEach((d, i) => { const c = Math.floor((i + 2) / 7), r = (i + 2) % 7; d.x = (c - 4.5) * cell; d.z = (r - 3) * cell + .12; tiles.push(d); let f = 0; d.blocks.forEach(b => { floors.push({ d: i, f: f++, c: b.c, p: b.p }); }); });
+  const days = log.days, cell = .86, COLS = Math.floor((log.days.length + 1) / 7) + 1, CW = COLS * cell / 2 + .3, floors = [], tiles = [];
+  { const k = K.kit(0); k.plate(COLS * cell + .5, 7 * cell + .9, .3, .35, '#f4efe4', -.04); k.plate(COLS * cell + .1, 7 * cell + .5, .22, .3, '#c9bfae', -.32); k.build(city); }
+  days.forEach((d, i) => { const c = Math.floor((i + 2) / 7), r = (i + 2) % 7; d.x = (c - (COLS - 1) / 2) * cell; d.z = (r - 3) * cell + .12; tiles.push(d); let f = 0; d.blocks.forEach(b => { floors.push({ d: i, f: f++, c: b.c, p: b.p }); }); });
   const FH = .4, tm = new T.InstancedMesh(new T.BoxGeometry(cell * .86, .06, cell * .86), new T.MeshStandardMaterial({ roughness: .9 }), tiles.length), O = new T.Object3D(), C = new T.Color();
   tiles.forEach((d, i) => { O.position.set(d.x, -.01, d.z); O.updateMatrix(); tm.setMatrixAt(i, O.matrix); tm.setColorAt(i, C.set(d.blocks.length ? '#e2d9c8' : '#d5cbb9').convertSRGBToLinear()); }); tm.receiveShadow = true; city.add(tm);
   let bg; { const k = K.kit(0); k.box(cell * .7, FH * .93, cell * .7, '#ffffff', 0, 0, 0, { r: .035 }); bg = k.build().children[0].geometry; bg.deleteAttribute('color'); }
@@ -1992,7 +2130,7 @@ function createStage(canvas, projects, log, prefs) {
   const LINE = ['hero', 'worlds', 'about', 'log', 'journey', 'contact'], camC = new T.PerspectiveCamera(30, 1, .5, 400);
   // while the log is on screen the ring waits out of sight below: at first where the text section left it, later where the journey picks it up
   const viewAt = (n, k) => n !== 'log' ? views[n]() : k === 2 ? views.about() : Object.assign(views.journey(), { oy: -1.15 });
-  const st = { s: 0, city: -1.3, jy: 0, v: 0, p: 0, grow: 0, day: 0, dayT: 0, t: 0, spin: 0, par: [0, 0], parT: [0, 0], intro: 0 };
+  const st = { s: 0, city: -1.3, jy: 0, v: 0, p: 0, grow: 0, day: 0, dayT: 0, t: 0, spin: 0, par: [0, 0], parT: [0, 0], intro: 0, pal: prefs.pal, air: prefs.air };
   // Phones: the page measures the empty strip each section leaves for the picture (st.box, in pixels from the top)
   // and the camera steps back until the subject fits inside it, so text and models never share a place.
   const T15 = Math.tan(Math.PI / 12), fits = new Map();
@@ -2011,24 +2149,30 @@ function createStage(canvas, projects, log, prefs) {
   const tall = projects.map(p => ({ weirdmageddon: 5.6, "kullerin-saltanati": 4.6, "mih-converter": 4 })[p.id]); // miniatures with something high above them
   const fitWorld = (n, [t, b], h) => fit(n, v3(0, 3.6, 17.4), v3(0, 1.4, RAD), discs(RAD, [[-.55, 3.25], [h, 1.3]]), t, b, vw * .96);
   const mixFit = (a, b, m) => m < .001 ? a : { p: a.p.clone().lerp(b.p, m), l: a.l, ox: a.ox + (b.ox - a.ox) * m, oy: a.oy + (b.oy - a.oy) * m };
-  const nameH = (t, b) => { const k = Math.min(.86, (b - t) * .55 / (vw * nameM.userData.r)); return [k * vw, k * vw * nameM.userData.r]; };
+  const nameH = (t, b) => { const k = Math.min(wide ? .82 : .86, (b - t) * (wide ? .36 : .55) / (vw * nameM.userData.r)); return [k * vw, k * vw * nameM.userData.r]; };
   const narrow = {
-    hero() { const [t, b] = st.box.hero, h = nameH(t, b)[1]; return Object.assign({ f: 30, sh: 23.3 }, fit('h', v3(0, 11, 66), v3(0, 1.3, 0), [v3(0, -1, RAD + 2.6), v3(0, 3.6, -RAD), v3(0, 3.2, RAD)], t + h * .97, b, 1e6)); },
+    hero() { const [t, b] = st.box.hero, h = nameH(t, b)[1]; return Object.assign({ f: 30, sh: 23.3 }, fit('h', wide ? v3(0, 9.4, 52) : v3(0, 11, 66), v3(0, 1.3, 0), [v3(0, -1, RAD + 2.6), v3(0, 3.6, -RAD), v3(0, 3.2, RAD), ...(wide ? [v3(-RAD - 2.6, 1, 0), v3(RAD + 2.6, 1, 0)] : [])], t + h * (wide ? 1.02 : .97), b, wide ? vw * .97 : 1e6)); },
     worlds() { const B = st.box.worlds, p = clamp(st.p, 0, B.length - 1), i = Math.floor(p), j = Math.min(B.length - 1, i + 1); return Object.assign({ f: 30, sh: 3.7 }, mixFit(fitWorld('w' + i, B[i], tall[i] || 3.3), fitWorld('w' + j, B[j], tall[j] || 3.3), p - i)); },
-    log() { const g = v3(0, -80, 0), P = []; [-4.9, 4.9].forEach(x => [-3.4, 3.4].forEach(z => { P.push(v3(x, -80.3, z), v3(x * .8, -77.6, z * .8)); })); return Object.assign({ f: 30, sh: 7 }, fit('l', v3(15.5, 17.1, 24.8), g, P, ...st.box.log, vw * .97)); },
+    log() { const g = v3(0, -80, 0), P = []; [-CW, CW].forEach(x => [-3.4, 3.4].forEach(z => { P.push(v3(x, -80.3, z), v3(x * .8, -77.6, z * .8)); })); return Object.assign({ f: 30, sh: 7 }, fit('l', v3(15.5, 17.1, 24.8), g, P, ...st.box.log, vw * .97)); },
     journey() { const o = fit('j', v3(0, 15, 82), v3(0, 0, 0), [v3(0, -1, RAD + 2.6), v3(0, 4, -RAD)], ...st.box.journey, 1e6); return { f: 30, sh: 23.3, p: o.p, l: o.l, ox: 0, oy: o.oy + st.jy }; },
     contact() { const o = fitWorld('c', st.box.contact, 4.7); return { f: 30, sh: 3.7, p: o.p, l: o.l, ox: o.ox, oy: o.oy + (st.cy || 0) }; },
   };
-  Object.keys(narrow).forEach(k => { const w = views[k]; views[k] = () => st.box && !wide ? narrow[k]() : w(); });
+  Object.keys(narrow).forEach(k => { const w = views[k]; views[k] = () => k === 'hero' && st.box ? narrow.hero() : st.box && !st.box.only && !wide ? narrow[k]() : w(); });
   // phones held sideways: step back a little; the ring stays away from the chapters
-  { const low = () => wide && vh <= 520, h = views.hero, g = views.log, j = views.journey, back = (o, k) => { o.p.sub(o.l).multiplyScalar(k).add(o.l); return o; };
-    views.hero = () => low() ? Object.assign(back(h(), 1.22), { oy: .1 }) : h(); views.log = () => low() ? Object.assign(back(g(), 1.3), { oy: -.05, ox: .03 }) : g(); views.journey = () => { const o = j(); if (low()) o.oy -= .8; return o; }; }
+  { const low = () => wide && vh <= 520, g = views.log, j = views.journey, back = (o, k) => { o.p.sub(o.l).multiplyScalar(k).add(o.l); return o; };
+    views.log = () => low() ? Object.assign(back(g(), 1.3), { oy: -.05, ox: .03 }) : g(); views.journey = () => { const o = j(); if (low()) o.oy -= .8; return o; }; }
   // the name stands on top of its strip, whatever the distance of the camera is
   function nameFit() { const o = narrow.hero(), [t, b] = st.box.hero, [w, h] = nameH(t, b), s = vh / 2 - o.oy * vh - (t + h * .5), sn = -o.f.y, cs = Math.sqrt(1 - sn * sn), dy = s * o.d / (o.F * cs + s * sn); return [w * (o.d - dy * sn) / o.F, o.l.y + dy]; }
   const cA = new T.Color(), cB = new T.Color(), mixC = (o, a, b, m) => o.copy(cA.set(a)).lerp(cB.set(b), m);
   let skyNow = null, inkNow = '';
   const base = { sky: [new T.Color(), new T.Color(), new T.Color()], key: [new T.Color(), 1], name: [new T.Color(), new T.Color(), new T.Color()], stars: 0, clouds: 0, ink: 'light' };
-  function blendBase() { const d = smooth(st.day), a = SKY.night, b = SKY.day; for (let i = 0; i < 3; i++) { mixC(base.sky[i], a.sky[i], b.sky[i], d); mixC(base.name[i], a.name[i], b.name[i], d); } mixC(base.key[0], a.key[0], b.key[0], d); base.key[1] = a.key[1] + (b.key[1] - a.key[1]) * d; base.stars = a.stars * (1 - d); base.clouds = a.clouds + (b.clouds - a.clouds) * d; base.ink = d > .5 ? 'dark' : 'light'; }
+  let palNow = null, palK = 1, palOld = null;
+  function blendBase(dt) { const d = smooth(st.day), S = SKIES[st.pal] || SKIES.okyanus, a = S.night, b = S.day; if (palNow !== st.pal) { if (palNow) { palK = 0; palOld = { sky: base.sky.map(c => c.clone()), name: base.name.map(c => c.clone()), key: base.key[0].clone() }; } palNow = st.pal; }
+    for (let i = 0; i < 3; i++) { mixC(base.sky[i], a.sky[i], b.sky[i], d); mixC(base.name[i], a.name[i], b.name[i], d); } mixC(base.key[0], a.key[0], b.key[0], d);
+    // a new theme flows in over the old one
+    if (palK < 1) { palK = Math.min(1, palK + dt / 1.1); const e = 1 - smooth(palK); for (let i = 0; i < 3; i++) { base.sky[i].lerp(palOld.sky[i], e); base.name[i].lerp(palOld.name[i], e); } base.key[0].lerp(palOld.key, e); }
+    base.key[1] = a.key[1] + (b.key[1] - a.key[1]) * d; base.stars = a.stars * (1 - d); base.clouds = a.clouds + (b.clouds - a.clouds) * d; base.ink = d > .5 ? 'dark' : 'light'; }
+
   const pal = i => { const b = base; if (i < 0 || i >= projects.length) return b; const w = W[i]; return { sky: w.sky, stars: w.stars || 0, clouds: w.clouds || 0, ink: w.ink, key: w.key }; };
   const cur = { sky: [new T.Color(), new T.Color(), new T.Color()], stars: 0, clouds: 0, key: new T.Color(), ki: 1 };
   const look = v3(0, 0, 0), foc = v3(0, 0, 0), tmp = v3(0, 0, 0);
@@ -2063,14 +2207,14 @@ function createStage(canvas, projects, log, prefs) {
 
   function frame(dt, dtAnim) {
 
-    st.t += dtAnim; st.day = damp(st.day, st.dayT, 3.2, dt); if (Math.abs(st.day - st.dayT) < .002) st.day = st.dayT; blendBase(); const t = st.t, sk = Math.min(4, Math.floor(st.s)), from = LINE[sk], to = LINE[sk + 1], m = smooth(st.s - sk), A = viewAt(from, sk), B = viewAt(to, sk);
+    st.t += dtAnim; st.day = damp(st.day, st.dayT, 3.2, dt); if (Math.abs(st.day - st.dayT) < .002) st.day = st.dayT; blendBase(dt); const t = st.t, sk = Math.min(4, Math.floor(st.s)), from = LINE[sk], to = LINE[sk + 1], m = smooth(st.s - sk), A = viewAt(from, sk), B = viewAt(to, sk);
     const wgt = n => (from === n ? 1 - m : 0) + (to === n ? m : 0); let inWorlds = wgt('worlds'), onC = wgt('contact'), hero = wgt('hero');
     const free = 1 - inWorlds - onC, fl = fly && fly.u < 1;
     // ring rotation: turns by itself while no world is in front
     st.spin += dtAnim * .055 * clamp(free); if (st.spin > Math.PI) st.spin -= TAU;
     const slot = st.p + (projects.length - st.p) * onC, turn = -slot / N * TAU;
     // the opening: the ring stands exactly where the loading marks were and starts to turn from there
-    ring.rotation.y = turn + (st.spin + smooth(clamp(st.intro * 1.15 - .15)) * .62) * free;
+    ring.rotation.y = turn + (st.spin + smooth(clamp(st.intro * 1.15 - .15)) * .9) * free;
     
 
 
@@ -2079,7 +2223,8 @@ function createStage(canvas, projects, log, prefs) {
     if (sk === 0) cam.position.y += Math.sin(m * Math.PI) * 1.5;
     // running past several projects at once: step back so the ring is seen turning instead of rushing by
     { const r = smooth(clamp((Math.abs(st.v) - 2.2) / 7)) * inWorlds; cam.position.y += 3.5 * r; cam.position.z += 11 * r; }
-    if (st.intro < 1) { const q = st.intro, e = Math.sin(Math.PI * Math.min(1, q * 1.02)) * (1 - q); cam.position.y += e * 5; cam.position.z -= e * 5; }
+    // the opening dives down between the miniatures and is lifted out again while the name rises
+    if (st.intro < 1) { const q = clamp((st.intro - .1) / .78), e = Math.pow(Math.sin(Math.PI * Math.pow(q, .8)), 2), s = Math.sin(TAU * Math.pow(q, .8)); cam.position.lerp(tmp.set(0, 3.4, RAD + 21), e * .5); cam.position.x += s * 7; look.y += e * 1.1; }
     for (let i = 0; i < 2; i++) st.par[i] = damp(st.par[i], st.parT[i], 4, dt);
     const pk = (cam.position.distanceTo(look)) * .035; cam.position.x += st.par[0] * pk; cam.position.y += st.par[1] * -pk * .6;
     
@@ -2109,7 +2254,7 @@ function createStage(canvas, projects, log, prefs) {
     Object.assign(pose, { s: st.s, hid: st.s > 1.998 && st.s < 3.002 && !fl, slot: sf, sh: ext, ox, oy, w: inWorlds, c: onC, h: hero, r: ring.rotation.y }); pose.p.copy(cam.position); pose.l.copy(look); track(dt);
     { let dy = (turn - yawS) % TAU; if (dy > Math.PI) dy -= TAU; if (dy < -Math.PI) dy += TAU; yawS += dy * (fl ? 1 - Math.exp(-3 * dt) : 1); }
     // sky and light follow the world in front
-    const i0 = Math.floor(st.p), fr = st.p - i0, i1 = Math.min(projects.length - 1, i0 + 1), u = smooth((fr - .25) / .5), P0 = pal(i0), P1 = pal(i1), Bs = base, w = smooth((skyW - .25) / .6);
+    const i0 = Math.floor(st.p), fr = st.p - i0, i1 = Math.min(projects.length - 1, i0 + 1), u = smooth((fr - .25) / .5), P0 = pal(i0), P1 = pal(i1), Bs = base, w = smooth((skyW - .25) / .6), w0 = w;
     for (let i = 0; i < 3; i++) { mixC(cur.sky[i], P0.sky[i], P1.sky[i], u); cur.sky[i].lerp(cB.set(Bs.sky[i]), 1 - w); }
     cur.stars = (P0.stars || 0) * (1 - u) + (P1.stars || 0) * u; cur.stars = cur.stars * w + Bs.stars * (1 - w); cur.clouds = ((P0.clouds || 0) * (1 - u) + (P1.clouds || 0) * u) * w + Bs.clouds * (1 - w);
     cur.key.copy(cA.set(P0.key[0])).lerp(cB.set(P1.key[0]), u).lerp(cB.set(Bs.key[0]), 1 - w); cur.ki = (P0.key[1] * (1 - u) + P1.key[1] * u) * w + Bs.key[1] * (1 - w);
@@ -2127,13 +2272,16 @@ function createStage(canvas, projects, log, prefs) {
       // miniatures at the back of the ring do not need to cast shadows
       const cast = Math.cos(o.i / N * TAU + ring.rotation.y) > -.1; if (o.cast !== cast) { if (!o.casters) { o.casters = []; o.h.traverse(x => { if (x.castShadow) o.casters.push(x); }); } o.cast = cast; o.casters.forEach(x => { x.castShadow = cast; }); }
       if (!o.drag) { o.yaw += o.vyaw * dt; o.vyaw *= Math.exp(-2.6 * dt); if (f < .4) o.yaw = damp(o.yaw, 0, 3, dt); }
-      o.spin.rotation.y = -.5 + o.yaw + Math.sin(t * .22 + o.i) * .13; const s = near1 > .001 ? 1 - (1 - f) * .12 * near1 : 1; const sk = near1 * (wide ? 10 : 13) * smooth((-ds - .12) / .8); o.sc = damp(o.sc === undefined ? s : o.sc, s, 9, dt); o.sk = damp(o.sk === undefined ? sk : o.sk, sk, 9, dt); o.spin.scale.setScalar(o.sc * o.vis); o.spin.position.y = Math.sin(t * .6 + o.i * 1.3) * .07 - o.sk; if (st.intro < 1) { const q = clamp(st.intro * 2.9 - .12 - Math.min(o.i, N - o.i) * .13), c = q - 1, b = 1 + 2.1 * c * c * c + 1.1 * c * c; o.spin.scale.multiplyScalar(q ? b : .0001); o.spin.position.y += (1 - q) * (1 - q) * 1.6; o.spin.rotation.y -= (1 - b) * 1.5; }
+      o.spin.rotation.y = -.5 + o.yaw + Math.sin(t * .22 + o.i) * .13; const s = near1 > .001 ? 1 - (1 - f) * .12 * near1 : 1; const sk = near1 * (wide ? 10 : 13) * smooth((-ds - .12) / .8); o.sc = damp(o.sc === undefined ? s : o.sc, s, 9, dt); o.sk = damp(o.sk === undefined ? sk : o.sk, sk, 9, dt); o.spin.scale.setScalar(o.sc * o.vis); o.spin.position.y = Math.sin(t * .6 + o.i * 1.3) * .07 - o.sk; if (st.intro < 1) { const q = clamp(st.intro * 4.2 - .1 - Math.min(o.i, N - o.i) * .13), c = q - 1, b = 1 + 2.1 * c * c * c + 1.1 * c * c; o.spin.scale.multiplyScalar(q ? b : .0001); o.spin.position.y += (1 - q) * (1 - q) * 3.2; o.spin.rotation.y -= (1 - b) * 2.6; }
       if (f > .02 || hero > .02 || near1 < .5) { if (o.tint) o.tint(st.day); K.live.k = f > .4 ? 1 : .12; o.tick(t, dtAnim, f, dpr); } }
     if (front && Math.max(inWorlds, onC) > .3) { const l = front.lamp, k = smooth(1 - Math.abs(front.i - sf) * 2.2) * Math.max(inWorlds, onC); front.spin.updateWorldMatrix(true, false); lamp.position.set(...l[2]).applyMatrix4(front.spin.matrixWorld); lamp.color.set(l[0]).convertSRGBToLinear(); lamp.intensity = l[1] * k * 1.6; } else lamp.intensity = 0;
 
     // name
-    nameM.visible = hero > .02; if (nameM.visible) { const nf = st.box && !wide ? nameFit() : null, nw = nf ? nf[0] : wide ? Math.min(NM.w, 28.5 * (vw / vh) * .96) : 27.8 * (vw / vh) * NM.w2; nameM.scale.set(nw, nw * nameM.userData.r, 1); nameM.position.set(0, nf ? nf[1] : wide ? NM.y : NM.y2, 0); nameU.bend.value.set(wide ? NM.z : NM.z2, (wide ? NM.d : NM.d2) / (nw * nameM.userData.r)); nameM.quaternion.copy(cam.quaternion); nameU.t.value = t; nameU.op.value = smooth(hero * 1.6 - .5); nameU.inn.value = smooth((st.intro - .35) / .65); const nc = Bs.name; nameU.a.value.set(nc[0]); nameU.b.value.set(nc[1]); nameU.c.value.set(nc[2]); }
+    nameM.visible = hero > .02; if (nameM.visible) { const nf = st.box ? nameFit() : null, nw = nf ? nf[0] : wide ? Math.min(NM.w, 28.5 * (vw / vh) * .96) : 27.8 * (vw / vh) * NM.w2; nameM.scale.set(nw, nw * nameM.userData.r, 1); nameM.position.set(0, nf ? nf[1] : wide ? NM.y : NM.y2, 0); nameU.bend.value.set(wide ? NM.z : NM.z2, (wide ? NM.d : NM.d2) / (nw * nameM.userData.r)); nameM.quaternion.copy(cam.quaternion); nameU.t.value = t; nameU.op.value = smooth(hero * 1.6 - .5); nameU.inn.value = smooth((st.intro - .52) / .46); const nc = Bs.name; nameU.a.value.set(nc[0]); nameU.b.value.set(nc[1]); nameU.c.value.set(nc[2]); }
 
+
+    // weather: the old one fades out before the next one starts
+    { const w = AIR[st.air], id = w ? w[0] : 0; if (airU.k.value !== id && airU.op.value < .02) airU.k.value = id; airU.op.value = damp(airU.op.value, id && airU.k.value === id ? 1 : 0, 3.5, dt); airM.visible = airU.op.value > .02 && airU.k.value > 0; if (airM.visible) { const c = Object.values(AIR)[airU.k.value - 1]; airU.c.value.set(c[1]).lerp(cA.set(c[2]), smooth(st.day) * (1 - w0)); airU.t.value = t; airU.dpr.value = dpr * vh / 900; airU.sh.value.set(yawS * .35, 0); } }
 
     // two layers, each seen by its own camera: the ring (with the sky) and, over it, the city
     const nameOn = nameM.visible; city.visible = false; sky.visible = true;
@@ -2141,10 +2289,10 @@ function createStage(canvas, projects, log, prefs) {
     if (cityOn) {
       growCity(st.grow); tintCity(); city.rotation.y = damp(city.rotation.y, st.par[0] * -.12, 5, dt);
       const L = views.log(); camC.position.copy(L.p); camC.position.x += st.par[0] * .6; camC.position.y -= st.par[1] * .4; camC.aspect = vw / vh; camC.lookAt(L.l); camC.setViewOffset(vw, vh, L.ox * vw, (L.oy + cityNow) * vh, vw, vh); camC.updateMatrixWorld();
-      city.visible = true; ring.visible = nameM.visible = false; const li = lamp.intensity; lamp.intensity = 0; scene.fog.near = 90; scene.fog.far = 220;
+      city.visible = true; const am = airM.visible; airM.visible = !ringOn && am; ring.visible = nameM.visible = false; const li = lamp.intensity; lamp.intensity = 0; scene.fog.near = 90; scene.fog.far = 220;
       foc.copy(L.l); foc.y -= .6; key.target.position.copy(foc); key.position.copy(foc).add(tmp.set(-.62, 1.15, .72).multiplyScalar(L.sh * 1.9 + 4)); sc.left = sc.bottom = -L.sh; sc.right = sc.top = L.sh; sc.far = L.sh * 5 + 14; sc.updateProjectionMatrix();
       const both = !sky.visible; R.autoClear = !both; if (both) R.clearDepth(); R.shadowMap.needsUpdate = true; R.render(scene, camC); R.autoClear = true;
-      ring.visible = ringOn; nameM.visible = nameOn; lamp.intensity = li;
+      ring.visible = ringOn; nameM.visible = nameOn; airM.visible = am; lamp.intensity = li;
     }
     res.ink = w > .5 ? (u > .5 ? P1.ink : P0.ink) : Bs.ink; if (fl && e < .5) res.ink = fly.a.ink; res.base = Bs.ink; res.sky = cur.sky; res.idx = Math.round(st.p); res.front = front;
     return res;
@@ -2159,7 +2307,8 @@ function createStage(canvas, projects, log, prefs) {
    ====================================================== */
 const root = document.documentElement;
 const store = { get(k, d) { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } }, set(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} } };
-const prefs = { quality: store.get('q', 'auto'), smooth: store.get('smooth', '1') === '1', gl: store.get('gl', '1') === '1' };
+const prefs = { quality: store.get('q', 'auto'), smooth: store.get('smooth', '1') === '1', gl: store.get('gl', '1') === '1', pal: store.get('renk', 'okyanus'), air: store.get('hava', 'yok'), text: store.get('yazi', 'n'), anim: store.get('anim', '1') === '1', intro: store.get('acilis', '1') === '1' };
+if (!SKIES[prefs.pal]) prefs.pal = 'okyanus'; root.dataset.pal = prefs.pal; reduce = sysReduce || !prefs.anim;
 const kindOf = p => p.mod ? 'mod' : p.app ? 'app' : 'web';
 const goWord = p => p.mod ? 'Kur' : p.app ? 'İndir' : p.cat === 'Web Deneyimi' ? 'Aç' : 'Oyna';
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
@@ -2167,7 +2316,7 @@ const X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 $$('.x,.lb .c').forEach(b => { b.innerHTML = X; });
 PROJECTS.forEach(p => { p.id = DETAILS[p.title].id; });
 /* ---- the release log, shared by the city and the project texts ---- */
-const LOGC = { 'Skin Stealer': '#4fae5b', 'JoJo': '#a259e6', 'Backrooms': '#dcb93e', 'Portal Silahı': '#7bdc3f', 'Küllerin Saltanatı': '#e0592a', 'Aero Drift': '#35a7f0', 'AeroSim': '#1fb79b', 'Aetheria': '#ff7ab8', 'ZENİT': '#3b57d9', 'Instalerry': '#f2446f', 'Klima Kontrol': '#74d4ef', 'gatitles': '#ff9d2e', 'Pardux': '#b4d92b', 'Emo': '#8b7bff', 'Superliminal': '#f08f73', 'Weirdmageddon': '#b3302c', 'Singularity': '#3a2f4a', 'Gazipaşa': '#f7b27a', 'Mih Converter': '#7a8794', 'Kişisel site': '#fbfaf5' };
+const LOGC = { 'Skin Stealer': '#4fae5b', 'JoJo': '#a259e6', 'Backrooms': '#dcb93e', 'Portal Silahı': '#7bdc3f', 'Küllerin Saltanatı': '#e0592a', 'Aero Drift': '#35a7f0', 'AeroSim': '#1fb79b', 'Aetheria': '#ff7ab8', 'ZENİT': '#3b57d9', 'Instalerry': '#f2446f', 'Klima Kontrol': '#74d4ef', 'gatitles': '#ff9d2e', 'Pardux': '#b4d92b', 'Emo': '#8b7bff', 'Superliminal': '#f08f73', 'Weirdmageddon': '#b3302c', 'Singularity': '#3a2f4a', 'Gazipaşa': '#f7b27a', 'Mih Converter': '#7a8794', 'The Stealer': '#8f1d24', 'Kişisel site': '#fbfaf5' };
 const DAYS = LOG.map(([d, items], i) => {
   const list = items.map(s => { const p = Object.keys(LOGC).find(k => s.startsWith(k)) || 'Kişisel site'; return { s: s.replace(" — ", " "), p, c: LOGC[p], n: s.split(',').length }; });
   const blocks = list.flatMap(o => Array.from({ length: o.n }, () => ({ c: o.c, p: o.p })));
@@ -2243,7 +2392,7 @@ function measure() {
   if (stage && (Math.abs(w - lastW) > 1 || Math.abs(h - lastH) > 120)) { lastW = w; lastH = h; stage.resize(w, h); }
   // the strip that stays empty above (or below) the text of each section, for the 3D picture
   if (stage) {
-    let box = null;
+    const hr = $('.hero-row'), hb = bar.offsetHeight; let box = { only: true, hero: innerHeight <= 520 ? [hb - 6, innerHeight - (mob ? $('.tabs').offsetHeight : 0) - 22] : [hb + 8, hr.offsetTop + 6] };
     if (mob && !(innerHeight <= 520 && innerWidth > innerHeight)) {
       const hd = bar.offsetHeight, up = (e, g = 14) => e.offsetTop - g, min = (t, b, m) => [t, Math.max(t + m, b)], q = $, lh = q('.log-head'), st = q('.strip');
       box = { hero: min(hd - 4, up(q('.hero-row')), 200), worlds: arts.map(a => min(hd, up(q('.w-txt', a), 10), 90)), log: min(lh.offsetTop + lh.offsetHeight + 6, up(q('.log-foot'), 10), 90), journey: min(st.offsetTop + st.offsetHeight + 10, q('.way').offsetHeight - q('.tabs').offsetHeight - 12, 120), contact: min(hd, up(q('.end-t'), 10), 90) };
@@ -2267,7 +2416,7 @@ function scene_(dt, now) {
   const y = trip ? trip.y : scrollY, vh = M.vh; let k = 0; now = now || !!trip; for (let i = 1; i < secs.length; i++) if (y + vh > M.tops[i]) k = i;
   const t = k ? k - 1 + clamp((y + vh - M.tops[k]) / Math.min(vh, M.hs[k])) : 0;
   if (now) { line.s = t; line.sv = 0; } else spring(line, 's', t, 7.5, dt);
-  if (stage) { const s = stage.st; s.s = line.s; s.p = pos.p; s.v = pos.pv || 0; s.city = clamp((y - M.tops[3]) / (lastH || vh), -1.3, 1.3); s.jy = clamp((y - M.tops[4]) / (lastH || vh), -1, s.box ? .6 : 0); if (s.box) s.cy = clamp((y - M.tops[5]) / (lastH || vh), -Math.max(0, vh - M.hs[5]) / (lastH || vh), 1); }
+  if (stage) { const s = stage.st; s.s = line.s; s.p = pos.p; s.v = pos.pv || 0; s.city = clamp((y - M.tops[3]) / (lastH || vh), -1.3, 1.3); const bx = s.box && !s.box.only; s.jy = clamp((y - M.tops[4]) / (lastH || vh), -1, bx ? .6 : 0); if (bx) s.cy = clamp((y - M.tops[5]) / (lastH || vh), -Math.max(0, vh - M.hs[5]) / (lastH || vh), 1); }
 }
 // which project is in front. On a wide screen the scroll only chooses the project; the way there is a spring of
 // its own, so a transition always runs to the end at the same calm pace and never stops halfway.
@@ -2293,6 +2442,7 @@ function sync(t, dt) {
 const navEl = $('.top nav'), pill = () => { const a = navNow ? $(`a[href="#${navNow}"]`, navEl) : null; navEl.classList.toggle('has', !!a); if (a) { navEl.style.setProperty('--x', a.offsetLeft + 'px'); navEl.style.setProperty('--w', a.offsetWidth + 'px'); } };
 $('.pv', pager).addEventListener('click', () => goWorld(Math.max(0, curW - 1))); $('.nx', pager).addEventListener('click', () => goWorld(Math.min(LASTP, curW + 1)));
 /* ---- main loop with automatic quality ---- */
+let introRate = 1, fpsN = 0, fpsT = 0;
 let rest = 0, last = 0, slow = 0, cnt = 0, acc = 0, metaT = 0;
 const themeMeta = $('meta[name="theme-color"]');
 function loop(now) {
@@ -2300,9 +2450,10 @@ function loop(now) {
   if (lenis) lenis.raf(now);
   const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now;
   if (!running || covered) return;
+  if (setP.classList.contains('open')) { fpsN++; if (now - fpsT > 700) { $('#fps').textContent = fpsT ? Math.round(fpsN * 1000 / (now - fpsT)) + ' kare/sn' : ''; fpsN = 0; fpsT = now; } } else fpsT = 0;
   sync(reduce ? 0 : now / 1000, dt);
   if (stage) {
-    if (stage.st.intro < 1) stage.st.intro = reduce ? 1 : Math.min(1, stage.st.intro + dt / 3);
+    if (stage.st.intro < 1) stage.st.intro = reduce ? 1 : Math.min(1, stage.st.intro + dt * introRate / 3.9);
     const r = stage.frame(dt, reduce ? 0 : dt);
     // every world carries its own text colour; only the header and the rail have to follow the sky
     if (r.ink !== ink) { ink = r.ink; bar.dataset.ink = rail.dataset.ink = pager.dataset.ink = ink; }
@@ -2428,7 +2579,7 @@ const decoded = src => { const m = new Image(); m.src = src; return m.decode().c
 /* index */
 
 $$('.js-idx').forEach(b => b.addEventListener('click', () => layers.length ? backThen(() => push($('#idx'))) : push($('#idx'))));
-const idxG = $('#idxG'); idxG.innerHTML = PROJECTS.map((p, i) => `<button type="button" style="--o:${Math.min(i, 14)}" data-open="${i}" data-kind="${kindOf(p)}"><div class="im" style="--c:${p.accent}"><img src="projeler/ss/w-${p.id}.jpg" alt="" loading="lazy" decoding="async" width="720" height="540"></div><b>${p.title}</b><span>${p.cat}</span></button>`).join('');
+const idxG = $('#idxG'); idxG.innerHTML = PROJECTS.map((p, i) => `<button type="button" style="--o:${Math.min(i, 14)}" data-open="${i}" data-kind="${p.game ? 'web' : kindOf(p)}"><div class="im" style="--c:${p.accent}"><img src="projeler/ss/w-${p.id}.jpg" alt="" loading="lazy" decoding="async" width="720" height="540"></div><b>${p.title}</b><span>${p.cat}</span></button>`).join('');
 const idxQ = $('#idxQ'), fold = s => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i'); let idxK = '';
 const hay = PROJECTS.map(p => fold([p.title, p.cat, p.plat, p.desc, ...p.feats, ...p.chips].join(' ')));
 function siftIdx() { const q = fold(idxQ.value.trim()).split(/\s+/); let n = 0; $$('button', idxG).forEach((x, i) => { const ok = (!idxK || x.dataset.kind === idxK) && q.every(w => hay[i].includes(w)); x.style.display = ok ? '' : 'none'; n += ok; }); $('#idx0').hidden = n > 0; }
@@ -2443,19 +2594,20 @@ const pj = $('#pj'), pjS = $('#pjS'), panels = $('#panels').content;
 const shotsHTML = d => d.shots ? `<div class="shots${d.fit ? ' fit' : ''}" data-n="${d.shots.length}" aria-label="Ekran görüntüleri">${d.shots.map((c, n) => `<button type="button" class="shot" data-n="${n}" aria-label="Büyüt: ${esc(c)}"><img src="projeler/ss/${d.id}-${n + 1}.jpg" alt="${esc(c)}" loading="lazy" decoding="async"><span>${c}</span></button>`).join('')}</div>` : '';
 let openI = -1;
 const specOf = p => { const r = relOf(p); return [['Tür', p.cat], ['Platform', p.plat], ['Güncel sürüm', p.ver], ['Teknoloji', p.chips.join(', ')], ...(r ? r.n > 1 ? [['İlk yayın', r.first], ['Son güncelleme', r.last], ['Yayınlanan sürüm', r.n]] : [['Yayın', r.first]] : [])]; };
+const keysHTML = d => `<div><h3>Kontroller</h3><dl class="keys">${d.keys.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>`;
 function sheetHTML(i) {
   const p = PROJECTS[i], d = DETAILS[p.title], web = kindOf(p) === 'web', sky = WORLDS_SKY(p.title), url = encodeURI(p.file), N = PROJECTS.length, a = PROJECTS[(i + N - 1) % N], b = PROJECTS[(i + 1) % N];
   let acts, lead, body = '', note;
   if (web) {
     acts = `<button type="button" class="btn solid" data-play="${i}">${goWord(p)}</button><a class="btn" href="https://github.com/emir-yalcin/emir-yalcin.github.io/releases/tag/${d.rel}" target="_blank" rel="noopener">İndir</a><a class="btn" href="${url}" target="_blank" rel="noopener">Yeni sekmede aç</a>`;
     lead = d.about.map(t => `<p>${t}</p>`).join(''); note = `${p.chips.join(', ')}. Tarayıcıda çalışır, kurulum gerekmez.${d.note ? ' ' + d.note : ''}`;
-    if (d.keys) body = `<div><h3>Kontroller</h3><dl class="keys">${d.keys.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>`;
+    if (d.keys) body = keysHTML(d);
   } else {
     const f = panels.getElementById(p.panel || (p.mod ? 'plInstall' : 'plApp')).cloneNode(true), q = s => f.querySelector(s);
     acts = q('.install-actions') ? q('.install-actions').innerHTML : q('.mp-head .btn').outerHTML + `<a class="btn" href="https://github.com/emir-yalcin/emir-yalcin.github.io/releases/tag/skin-stealer-${p.ver}" target="_blank" rel="noopener">Sürüm sayfası</a>`;
     acts = acts.replace(/ ↗|⬇ /g, '');
     lead = `<p>${(q(':scope > p') || q('.mp-head p')).innerHTML}</p>`; const n = q('.install-note'); note = n ? n.innerHTML : `Minecraft 1.20.1, Forge. ${p.chips[0]} ile yazıldı.`;
-    const feat = q('.mp-pane .mp-grid'); if (feat) body += `<div><h3>Özellikler</h3>${feat.outerHTML}</div>`;
+    const feat = q('.mp-pane .mp-grid'); if (d.keys) body += keysHTML(d); if (feat) body += `<div><h3>Özellikler</h3>${feat.outerHTML}</div>`;
     body += `<div><h3>Kurulum</h3>${q('.steps').outerHTML}${q('.cmds') ? q('.cmds').outerHTML : ''}</div>`;
   }
   acts += `<button type="button" class="btn" data-share="${i}">Paylaş</button>`;
@@ -2518,7 +2670,22 @@ const thumbs = () => $$('.seg').forEach(s => { const k = $$('button', s).findInd
 function toggleSet(v) { setP.classList.toggle('open', v); $$('.set-b').forEach(b => b.setAttribute('aria-expanded', setP.classList.contains('open'))); syncSet(); }
 $$('.js-set').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); layers.length ? backThen(() => toggleSet(true)) : toggleSet(); }));
 document.addEventListener('pointerdown', e => { if (setP.classList.contains('open') && !e.target.closest('.set,.js-set')) toggleSet(false); });
-function syncSet() { const t = store.get('theme', null); $$('#setSky button').forEach(b => b.setAttribute('aria-checked', b.dataset.v === (t === 'light' || t === 'dark' ? t : 'auto'))); $$('#setQ button').forEach(b => b.setAttribute('aria-checked', b.dataset.v === prefs.quality)); $('#setS').checked = prefs.smooth; $('#setG').checked = prefs.gl; thumbs(); }
+const radio = (id, v) => $$(id + ' button').forEach(b => b.setAttribute('aria-checked', b.dataset.v === v));
+function syncSet() {
+  const t = store.get('theme', null); radio('#setSky', t === 'light' || t === 'dark' ? t : 'auto'); radio('#setQ', prefs.quality); radio('#setPal', prefs.pal); radio('#setAir', prefs.air); radio('#setTxt', prefs.text);
+  $('#setS').checked = prefs.smooth; $('#setG').checked = prefs.gl; $('#setA').checked = prefs.anim; $('#setI').checked = prefs.intro; $('#setI').disabled = $('#setP').disabled = $('#setS').disabled = !prefs.anim; thumbs();
+}
+$('#setX').innerHTML = X; $('#setX').addEventListener('click', () => { toggleSet(false); $('.js-set').focus({ preventScroll: true }); });
+const pick = (id, fn) => $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b) { fn(b.dataset.v); syncSet(); } });
+pick('#setPal', v => { prefs.pal = v; store.set('renk', v); root.dataset.pal = v; if (stage) stage.st.pal = v; });
+pick('#setAir', v => { prefs.air = v; store.set('hava', v); if (stage) stage.st.air = v; });
+pick('#setTxt', v => { prefs.text = v; store.set('yazi', v); root.dataset.text = v; measure(); });
+$('#setA').addEventListener('change', e => { prefs.anim = e.target.checked; store.set('anim', prefs.anim ? '1' : '0'); reduce = sysReduce || !prefs.anim; root.classList.toggle('calm', !prefs.anim); makeLenis(); syncSet(); });
+$('#setI').addEventListener('change', e => { prefs.intro = e.target.checked; store.set('acilis', prefs.intro ? '1' : '0'); });
+const reload = () => { history.replaceState(null, '', location.pathname + location.search); location.reload(); };
+$('#setP').addEventListener('click', () => { try { sessionStorage.setItem('izle', '1'); } catch (e) {} reload(); });
+$('#setR').addEventListener('click', () => { ['theme', 'q', 'smooth', 'gl', 'renk', 'hava', 'yazi', 'anim', 'acilis'].forEach(k => store.set(k, null)); reload(); });
+
 $('#setSky').addEventListener('click', e => { const b = e.target.closest('button'); if (b) chooseSky(b.dataset.v); });
 $('#setQ').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; prefs.quality = b.dataset.v; store.set('q', prefs.quality); if (stage) stage.setQuality(); syncSet(); });
 $('#setS').addEventListener('change', e => { prefs.smooth = e.target.checked; store.set('smooth', prefs.smooth ? '1' : '0'); makeLenis(); });
@@ -2544,22 +2711,36 @@ $('#copy').addEventListener('click', () => { const ok = () => toast('Adres kopya
    START: worlds are built one per frame so the counter is real
    ====================================================== */
 async function start() {
+  const se = { get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { v ? sessionStorage.setItem(k, v) : sessionStorage.removeItem(k); } catch (e) {} } };
+  // the full opening plays once per visit; a reload gets a quick version, a direct link or the setting none at all
+  const again = se.get('izle'), cut = !again && (!prefs.intro || location.hash.length > 1) || reduce || !stage, quick = !cut && !again && se.get('acildi'); se.set('izle', ''); se.set('acildi', '1');
+  let step = cut ? 0 : quick ? 26 : 84; if (quick) { introRate = 1.9; root.style.setProperty('--iv', .5); }
+  const hurry = () => { step = 0; introRate = 4; }; if (!cut) for (const t of ['pointerdown', 'keydown', 'wheel', 'touchstart']) addEventListener(t, hurry, { passive: true, once: true });
   // loading marks lie where the pedestals of the first screen will stand; each lights up when its miniature is really built
-  const N = stage ? stage.N : 0, ld = $('#load'), T0 = performance.now(); let us = [];
+  const N = stage ? stage.N : 0, ld = $('#load'); let us = [];
   const next = () => new Promise(r => { let d = 0; const f = () => { if (!d) { d = 1; r(); } }; requestAnimationFrame(f); setTimeout(f, 60); });
   const fonts = () => Promise.all([document.fonts.load('900 expanded 40px "Mona Sans"', 'EMİR YALÇIN'), document.fonts.load('700 40px "Mona Sans"', 'Ağış')]).catch(() => {});
   const ready = fonts().then(r => document.fonts.check("900 40px \"Mona Sans\"", "EMİR") && r && r[0].length ? 1 : document.fonts.ready.then(fonts)), font = Promise.race([ready, new Promise(r => setTimeout(r, 3500))]);
-  await font; const fit = () => { const m = document.createElement("span"); m.className = "big"; m.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font-size:100px"; document.body.append(m); PROJECTS.forEach((p, i) => { p.n = Math.max(6, ...p.title.split(" ").map(w => { m.textContent = w; return m.offsetWidth / 73.5 * 1.02; })).toFixed(2); $('.w-t', arts[i]).style.setProperty('--n', p.n); }); m.remove(); }; fit();
+  // the logo stands in the free sky above the ring; its place is known before the letters are there
+  const seat = () => { const c = $('#ldC'); let top = innerHeight; if (stage) stage.spots().forEach(q => { if (Math.abs(q.x - innerWidth / 2) < innerWidth * .36) top = Math.min(top, q.y - 54 * q.s); }); else top = innerHeight * .8; const h = c.offsetHeight, room = top - 30, k = Math.min(1.25, room / h); c.style.transform = `translate(-50%,${Math.max(10, (top - h * k) * .56)}px) scale(${k})`; ld.classList.add('seat'); };
+  if (stage) { measure(); if (!lastW) { lastW = innerWidth; lastH = innerHeight; stage.resize(lastW, lastH); } measure(); } if (cut) ld.classList.add('cut'); seat();
+  await font; if (stage) stage.drawName(); const fit = () => { const m = document.createElement("span"); m.className = "big"; m.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font-size:100px"; document.body.append(m); PROJECTS.forEach((p, i) => { p.n = Math.max(6, ...p.title.split(" ").map(w => { m.textContent = w; return m.offsetWidth / 73.5 * 1.02; })).toFixed(2); $('.w-t', arts[i]).style.setProperty('--n', p.n); }); m.remove(); }; fit();
   // on a slow line the real letters can arrive later: draw the name again then
   let drawn = false; ready.then(() => { if (drawn) { fit(); measure(); if (stage) { stage.drawName(); stage.cityLabels(); } } });
-  if (stage) { measure(); if (!lastW) { lastW = innerWidth; lastH = innerHeight; stage.resize(lastW, lastH); } measure(); us = stage.spots().map((q, i) => { const u = document.createElement('u'), c = PROJECTS[i] ? PROJECTS[i].accent : '#4f9ae8'; u.style.cssText = `left:${q.x}px;top:${q.y}px;--s:${q.s};--c:${c};--i:${Math.min(i, N - i)}`; ld.append(u); return u; }); await next(); ld.classList.add('go'); for (let i = 0; i < N; i++) { try { stage.build(i); if (arts[i]) arts[i].dataset.ink = stage.W[i].ink; } catch (e) { console.error(e); } us[i].classList.add('on'); $('#loadN').textContent = Math.min(i + 1, PROJECTS.length); do await next(); while (performance.now() - T0 < (i + 1) * 58); } stage.cityLabels(); stage.st.intro = .001; drawn = true; sync(0, 1); stage.frame(.016, .016); stage.warm(); stage.frame(.016, .016); await next(); }
+  if (stage) { measure(); const Q = stage.spots(), orb = $('#ldO polygon'); orb.setAttribute('points', Q.map(q => q.x.toFixed(1) + ',' + q.y.toFixed(1)).join(' ')); us = Q.map((q, i) => { const u = document.createElement('u'), c = PROJECTS[i] ? PROJECTS[i].accent : '#4f9ae8'; u.style.cssText = `left:${q.x}px;top:${q.y}px;--s:${q.s};--c:${c};--i:${Math.min(i, N - i)}`; ld.append(u); return u; }); await next(); ld.classList.add('go'); const T1 = performance.now() + (step > 40 ? 620 : 0); while (step > 40 && performance.now() < T1) await next(); for (let i = 0; i < N; i++) { try { stage.build(i); if (arts[i]) arts[i].dataset.ink = stage.W[i].ink; } catch (e) { console.error(e); } us[i].classList.add('on'); orb.style.strokeDashoffset = 1 - (i + 1) / N; $('#loadN').textContent = Math.min(i + 1, PROJECTS.length); if (PROJECTS[i]) { const s = $('#loadP'); s.textContent = PROJECTS[i].title; s.style.setProperty('--c', PROJECTS[i].accent); } do await next(); while (step && performance.now() - T1 < (i + 1) * step); } for (const e = performance.now() + 260; step > 40 && performance.now() < e;) await next(); stage.cityLabels(); stage.st.intro = cut ? 1 : .001; drawn = true; sync(0, 1); stage.frame(.016, .016); stage.warm(); stage.frame(.016, .016); await next(); }
   makeLenis(); syncSet(); measure(); walk(scrollY, 0, true); scene_(0, true); running = true; last = performance.now(); requestAnimationFrame(loop);
-  root.classList.add('ready');
+  const landed = () => { root.classList.add('landed'); measure(); };
+  if (cut) { root.classList.add('ready'); landed(); }
+  else {
+    // the logo of the opening becomes the logo of the page: it flies to its place in the header
+    const a = $('#ldL'), A = a.getBoundingClientRect(), B = $('.mark .logo').getBoundingClientRect(), k = B.width / A.width, S = A.width / a.clientWidth, x = (B.left - A.left) / S, y = (B.top - A.top) / S, d = quick ? 620 : 1150; root.classList.add('ready');
+    a.animate([{ transform: 'none' }, { transform: `translate(${x * .12}px,${y * -.1 + 10}px) scale(${1 + (k - 1) * .1})`, offset: .22, easing: 'cubic-bezier(.55,0,.12,1)' }, { transform: `translate(${x}px,${y}px) scale(${k})` }], { duration: d, easing: 'ease-out', fill: 'forwards' }).finished.then(landed, landed);
+  }
   // the small pictures of the project list are fetched once the page is calm, so the list opens complete
   setTimeout(() => (window.requestIdleCallback || setTimeout)(() => $$('img', idxG).forEach(m => { m.loading = 'eager'; })), 4000);
   // links to a single project or section
   const h = decodeURIComponent(location.hash.slice(1));
-  if (h) { const m = h.match(/^proje-(.+)$/), i = m ? PROJECTS.findIndex(p => p.id === m[1]) : -1; if (stage) stage.st.intro = 1; ld.classList.add('cut'); if (i >= 0) { history.replaceState(null, '', location.pathname); jump('dunya-' + m[1], true); openProject(i, true); } else if (document.getElementById(h)) jump(h, true); }
+  if (h) { const m = h.match(/^proje-(.+)$/), i = m ? PROJECTS.findIndex(p => p.id === m[1]) : -1; if (stage) stage.st.intro = 1; if (i >= 0) { history.replaceState(null, '', location.pathname); jump('dunya-' + m[1], true); openProject(i, true); } else if (document.getElementById(h)) jump(h, true); }
 }
 start();
 })();
