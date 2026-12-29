@@ -5143,7 +5143,7 @@ function loadPeerJs() {
   return new Promise((res, rej) => {
     const tryNext = i => {
       if (i >= urls.length) return rej(new Error('PeerJS yüklenemedi'));
-      const s = document.createElement('script'); s.src = urls[i]; s.async = true;
+      const s = document.createElement('script'); s.src = urls[i]; s.integrity = 'sha384-nlUQ8ZqCbvStErob+biJNzSgltf6urV3VGqhfIfzhmg9RXmpeRm76ELw0pYnKlTR'; s.crossOrigin = 'anonymous'; s.async = true;
       s.onload = () => window.Peer ? res() : tryNext(i + 1); s.onerror = () => tryNext(i + 1);
       document.head.appendChild(s);
     };

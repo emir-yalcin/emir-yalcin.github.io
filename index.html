@@ -2,11 +2,13 @@
 <html lang="tr" data-theme="night" data-ink="light">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZCCM9qgrZnHtZjwPIWdiQOQsyfB0GsavpOCf0bmQL1s=' 'sha256-zVR1Jth3Y3n3fhbZX77osTWVz6EH2xvKEkHSi5uYuyY=' https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/ https://unpkg.com/lenis@1.1.13/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
 <link rel="apple-touch-icon" href="simge-180.png?v=2">
 <link rel="manifest" href="manifest.webmanifest?v=3">
 <link rel="canonical" href="https://emir-yalcin.github.io/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Emir Yalçın: oyun, mod ve uygulama geliştirici</title>
 <script>
   // sky before first paint: saved choice, otherwise the visitor's clock
@@ -22,16 +24,16 @@
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   })();
 </script>
-<meta name="description" content="Emir Yalçın'ın 20 projesi, üç boyutlu minyatür dünyalar olarak: tarayıcıda oynanan oyunlar ve simülasyonlar, bir korku oyunu, Minecraft modları, Windows ve Android uygulamaları.">
+<meta name="description" content="Emir Yalçın'ın 21 projesi, üç boyutlu minyatür dünyalar olarak: tarayıcıda oynanan oyunlar ve simülasyonlar, bir korku oyunu, Minecraft modları, bir ders çalışma sitesi, Windows ve Android uygulamaları.">
 <meta name="theme-color" content="#1c4f7e">
 <meta property="og:title" content="Emir Yalçın: oyun, mod ve uygulama geliştirici">
-<meta property="og:description" content="Tarayıcıda gezilen 20 minyatür dünya: oyunlar, Minecraft modları ve uygulamalar.">
+<meta property="og:description" content="Tarayıcıda gezilen 21 minyatür dünya: oyunlar, Minecraft modları ve uygulamalar.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://emir-yalcin.github.io/">
 <meta property="og:image" content="https://emir-yalcin.github.io/projeler/ss/kapak.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Emir Yalçın yazısı ve çevresinde 20 projenin minyatürleri">
+<meta property="og:image:alt" content="Emir Yalçın yazısı ve çevresinde 21 projenin minyatürleri">
 <meta property="og:locale" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Emir Yalçın","url":"https://emir-yalcin.github.io/","sameAs":["https://github.com/emir-yalcin"],"description":"Oyun, mod ve uygulama geliştirici"}</script>
@@ -503,13 +505,18 @@ p{text-wrap:pretty}
   .set{inset:auto 0 0;width:auto;max-height:min(82svh,720px);border-radius:16px 16px 0 0;z-index:46;transform:translate3d(0,40px,0);transform-origin:50% 100%;padding-bottom:env(safe-area-inset-bottom)}
 }
 @media (max-width:380px){.seg button{font-size:13px}.sw button{font-size:11.5px}.set-s{padding-inline:14px}}
+@media (min-width:901px) and (min-aspect-ratio:9/10){.log-r{width:min(440px,36vw)}.legend{gap:4px;margin-top:12px}.legend button{min-height:30px;padding:0 9px;font-size:13px;gap:6px}}
+@media (min-width:1001px){.pj-t{width:min(50%,680px)}.pj-h img{width:58%}}
+@media (min-width:761px) and (max-width:1000px) and (min-height:521px){.pj-h{min-height:0;padding:0 var(--gut) 34px;flex-direction:column;align-items:stretch}.pj-h img{position:relative;width:calc(100% + 2*var(--gut));margin:0 calc(var(--gut) * -1) -18px;height:auto;aspect-ratio:1.5;-webkit-mask-image:linear-gradient(#000 76%,transparent);mask-image:linear-gradient(#000 76%,transparent)}}
+@media (max-width:1000px) and (max-height:520px) and (orientation:landscape){.pj-h{flex-direction:row;align-items:center}.pj-h img{position:absolute;right:0;top:0;width:46%;height:100%;margin:0;aspect-ratio:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}.pj-t{width:54%}.pj-t h2{font-size:min(44px,calc(100cqi / (var(--n) * .735)))}.log-head h2.big{font-size:27px}}
+@media (min-width:901px) and (max-width:1300px) and (min-aspect-ratio:9/10){.log-r p{display:none}.legend{margin-top:0}}
 </style>
 </head>
 <body>
 <a class="skip" href="#hakkimda">İçeriğe geç</a>
 <noscript><style>.load{display:none}html:not(.landed) .hero-row>div>*,.top nav a,.mark .logo{opacity:1;transform:none}.mark span{clip-path:none}.tabs{transform:none}</style><p class="nojs">Projeleri ve üç boyutlu sahneyi görmek için JavaScript gerekiyor. Bütün dosyalar burada da duruyor: <a href="https://github.com/emir-yalcin/emir-yalcin.github.io/releases">sürüm sayfaları</a></p></noscript>
 <canvas id="gl" aria-hidden="true"></canvas>
-<div class="load" id="load" aria-hidden="true"><svg class="ld-o" id="ldO"><polygon pathLength="1"/></svg><div class="ld-c" id="ldC"><svg class="logo" id="ldL" viewBox="-152 -180 304 318"><g class="ld-w"><path pathLength="1" d="M-23.0 1.0L-129.9 -60.7L-129.9 49.0L-23.0 110.7L-23.0 102.2L-87.1 65.1L-87.1 23.1L-23.0 60.1L-23.0 51.6L-87.1 14.5L-87.1 -27.5L-23.0 9.5Z"/><path pathLength="1" d="M23.0 1.0L129.9 -60.7L129.9 49.0L23.0 110.7Z"/><path pathLength="1" d="M0.0 -26.6L-106.9 -88.3L0.0 -150.0L106.9 -88.3Z"/></g><path class="l-r" d="M23.0 1.0L129.9 -60.7L129.9 49.0L23.0 110.7Z"/><path class="l-t" d="M0.0 -26.6L-106.9 -88.3L0.0 -150.0L106.9 -88.3Z"/><ellipse class="l-s" cy="-90" rx="40" ry="20"/><path class="l-e" d="M-23.0 1.0L-129.9 -60.7L-129.9 49.0L-23.0 110.7L-23.0 102.2L-87.1 65.1L-87.1 23.1L-23.0 60.1L-23.0 51.6L-87.1 14.5L-87.1 -27.5L-23.0 9.5Z"/><g class="ld-b"><circle class="l-b" cy="-132" r="44"/><g class="hat"><path class="h-r" d="M-47-146C-44-196-8-226 30-222C52-219 66-204 70-184C58-196 46-198 40-190C46-176 48-160 47-146Z"/><rect class="h-w" x="-58" y="-160" width="116" height="27" rx="13.5"/><circle class="h-w" cx="72" cy="-178" r="17"/></g></g></svg><b><s style="--i:0">E</s><s style="--i:1">m</s><s style="--i:2">i</s><s style="--i:3">r</s> <s style="--i:4">Y</s><s style="--i:5">a</s><s style="--i:6">l</s><s style="--i:7">ç</s><s style="--i:8">ı</s><s style="--i:9">n</s></b><p><em id="loadN">0</em> / 20<span id="loadP"></span></p></div></div>
+<div class="load" id="load" aria-hidden="true"><svg class="ld-o" id="ldO"><polygon pathLength="1"/></svg><div class="ld-c" id="ldC"><svg class="logo" id="ldL" viewBox="-152 -180 304 318"><g class="ld-w"><path pathLength="1" d="M-23.0 1.0L-129.9 -60.7L-129.9 49.0L-23.0 110.7L-23.0 102.2L-87.1 65.1L-87.1 23.1L-23.0 60.1L-23.0 51.6L-87.1 14.5L-87.1 -27.5L-23.0 9.5Z"/><path pathLength="1" d="M23.0 1.0L129.9 -60.7L129.9 49.0L23.0 110.7Z"/><path pathLength="1" d="M0.0 -26.6L-106.9 -88.3L0.0 -150.0L106.9 -88.3Z"/></g><path class="l-r" d="M23.0 1.0L129.9 -60.7L129.9 49.0L23.0 110.7Z"/><path class="l-t" d="M0.0 -26.6L-106.9 -88.3L0.0 -150.0L106.9 -88.3Z"/><ellipse class="l-s" cy="-90" rx="40" ry="20"/><path class="l-e" d="M-23.0 1.0L-129.9 -60.7L-129.9 49.0L-23.0 110.7L-23.0 102.2L-87.1 65.1L-87.1 23.1L-23.0 60.1L-23.0 51.6L-87.1 14.5L-87.1 -27.5L-23.0 9.5Z"/><g class="ld-b"><circle class="l-b" cy="-132" r="44"/><g class="hat"><path class="h-r" d="M-47-146C-44-196-8-226 30-222C52-219 66-204 70-184C58-196 46-198 40-190C46-176 48-160 47-146Z"/><rect class="h-w" x="-58" y="-160" width="116" height="27" rx="13.5"/><circle class="h-w" cx="72" cy="-178" r="17"/></g></g></svg><b><s style="--i:0">E</s><s style="--i:1">m</s><s style="--i:2">i</s><s style="--i:3">r</s> <s style="--i:4">Y</s><s style="--i:5">a</s><s style="--i:6">l</s><s style="--i:7">ç</s><s style="--i:8">ı</s><s style="--i:9">n</s></b><p><em id="loadN">0</em> / 21<span id="loadP"></span></p></div></div>
 <div class="veil" aria-hidden="true"></div>
 
 <header class="top" id="top-bar">
@@ -563,7 +570,7 @@ p{text-wrap:pretty}
   <section id="projeler" data-view="worlds" data-nav="projeler" aria-label="Projeler"></section>
 
   <section class="about" id="hakkimda" data-view="about" data-nav="hakkimda" aria-label="Hakkımda">
-    <p class="say" id="say">Ben Emir. Oyun, mod ve uygulama yapıyorum. İlk oyunum Backrooms'u 14 Ekim'de yayınladım; 76 günde 20 proje ve 194 sürüm çıktı. Hepsini kendim tasarlayıp kodluyorum.</p>
+    <p class="say" id="say">Ben Emir. Oyun, mod ve uygulama yapıyorum. İlk oyunum Backrooms'u 14 Ekim'de yayınladım; 77 günde 21 proje ve 200 sürüm çıktı. Hepsini kendim tasarlayıp kodluyorum.</p>
 
     <div class="ab-row">
       <h2>Kısaca ben</h2>
@@ -589,6 +596,7 @@ p{text-wrap:pretty}
       <h2>Neler yapıyorum</h2>
       <div class="ab-c work">
         <div><h3>Tarayıcı oyunları</h3><p>Kurulum istemeyen üç boyutlu oyunlar ve simülasyonlar. Yedisi telefonda da oynanır, beşine arkadaşlarını çağırabilirsin.</p><p class="tl">Three.js, WebGL, shader, Web Audio, Canvas</p><div class="pls" data-pl="backrooms|portal-silahi|kullerin-saltanati|zenit|aero-drift|aerosim|aetheria|gazipasa"></div></div>
+        <div><h3>Ders çalışma sitesi</h3><p>Okudoku: lise derslerini okutup denettiren, öğrendikçe kilim dokuyan bir site. Telefonda da çalışır.</p><p class="tl">HTML, CSS, JavaScript</p><div class="pls" data-pl="okudoku"></div></div>
         <div><h3>Bilgisayar oyunu</h3><p>The Stealer: karlar altındaki bir ses arşivinde geçen, Türkçe seslendirmeli korku oyunu. Windows'a indirilip oynanıyor.</p><p class="tl">Godot, GDScript, shader</p><div class="pls" data-pl="the-stealer"></div></div>
         <div><h3>Minecraft modları</h3><p>1.20.1 Forge için beş mod: korku, perspektif fiziği, Stand'lar, karadelikler ve Weirdmageddon. Yaratıkların, seviyelerin ve seslerin adları Türkçe.</p><p class="tl">Java, Minecraft Forge, Gradle</p><div class="pls" data-pl="skin-stealer|jojo|weirdmageddon|singularity|superliminal"></div></div>
         <div><h3>Android uygulamaları</h3><p>Üç uygulama: sesle mesaj atan asistan, klima kumandası ve videoları Reels gibi oynatan galeri.</p><p class="tl">Kotlin, Jetpack Compose, Media3, ESP8266</p><div class="pls" data-pl="emo|klima|instalerry"></div></div>
@@ -599,7 +607,7 @@ p{text-wrap:pretty}
     <div class="ab-row">
       <h2>Nasıl çalışıyorum</h2>
       <div class="ab-c how">
-        <div><h3>“Bitti” dediğim pek olmuyor</h3><p>Backrooms 16 güncelleme gördü. Küllerin Saltanatı'nın “Final” adlı dört sürümü var, çünkü ilk üçü son olmadı.</p></div>
+        <div><h3>“Bitti” dediğim pek olmuyor</h3><p>Backrooms 16 güncelleme gördü. Küllerin Saltanatı'nın “Final” adlı dört sürümü var, dördüncüsü bile bir düzeltme daha aldı.</p></div>
         <div><h3>Önce atmosfer</h3><p>VHS cızırtısı, kül rengi gökyüzü, kulak çınlaması. Oyuncuya bir hissi ışıkla, sesle ve bazen sessizlikle yaşatmayı severim.</p></div>
         <div><h3>Her proje bir ders</h3><p>Skin Stealer'la Java'ya, Emo'yla Android'e, Klima Kontrol'le elektroniğe girdim. Merak ettiğim şeyi proje yaparak öğreniyorum.</p></div>
         <div><h3>Türkçe, baştan sona</h3><p>Menüden yaratık adına kadar her şeyi Türkçe yazarım. “Badem Suyu” da “Yarık Kılıcı” da çeviri değil, seçim.</p></div>
@@ -610,7 +618,7 @@ p{text-wrap:pretty}
       <h2>Merak edilenler</h2>
       <div class="ab-c faq">
         <details><summary>Oyunları oynamak için bir şey kurmam gerekiyor mu?</summary><p>Tarayıcı oyunları için hayır, bu sitenin içinde açılırlar. Yalnızca The Stealer bilgisayara indirilir: zip'i çıkarıp çalıştırman yeter. İstersen aynı oyunu tek bir HTML dosyası olarak indirip bilgisayarında da çalıştırabilirsin.</p></details>
-        <details><summary>Hangi oyunlar arkadaşlarla oynanıyor?</summary><p>ZENİT, Aero Drift, Küllerin Saltanatı ve Portal Silahı çevrim içi oynanabiliyor. JoJo: Stand Legacy'de de oyuncular arası Stand düellosu var.</p></details>
+        <details><summary>Hangi oyunlar arkadaşlarla oynanıyor?</summary><p>ZENİT, Aero Drift, Küllerin Saltanatı, Portal Silahı ve Gazipaşa Simülatörü çevrim içi oynanabiliyor. JoJo: Stand Legacy'de de oyuncular arası Stand düellosu var.</p></details>
         <details><summary>Modlar hangi Minecraft sürümünde çalışıyor?</summary><p>Hepsi Minecraft 1.20.1 ve Forge için. Dosyayı <code>.minecraft/mods</code> klasörüne koyman yeterli; adım adım kurulum her modun ayrıntı ekranında yazıyor.</p></details>
         <details><summary>Dosyaları nereden indiriyorum?</summary><p>Her projenin ayrıntı ekranındaki indirme düğmesinden. Bütün sürümler GitHub'daki sürüm sayfalarımda duruyor.</p></details>
         <details><summary>Benimle bir proje yapar mısın?</summary><p>Fikri anlatan kısa bir e-posta yeter. Adresim sayfanın sonunda.</p></details>
@@ -620,7 +628,7 @@ p{text-wrap:pretty}
   <section class="log" id="gunluk" data-view="log" data-nav="gunluk" aria-label="Üretim günlüğü">
     <div class="log-in">
       <div class="log-hit" id="logHit"></div>
-      <div class="log-head"><h2 class="big">76 gün,<br>194 çıkış</h2><div class="log-r"><p>14 Ekim ile 28 Aralık arasında yayınladığım her şey bir şehir oldu. Her parsel bir gün, her kat bir sürüm. Bir binayı seç, o gün ne çıktığını gör.</p><div class="legend" id="legend" role="group" aria-label="Projeye göre süz"></div></div></div>
+      <div class="log-head"><h2 class="big">77 gün,<br>200 çıkış</h2><div class="log-r"><p>14 Ekim ile 29 Aralık arasında yayınladığım her şey bir şehir oldu. Her parsel bir gün, her kat bir sürüm. Bir binayı seç, o gün ne çıktığını gör.</p><div class="legend" id="legend" role="group" aria-label="Projeye göre süz"></div></div></div>
       <div class="log-foot"><div class="day" id="day" aria-live="polite"></div><button class="btn js-days" type="button">Günlerin listesi</button></div>
     </div>
   </section>
@@ -660,12 +668,13 @@ p{text-wrap:pretty}
       <article class="chap"><time>Bölüm 30, 23 Aralık</time><h3>Minyatür Dünyalar</h3><p>Site baştan kuruldu: her projenin artık kaydırdıkça önüne gelen, elinle çevirebildiğin üç boyutlu bir minyatürü var. Halkada bir kaide hâlâ boş.</p></article>
       <article class="chap"><time>Bölüm 31, 25 Aralık</time><h3>Dördüncü Final ve Gazipaşa</h3><p>Küllerin Saltanatı'nın dünyası baştan modellendi: yeni yerler, yankılar ve dört farklı son. Skin Stealer 8.5'te Frutiger Aero'ya kanlı gece, final savaşına üç ara sahne geldi; JoJo 3.0'da düellolar dört yeni arenaya taşındı. İki yeni proje de aynı gün geldi: gerçek haritadan kurulan Gazipaşa Simülatörü ve Mih Converter.</p></article>
       <article class="chap"><time>Bölüm 32, 26 Aralık</time><h3>Elli Evren</h3><p>Portal Silahı bir ay sonra döndü: Mars'tan Dinozor Vadisi'ne on beş yeni evren, aynı evrende açılan portal çifti ve Rick'in garaj mağazası. Site de yeni logosuna kavuştu, telefonda üst üste binen bölümler düzeldi.</p></article>
-      <article class="chap"><time>Bölüm 33, 28 Aralık (şimdi)</time><h3>The Stealer</h3><p>Bu kez Godot ile bir bilgisayar oyunu yaptım: karlı bir ses arşivinde geçen, sesini duyup taklit eden bir canavardan kaçtığın korku oyunu. Site de aynı gün yeni açılışına, renk temalarına ve daha dolu bir ayarlar paneline kavuştu. Ve hikâye devam ediyor…</p></article>
+      <article class="chap"><time>Bölüm 33, 28 Aralık</time><h3>The Stealer</h3><p>Bu kez Godot ile bir bilgisayar oyunu yaptım: karlı bir ses arşivinde geçen, sesini duyup taklit eden bir canavardan kaçtığın korku oyunu. Site de aynı gün yeni açılışına, renk temalarına ve daha dolu bir ayarlar paneline kavuştu.</p></article>
+      <article class="chap"><time>Bölüm 34, 29 Aralık (şimdi)</time><h3>Okudoku</h3><p>İlk ders çalışma sitem yayında: lisenin dört yılı, elle kurcalanan 67 atölye ve öğrendikçe dokunan bir kilim. Skin Stealer 8.6'nın ara sahneleri oyunun kendi dünyasına taşındı, Gazipaşa'nın merkezi yeniden modellendi. Aynı gün bütün siteyi güvenlik için baştan taradım. Ve hikâye devam ediyor…</p></article>
     </div>
   </section>
 
   <section class="end" id="iletisim" data-view="contact" data-nav="iletisim" aria-label="İletişim">
-    <div class="w-hit" data-hit="20" aria-hidden="true"></div>
+    <div class="w-hit" data-hit="21" aria-hidden="true"></div>
     <div class="end-t">
       <h2 class="big" id="endT">Bu kaide <br>henüz boş</h2>
       <p>Aklında bir fikir varsa üstüne birlikte bir şey kuralım. <span class="nb">Ne olsun istersin?</span></p>
@@ -688,11 +697,11 @@ p{text-wrap:pretty}
       <div class="install mod-panel" id="plInstall">
         <div class="mp-head">
           <div>
-            <span class="mp-k">Minecraft 1.20.1 · Forge · v8.5.0</span>
+            <span class="mp-k">Minecraft 1.20.1 · Forge · v8.6.0</span>
             <h3>Skin Stealer</h3>
             <p>Escape the Backrooms'taki Deri Hırsızı'ndan ilham alan bir korku modu. Öldürdüğü oyuncunun kılığına giren bir yaratık, akıl sağlığı sistemi, on üç kabus, dört fazlı bir final savaşı, görevli Backrooms seviyeleri ve dört gizli son.</p>
           </div>
-          <a class="btn solid" href="projeler/skin-stealer/skinstealer-8.5.0.jar" download data-cursor="link"><span>.jar indir · 73 MB</span></a>
+          <a class="btn solid" href="projeler/skin-stealer/skinstealer-8.6.0.jar" download data-cursor="link"><span>.jar indir · 74 MB</span></a>
         </div>
         <div class="mp-tabs" role="tablist">
           <button class="on" role="tab" aria-selected="true" data-tab="features">Özellikler</button>
@@ -736,9 +745,11 @@ p{text-wrap:pretty}
               <ul>
                 <li>Kabuslar bitince Deri Hırsızının Günlüğü belirir; arenadaki kürsüye koyunca savaş başlar.</li>
                 <li>450 can, dört faz, klonlar ve özel boss müziği.</li>
+                <li><b>Sinema gibi:</b> Efendi'nin gelişi, ara sahneler, son yükseliş ve ölüm oyunun kendi dünyasında geçer; kamera etrafında döner. Boşluk ya da Enter ile geçebilirsin.</li>
                 <li><b>Ara sahneler:</b> canı %75, %50 ve %25'e inince kalkana girer. Yüzler Ordusu'nda kopyalarını yok et, Kızıl Saat'te dönen ışınların üstünden atla, Son Çığlık'ta bir sütunun arkasına saklan.</li>
-                <li>Dokunaçlar, kan göletleri, girdap ve ruh zinciri: vuracağı yer önce kırmızıyla işaretlenir.</li>
+                <li>Dokunaçlar, kan göletleri, girdap ve ruh zinciri: vuracağı yer önce kırmızıyla işaretlenir. Her yeteneğin artık kendi beden hareketi ve üç boyutlu efekti var.</li>
                 <li>Arkadaşlarınla birlikte savaşabilirsin. Son vuruş her şeyi bitirmeyebilir.</li>
+                <li>Ana son, Pembe Ev ve Boş Şehir sonları gerçek üç boyutlu sahnelerle yeniden yapıldı; sahnede kendi derinle sen varsın. Esc duraklatır.</li>
               </ul>
             </section>
             <section class="mp-group">
@@ -825,7 +836,7 @@ p{text-wrap:pretty}
         <div class="mp-pane" data-pane="install" hidden>
           <div class="steps">
             <div class="step"><b>01</b><h4>Forge'u kur</h4><p>Minecraft <code>1.20.1</code> için Forge yükleyicisini indir ve "Install client" ile kur.</p></div>
-            <div class="step"><b>02</b><h4>Modu ekle</h4><p>İndirdiğin <code>skinstealer-8.5.0.jar</code> dosyasını <code>.minecraft/mods</code> klasörüne koy.</p></div>
+            <div class="step"><b>02</b><h4>Modu ekle</h4><p>İndirdiğin <code>skinstealer-8.6.0.jar</code> dosyasını <code>.minecraft/mods</code> klasörüne koy.</p></div>
             <div class="step"><b>03</b><h4>Oyuna gir</h4><p>Launcher'dan Forge profilini seç ve oyunu başlat. Rehber oyun içinden açılır.</p></div>
           </div>
         </div>
@@ -971,8 +982,8 @@ p{text-wrap:pretty}
         <a class="btn" href="https://github.com/emir-yalcin/emir-yalcin.github.io/releases/tag/pardux-v1.1" target="_blank" rel="noopener" data-cursor="link"><span>Sürüm sayfası ↗</span></a></div>
         <p class="install-note">Windows 10 / 11 · .NET Framework (Windows'ta yerleşik) · İnternet yalnızca hava, döviz, haber ve web aramaları için.</p>
 </template>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous"></script>
 <script>
 (() => {
 'use strict';
@@ -986,13 +997,16 @@ const EMAIL = 'yalcinemir234@gmail.com';
    PROJECT DATA — files live in ./projeler so the folder works anywhere
    ====================================================== */
 const PROJECTS = [
-  { title:'Skin Stealer', accent:'#5fd35f', plat:'Java · Minecraft', feats:['Kılık değiştiren yaratık','Dört fazlı final savaşı','Görevli Backrooms seviyeleri'], cat:'Minecraft Forge Modu', ver:'v8.5.0', draw:'mc', mod:true,
-    desc:'Escape the Backrooms\'taki Deri Hırsızı\'ndan ilham alan korku modu. Öldürdüğü oyuncunun kılığına giren bir yaratık, akıl sağlığı sistemi, on üç kabus, dört fazlı bir final savaşı, görevli Backrooms seviyeleri ve dört gizli son.',
-    chips:['Java','Forge 1.20.1','Minecraft'], file:'projeler/skin-stealer/skinstealer-8.5.0.jar' },
-  { title:'The Stealer', accent:'#e0483e', plat:'Windows', feats:['Sesini duyan ve taklit eden canavar','Baştan sona Türkçe seslendirme','Sekiz bölüm, altı farklı son'], cat:'Birinci Şahıs Korku Oyunu', ver:'v3', draw:'backrooms', app:true, game:true, panel:'pl-stealer', isNew:'Yeni',
+  { title:'Skin Stealer', accent:'#5fd35f', plat:'Java · Minecraft', feats:['Kılık değiştiren yaratık','Oyunun içinde çekilen ara sahneler','Görevli Backrooms seviyeleri'], cat:'Minecraft Forge Modu', ver:'v8.6.0', draw:'mc', mod:true, isNew:true,
+    desc:'Escape the Backrooms\'taki Deri Hırsızı\'ndan ilham alan korku modu. Öldürdüğü oyuncunun kılığına giren bir yaratık, akıl sağlığı sistemi, on üç kabus, dört fazlı bir final savaşı, görevli Backrooms seviyeleri ve dört gizli son. Final savaşının ara sahneleri artık oyunun kendi dünyasında, bir sinema kamerasıyla geçiyor.',
+    chips:['Java','Forge 1.20.1','Minecraft'], file:'projeler/skin-stealer/skinstealer-8.6.0.jar' },
+  { title:'The Stealer', accent:'#e0483e', plat:'Windows', feats:['Sesini duyan ve taklit eden canavar','Baştan sona Türkçe seslendirme','Sekiz bölüm, altı farklı son'], cat:'Birinci Şahıs Korku Oyunu', ver:'v3', draw:'backrooms', app:true, game:true, panel:'pl-stealer',
     desc:'Yankı Arşiv\'de gece vardiyasındasın, işin eski kasetleri dinlemek. Kasetlerden birinde 1974 kışında Karaağıl köyünde kaydedilmiş sesler var; dışarıda da duyduğu her sesi taklit eden bir şey. Çömel, dolaba saklan, teybi yem olarak bırak ve seni çağıran her sese cevap verme.',
     chips:['Godot 4.8','GDScript'], file:'https://github.com/emir-yalcin/emir-yalcin.github.io/releases/download/the-stealer-v3/The-Stealer-v3.zip' },
-  { title:'Gazipaşa Simülatörü', accent:'#ffb347', plat:'PC', feats:['45 bin bina, gerçek harita','Yürü, sür, uç ya da drone kullan','Arkadaşınla aynı şehirde'], cat:'Açık Dünya Simülasyonu', ver:'İlk sürüm', draw:'aero',
+  { title:'Okudoku', accent:'#f3b72e', plat:'PC · Mobil', feats:['25 ders, 272 ünite','67 etkileşimli atölye','Öğrendikçe dokunan kilim'], cat:'Ders Çalışma Sitesi', ver:'İlk sürüm', draw:'aetheria', isNew:'Yeni',
+    desc:'Lisenin dört yılı için çalışma sitesi. Üniteler Türkiye Yüzyılı Maarif Modeli\'ne göre sıralı; her birinde anlatım, elinle kurcalayabildiğin atölyeler ve test var. Öğrendiğin her konu kendi kilimine bir sıra ekler. Üyelik istemez.',
+    chips:['HTML','CSS','JavaScript'], file:'projeler/okudoku/index.html' },
+  { title:'Gazipaşa Simülatörü', accent:'#ffb347', plat:'PC', feats:['45 bin bina, gerçek harita','Yürü, sür, uç ya da drone kullan','Arkadaşınla aynı şehirde'], cat:'Açık Dünya Simülasyonu', ver:'İkinci sürüm', draw:'aero', isNew:true,
     desc:'Antalya\'nın Gazipaşa ilçesi, gerçek harita ve yükseklik verisiyle tarayıcıda. Sokaklarında yürü, sahil yolunda araba sür, uçakla dağların üstünden geç ya da drone ile gez. Saati ve havayı kendin seç, istersen bir arkadaşını oda koduyla yanına çağır.',
     chips:['Three.js','OpenStreetMap','WebRTC'], file:'projeler/gazipasa.html' },
   { title:'ZENİT', accent:'#3ef6ff', plat:'PC · Mobil', feats:['Duvar koşusu ve kayma','Sekiz bölüm, hayalet koşu','Telefonda dokunmatik kontrol'], cat:'3D Parkur Oyunu', ver:'Sürüm 2', draw:'zenit',
@@ -1041,11 +1055,11 @@ const PROJECTS = [
   { title:'Aetheria', accent:'#b08cff', plat:'PC · Mobil', feats:['11 mini oyun','Eğlence araçları ve hikâyeler','Müzik stüdyosu ve zen modu'], cat:'Web Deneyimi', ver:'Update 2', draw:'aetheria',
     desc:'Sıkılmanın yasak olduğu bir dijital evren, baştan yenilendi. Neon Yılan ve Kristal 2048 gibi 11 mini oyun, çark, sihirli 8 top ve emoji bulmacası gibi eğlence araçları, seçimli hikâyeler, ritim kurabildiğin bir müzik stüdyosu, nefes ve pomodoro ile zen modu, temalar ve Ctrl K ile hızlı arama.',
     chips:['Tailwind','Web Audio','Mobil'], file:'projeler/aetheria.html' },
-  { title:'Küllerin Saltanatı', accent:'#ff7a3d', plat:'PC · Mobil', feats:['Arkadaşlarınla co-op','Sekiz boss, dört farklı son','Kilitlenmeli dövüş ve büyüler'], cat:'Açık Dünya RPG', ver:'Final 4', draw:'fantasy',
+  { title:'Küllerin Saltanatı', accent:'#ff7a3d', plat:'PC · Mobil', feats:['Arkadaşlarınla co-op','Sekiz boss, dört farklı son','Kilitlenmeli dövüş ve büyüler'], cat:'Açık Dünya RPG', ver:'Final 4.1', draw:'fantasy', isNew:true,
     desc:'Ebedi gecenin altında, arkadaşlarınla da oynayabildiğin birinci şahıs dark fantasy dünyası. Final 4 ile dünyası baştan kuruldu: tutulmuş bir güneş, gerçek dokular ve kayıtlı sesler, sekiz yeni keşif noktası, kim olduğunu hatırlatan yankılar ve dört farklı son.',
     chips:['Three.js','RPG','Co-op'], file:'projeler/kullerin-saltanati.html' },
-  { title:'Portal Silahı: Çoklu Evren', accent:'#7cff5a', plat:'PC · Mobil', feats:['50 paralel evren','Aynı evrende portal çifti','Arkadaşlarınla çevrim içi'], cat:'Keşif Oyunu', ver:'Update 9', draw:'portal',
-    desc:'Rick Sanchez\'in portal silahını al ve 50 paralel evren arasında zıpla. Bu güncellemeyle Mars kolonisi, Dinozor Vadisi, Korsan Koyu ve Küllerin Katedrali gibi on beş yeni evren geldi; artık aynı evrenin içine de iki portal açabilir, topladığın Schmeckle\'larla silahını geliştirebilirsin.',
+  { title:'Portal Silahı: Çoklu Evren', accent:'#7cff5a', plat:'PC · Mobil', feats:['50 paralel evren','Aynı evrende portal çifti','Arkadaşlarınla çevrim içi'], cat:'Keşif Oyunu', ver:'Update 9.1', draw:'portal', isNew:true,
+    desc:'Rick Sanchez\'in portal silahını al ve 50 paralel evren arasında zıpla. Update 9 ile Mars kolonisi, Dinozor Vadisi, Korsan Koyu ve Küllerin Katedrali gibi on beş yeni evren geldi; artık aynı evrenin içine de iki portal açabilir, topladığın Schmeckle\'larla silahını geliştirebilirsin.',
     chips:['Three.js','Çok oyunculu','Shader'], file:'projeler/portal-silahi.html' },
 ];
 
@@ -1061,10 +1075,20 @@ const DETAILS = {
       ['Hikâye',['Dört gece, bir gündüz ve karlar altında bir köy','Halil, Aylin ve 1974\'te ses kaydeden Nermin Soylu','Notlar, kasetler ve hepsini tutan bir defter','Kararlarına ve cevap verdiğin seslere göre altı son']],
       ['Canavar',['Sesle avlanır: koşarsan duyar, çömelirsen kaçırır','Duyduğu sesleri taklit edip seni çağırır','Hep aynı dolaba saklanırsan öğrenir','Teybi uzağa bırakırsan sesine gider']],
       ['Ayarlar',['Hikâye, Normal ve Kâbus zorlukları','Tuşların hepsi değiştirilebilir, oyun kolu desteklenir','Altyazı boyutu, renk filtresi, yanıp sönen ışıkları kapatma','İlk açılışta görüntü kalitesini ekran kartına göre seçer']]] },
-  'Gazipaşa Simülatörü': { id:'gazipasa', rel:'gazipasa-1', shots:['Sahil yakınında portakal ağaçları','Uçakla sahilin ve dağların üstünde','Gece, pencereler ve sokak lambaları yanınca','Kumsal ve Akdeniz','Drone ile parkın ve kavşağın üstünde','Havalimanı ve seralar','Yağmurda şehir merkezi','Büyük harita: tıkladığın yere gidersin'],
+  'Okudoku': { id:'okudoku', rel:'okudoku-1', shots:['Ana sayfa','Atölye: elinle kurcaladığın deneyler','Bir ünitenin içi','Kendi kilimin','Tekrar kartları','Sınav hazırlama'],
+    about:['Ders kitabını ekrana taşımak yerine konuyu elle kurcalatan bir site yapmak istedim. Bir kavramı okuduktan sonra hemen altında onu deneyebildiğin bir araç açılır, ardından test gelir.','Tasarımı Anadolu kilimlerinden geliyor. Her dersin kendi motifi var; bir konuyu bitirdiğinde o dersin renginde bir sıra dokunur. Yıl sonunda elinde kendi kilimin kalır, resmini indirebilirsin.'],
+    note:'Bağımsız bir projedir, Millî Eğitim Bakanlığı\'nın resmî sitesi değildir. İlerlemen yalnızca tarayıcında durur; başka cihaza geçerken Kilimim sayfasından yedek alabilirsin.',
+    groups:[
+      ['İçerik',['9, 10, 11 ve 12. sınıf ile seçmeli dersler','25 ders ve 272 ünite','67 etkileşimli atölye','Binin üstünde test sorusu']],
+      ['Çalışma araçları',['<b>Tekrar:</b> kavram kartlarıyla kendini yokla','<b>Sınav:</b> seçtiğin derslerden kendi sınavını hazırla','<b>Sözlük:</b> bütün kavramlar tek listede','Her yerden açılan arama']],
+      ['Kilimim',['Öğrendiğin her konu bir sıra dokur','Kilimini resim olarak indir','İlerlemeni yedekle ve geri yükle']],
+      ['Kullanım',['Üyelik, reklam ve izleme yok','Açık ve koyu görünüm','Telefonda ve bilgisayarda çalışır']]],
+    keys:[['Ctrl K','Arama']] },
+  'Gazipaşa Simülatörü': { id:'gazipasa', rel:'gazipasa-2', shots:['Sahil yakınında portakal ağaçları','Uçakla sahilin ve dağların üstünde','Gece, pencereler ve sokak lambaları yanınca','Kumsal ve Akdeniz','Drone ile parkın ve kavşağın üstünde','Havalimanı ve seralar','Yağmurda şehir merkezi','Büyük harita: tıkladığın yere gidersin','Yeni modellenen Hükümet Konağı','Otogar ve çevresi','Merkezdeki cam cepheli iş merkezi'],
     about:['Gazipaşa\'yı gerçek verilerden kurdum: yollar ve binalar haritadan, dağlar yükseklik ölçümlerinden, ağaçlar uydudan çıkarılan taç yüksekliklerinden geliyor. Haritada 45 binden fazla bina ve 5 bin yol parçası var; mahalle ve sokak adları yanından geçerken ekrana yazılıyor.','Görev ya da puan yok. Tanıdığın bir sokağı bul, sahile in, köylere çık ya da havalimanının üstünden geç.'],
     note:'Klavye ve fare gerekir, telefonda oynanmaz. Dosya 27 MB, ilk açılış biraz sürebilir; ekran kartı olan bir bilgisayar önerilir. Harita © OpenStreetMap katkıcıları (ODbL), araba modeli Ddiaz Design (CC BY-NC-SA 4.0), yükseklik verisi FABDEM (CC BY-NC-SA 4.0). Bütün kaynaklar oyundaki haritanın altında yazıyor; proje ticari değildir.',
     groups:[
+      ['Yeni sürümle gelenler',['<b>Elle modellenen yapılar:</b> Hükümet Konağı, Adalet Sarayı, Otogar, Öğretmenevi, Merkez Camii ve Atatürk Caddesi\'ndeki cam cepheli iş merkezi','Uğur Mumcu Caddesi\'nin yanında taş kemerler','Merkezde kilit taşı sokaklar, palmiyeli refüjler ve cadde ağaçları','Dere boylarında kamışlar, bahçe çitleri, bayraklar ve tabelalar']],
       ['Dört gezme biçimi',['<b>Yürü:</b> koş, zıpla, yüz; istediğin an arabaya bin','<b>Araba:</b> el freni, üç kamera ve tek tuşla yola dönüş','<b>Uçak:</b> sahilden Toroslara kadar','<b>Drone:</b> çatıların arasında ya da yukarıda']],
       ['Şehir',['Dükkânlarıyla merkez, liman, havalimanı ve seralar','Köyler, yaylalar ve antik kentler haritada adıyla yazıyor','Portakal bahçeleri ve palmiyeler','Yakından bakınca balkonlar, klimalar, güneş enerjileri ve tabelalar']],
       ['Saat ve hava',['Sabah 4\'ten gece yarısına kadar saati sürükleyerek değiştir','Karanlıkta pencereler ve sokak lambaları yanar','Tek tuşla yağmur']],
@@ -1152,18 +1176,20 @@ const DETAILS = {
       ['Eğlence ve hikâye',['Kaderin Çarkı, Sihirli Küre ve emoji bulmacası','Taş kâğıt makas, zar, yazı tura','Şakalar, bilmeceler ve bahane üreteci','Seçimlerine göre değişen hikâyeler']],
       ['Ses ve sakinlik',['Dört canlı synth istasyonu, hiç MP3 yok','Ritim kurduğun adım dizici ve Kristal Piyano','Parçacıklarla oynanan Galaksi Havuzu','Nefes egzersizi, pomodoro ve notlar']]],
     keys:[['Ctrl K','Hızlı arama'],['1 – 8','Sayfalar arası geçiş']] },
-  'Küllerin Saltanatı': { id:'kullerin-saltanati', rel:'kullerin-saltanati-final4', shots:['Ana menü','Kül Köyü ve tutulmuş güneş','Vaelholme Kalesi\'nin kapısı','Sönmüş Işık Manastırı','Kuzgun Hisarı','Boss: Boreas','Solgun Mantar Korusu','Vaelholme Diyarı haritası'],
+  'Küllerin Saltanatı': { id:'kullerin-saltanati', rel:'kullerin-saltanati-final4.1', shots:['Ana menü','Kül Köyü ve tutulmuş güneş','Vaelholme Kalesi\'nin kapısı','Sönmüş Işık Manastırı','Kuzgun Hisarı','Boss: Boreas','Solgun Mantar Korusu','Vaelholme Diyarı haritası'],
     about:['Kral Malakor ölümsüzlük için güneşi geceye sattı. Yüz yıldır sabah olmadı. Sen Kül Köyü\'nde küllerin içinden uyandın ve elinde bir sürgünün kılıcı var.','Dövüş sabır ister: düşmanını izle, doğru anda siper al, sendelediğinde infaz et. Öldüğünde ruhların düştüğün yerde kalır, geri almak sana düşer.'],
     groups:[
       ['Bölgeler',['Kül Köyü ve Küllü Ovalar','Fısıltılı Sis Ormanı ve Çürümüş Cadı Bataklığı','Kara Göl, Unutulmuş Katakomp ve Donmuş Ejderha Sırtı','Kor Yarığı, Kemik Çölü ve Solgun Mantar Korusu','Vaelholme Kalesi']],
       ['Final 4 ile gelenler',['<b>Yeni yerler:</b> Sönmüş Işık Manastırı, Kuzgun Hisarı, Yanık Köy Harrow, Batık Çan Kulesi, Darağacı Tepesi, Son Sancak Meydanı, Kehanet Çemberi ve Sönmüş Şapel','<b>Yankılar:</b> dünyaya dağılmış yedi yankıya dokun, ölmeden önce kim olduğunu hatırla','Köylülerle yeni konuşmalar, seçimlerinin değiştirdiği görevler ve üç efsanevi av','Baştan modellenen yaratıklar, silahlar ve yapılar; gerçek kayıtlardan sesler','Yenilenen menü, heybe, harita ve kodeks']],
+      ['4.1 ile düzelen',['Birlikte oynarken gelen isim, seviye ve sohbet bilgileri artık denetleniyor; bozuk bir ileti oyunu durduramıyor']],
       ['Sekiz boss',['Morghul, Vargoth, Azrael ve Boreas','Ignar, Tharok ve Mycella','Malakor, Ebedi Gecenin Hükümdarı']],
       ['Karakterin',['Kor Topu\'ndan Hiçlik Kuyusu\'na on iki büyü','Güç, çeviklik, dayanıklılık ve zekâ; rastgele özellikli ekipman','Simya, silah güçlendirme ve sunaklar arası seyahat','Görevler, ahitler, Kayıp Sayfalar ve dört farklı son','Arkadaşlarınla co-op']]],
     keys:[['W A S D','Hareket'],['Sol tık','Saldırı kombosu'],['Sağ tık','Siper, doğru anda Kusursuz Siper'],['Q / Ctrl','Kaçın'],['F','İnfaz'],['R','Kül Şişesi'],['1 – 4','Büyüler'],['T','Hedefe kilitlen'],['X','Kül Öfkesi'],['I · K · J · M','Heybe, büyüler, görevler, harita']] },
-  'Portal Silahı: Çoklu Evren': { id:'portal-silahi', rel:'portal-silahi-u9', shots:['C-137: Rick\'in garajı','Arınma Gecesi Köyü','Mars Kolonisi Ares IV','Kristal Mağaralar','Uzaylı Piramitleri','Backrooms Seviye 5: Dehşet Oteli','Küllerin Katedrali','Evren haritası'],
+  'Portal Silahı: Çoklu Evren': { id:'portal-silahi', rel:'portal-silahi-u9.1', shots:['C-137: Rick\'in garajı','Arınma Gecesi Köyü','Mars Kolonisi Ares IV','Kristal Mağaralar','Uzaylı Piramitleri','Backrooms Seviye 5: Dehşet Oteli','Küllerin Katedrali','Evren haritası'],
     about:['Garajda başlarsın, elinde portal silahı. Tekerlekle bir evren seç, tetiğe bas ve yeşil girdabın içinden geç. Her evrenin kendi gökyüzü, yerçekimi ve sakinleri var.','Uzay Kruvazörü\'ne binip portaldan uçarak da geçebilirsin.'],
     groups:[
       ['Update 9 ile gelenler',['<b>On beş yeni evren:</b> Arınma Gecesi Köyü, Hikâye Treni, Kablo Stüdyosu, Mikroevren Aküsü, Dehşet Oteli, Son Metro İstasyonu, Gökyüzü Adaları, Kristal Mağaralar, Mars Kolonisi, Dinozor Vadisi, Uzaylı Piramitleri, Korsan Koyu, Küllerin Katedrali, Düşen Bloklar Şehri ve Şüpheli Uzay Gemisi','<b>Portal çifti:</b> aynı evrende biri mavi, biri turuncu iki kapı aç, birinden girip öbüründen çık','<b>Mağaza:</b> her evrende saklı on iki Schmeckle\'ı topla; bot, silah kaplaması ve yeni portal sıvıları al','Başarımlar, fotoğraf modu ve aranabilen evren haritası','Havada jet zıplaması ve koşarken kayma','Yenilenen ışık, gölge ve yansımalar, rüzgârda sallanan çimen, evrene göre değişen müzik']],
+      ['Update 9.1 ile düzelen',['Birlikte oynarken gelen bilgiler artık denetleniyor; kimse bir başkasının adına konuşamıyor','Bir odaya en fazla 24 oyuncu girebiliyor']],
       ['50 evrenden bazıları',['<b>Rick ve Morty:</b> Citadel, Blips and Chitz, Cronenberg Dünyası, Froopyland, Jerryboree, Gazorpazorp','<b>Liminal:</b> Backrooms seviyeleri, Poolrooms, Ölü AVM','<b>Bilim kurgu:</b> Neo-Cyberpunk 2099, Synthwave Outrun, Gargantua İstasyonu, Torii Tapınağı','<b>Oyun dünyaları:</b> Mantar Krallığı, Test Odası 19, Halka Dünyası, Gökkuşağı Yolu']],
       ['Neden gezmeye devam edersin?',['Her evrende saklı bir Mega Tohum','Etkileşime girebildiğin kapılar, makineler ve karakterler','Oda koduyla arkadaşlarınla aynı evrende buluşma ve sohbet','Üç grafik ayarı: Performans, Dengeli ve Ultra']]],
     keys:[['W A S D','Hareket'],['Sol tık','Portal aç'],['1 / 2','Evren portalı, portal çifti'],['Tekerlek','Hedef evren'],['Tab','Evren haritası'],['Space','Zıpla, havada jet'],['C','Çömel, koşarken kay'],['G','Etkileşim'],['J','Mağaza'],['P','Fotoğraf çek'],['T','Sohbet'],['N','Portal rengi'],['Esc','Menü']] },
@@ -1248,9 +1274,10 @@ const LOG = [
   ['25 Ara', ['Skin Stealer — v8.5.0', 'Küllerin Saltanatı — Final 4', 'Gazipaşa Simülatörü — ilk sürüm', 'Mih Converter — 1.0', 'Kişisel site — Update 41, 42, 43']],
   ['26 Ara', ['Portal Silahı — Update 9', 'Kişisel site — Update 44, 45, 46, 47']],
   ['27 Ara', []],
-  ['28 Ara', ['The Stealer — v3', 'Kişisel site — Update 48, 49']]
+  ['28 Ara', ['The Stealer — v3', 'Kişisel site — Update 48, 49']],
+  ['29 Ara', ['Skin Stealer — v8.6.0', 'Gazipaşa Simülatörü — ikinci sürüm', 'Portal Silahı — Update 9.1', 'Küllerin Saltanatı — Final 4.1', 'Okudoku — ilk sürüm', 'Kişisel site — Update 50']]
 ];
-const LOG_COUNTS = [1, 7, 0, 2, 9, 4, 0, 4, 1, 0, 2, 4, 4, 5, 10, 0, 0, 0, 0, 0, 3, 1, 6, 5, 4, 6, 1, 6, 1, 2, 2, 3, 0, 6, 4, 1, 3, 6, 3, 3, 0, 0, 2, 2, 3, 2, 5, 0, 0, 0, 1, 2, 5, 5, 0, 3, 1, 1, 2, 6, 5, 1, 2, 2, 0, 1, 3, 1, 0, 0, 3, 2, 7, 5, 0, 3];
+const LOG_COUNTS = [1, 7, 0, 2, 9, 4, 0, 4, 1, 0, 2, 4, 4, 5, 10, 0, 0, 0, 0, 0, 3, 1, 6, 5, 4, 6, 1, 6, 1, 2, 2, 3, 0, 6, 4, 1, 3, 6, 3, 3, 0, 0, 2, 2, 3, 2, 5, 0, 0, 0, 1, 2, 5, 5, 0, 3, 1, 1, 2, 6, 5, 1, 2, 2, 0, 1, 3, 1, 0, 0, 3, 2, 7, 5, 0, 3, 6];
 /* ======================================================
    MODEL KIT: every miniature is built from code, no model files
    ====================================================== */
@@ -2018,6 +2045,56 @@ Object.assign(WORLDS, {
         A.forEach((o, i) => { const u = (t * .1 + i / 4) % 1, x = -2.0 + u * 4, inn = x < 0, o2 = B[i], q = inn ? o : o2, e = smooth((x + 2) * 4) * smooth((2 - x) * 4); o.visible = inn; o2.visible = !inn; q.position.set(x, .56 + (inn ? 0 : Math.abs(Math.sin(t * 3 + i)) * .05), .55); q.rotation.y = inn ? 0 : Math.sin(t * 1.5 + i) * .25; q.scale.setScalar(e + .0001); });
         const c = (t * .4) % 1, hit = c < .16 ? smooth(c / .16) : 1 - smooth((c - .16) / .6); big.position.y = 2.78 - hit * .42; big.rotation.y = t * .3; } };
   },
+
+  // the study site: a loom that weaves one more row for everything you learn
+  'Okudoku'({ kit, part, motes }) {
+    const g = new T.Group(), k = kit(), r = rng(912), red = '#c8233a', blue = '#2c3a9e', gold = '#f3b72e', cream = '#f4ead6', dark = '#141230', wood = '#8a5a34', wood2 = '#6d4527';
+    k.base('#262452', '#c8233a', '#8f1628');
+    // border stitches along the rug it all stands on
+    for (let i = 0; i < 27; i++) for (const s of [-1, 1]) { const x = -1.82 + i * .14, c = i % 4 < 2 ? gold : cream; k.on(.1, .012, .1, c, x, 0, s * 1.92, { r: 0 }); if (i > 0 && i < 26) k.on(.1, .012, .1, c, s * 1.92, 0, x, { r: 0 }); }
+    // the loom
+    const lz = -.82, W = 29, H = 30, S = .07, y0 = .42, x0 = -(W - 1) / 2 * S;
+    for (const s of [-1, 1]) { k.on(.14, 2.86, .16, wood, s * 1.24, 0, lz, { r: .03 }); k.on(.16, .1, .95, wood2, s * 1.24, 0, lz + .1, { r: .03 }); k.box(.09, 1.0, .09, wood2, s * 1.24, .5, lz + .3, { rx: -.5, r: .02 }); k.sph(.1, gold, s * 1.24, 2.93, lz, { seg: 16, m: 'gloss' }); }
+    for (const y of [.33, 2.66]) { k.cyl(.075, .075, 2.86, wood2, 0, y - 1.43, lz, { rz: Math.PI / 2, seg: 18 }); for (const s of [-1, 1]) k.cyl(.11, .11, .06, gold, s * 1.4, y - .03, lz, { rz: Math.PI / 2, seg: 18, m: 'gloss' }); }
+    for (let i = 0; i < W; i++) k.on(.012, 2.26, .012, '#e9dfca', x0 + i * S, .4, lz, { r: 0 });
+    k.on(2.4, .05, .05, wood, 0, 2.42, lz + .06, { r: .01 });
+    // books, spine out, the four years of school
+    [[red, .92, .2], [blue, .84, .17], [gold, .88, .15], ['#2f8f6b', .74, .19]].reduce((y, [c, w, h], i) => { const ry = [.08, -.1, .16, -.22][i], x = -1.24, z = .92; k.on(w, h, .64, c, x, y, z, { r: .02, ry, m: 'gloss' }); k.on(w - .05, h - .06, .645, '#f7f1e4', x + .03, y + .03, z + .006, { r: 0, ry }); k.on(w, .028, .665, c, x, y, z, { r: 0, ry }); k.on(w, .028, .665, c, x, y + h - .028, z, { r: 0, ry }); return y + h; }, 0);
+    // an open one in the middle
+    for (const s of [-1, 1]) { k.box(.56, .05, .72, dark, .08 + s * .28, .06, 1.12, { r: .01, rz: s * .07 }); k.box(.53, .05, .67, '#fbf6ea', .08 + s * .275, .1, 1.12, { r: .01, rz: s * .07 }); for (let i = 0; i < 6; i++) k.box(i % 3 === 2 ? .24 : .38, .006, .024, i ? '#9aa0b8' : red, .08 + s * .275 - (i % 3 === 2 ? .07 : 0), .128 + .0, .88 + i * .09, { r: 0, rz: s * .07 }); }
+    // the workshop corner: a flask on its stand
+    const fx0 = 1.32, fz = .86; k.cyl(.34, .36, .05, dark, fx0, 0, fz, { m: 'gloss' }); k.on(.04, 1.1, .04, '#aab4c4', fx0 + .26, .04, fz - .12, { r: 0, m: 'metal' }); k.box(.3, .03, .03, '#aab4c4', fx0 + .12, .86, fz - .08, { r: 0, m: 'metal', ry: .35 });
+    k.cone(.29, .42, blue, fx0, .1, fz, { seg: 28, m: 'gloss' }); k.cyl(.075, .32, .52, '#dfeaff', fx0, .07, fz, { m: 'glass' }); k.cyl(.075, .075, .34, '#dfeaff', fx0, .59, fz, { m: 'glass' }); k.tor(.08, .016, '#dfeaff', fx0, .93, fz, { rx: Math.PI / 2, m: 'gloss' });
+    k.build(g);
+    // the kilim, stitch by stitch from the bottom up
+    const star = ['.......#', '......##', '#....###', '##..####', '.######.', '..####.#', '.####.##', '####.##.'], horn = ['.#####..', '#.....#.', '#.###.#.', '#.#.#.#.', '#.#...#.', '#.#####.', '.#.....#', '..######'];
+    const cell = (x, y) => {
+      const e = Math.min(y, H - 1 - y), cx = Math.abs(x - 14);
+      if (e < 1) return x % 2 ? cream : red;
+      if (e < 6) { const z = Math.abs((x + 1) % 6 - 3); return e - 1 === z ? gold : e - 1 < z ? blue : dark; }
+      if (e < 7) return x % 4 < 2 ? gold : dark;
+      const my = y - 7, q = my > 7 ? 15 - my : my; // sixteen rows of field
+      if (cx < 8 && q >= 0 && q < 8 && star[q][7 - cx] === '#') return cx + (7 - q) < 4 ? gold : cream;
+      const hx = cx - 9; if (hx >= 0 && hx < 6 && q > 0 && horn[Math.min(7, q)][hx] === '#') return dark;
+      return red;
+    };
+    const rug = part(g, q => { for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const v = .94 + r() * .1 - (y % 2) * .04; q.add(new T.BoxGeometry(S * .98, S * .96, .034), cell(x, y), x0 + x * S, y0 + y * S, lz, { hot: v }); } });
+    const cloth = rug.children[0].geometry, per = cloth.attributes.position.count / (W * H);
+    const shuttle = part(g, q => { q.sph(.07, wood, 0, 0, 0, { sx: 2.6, sz: .8, seg: 16, m: 'gloss' }); q.cyl(.034, .034, .2, red, 0, -.1, .045, { rz: Math.PI / 2, seg: 12 }); }, 0, 1, lz + .1);
+    const ball = (c, c2, R, x, z) => part(g, q => { q.sph(R, c, 0, 0, 0, { seg: 22 }); for (let i = 0; i < 9; i++) q.tor(R * .985, R * .055, i % 3 ? c : c2, 0, 0, 0, { rx: r() * 3, ry: r() * 3, seg: 6, arcs: 36 }); }, x, R, z);
+    const balls = [ball(gold, '#ffd77a', .2, .62, .28), ball(red, '#ec5a6c', .17, .2, .16), ball('#4a5bd0', '#8794ea', .15, -.42, .22)];
+    const atom = part(g, q => { q.sph(.075, gold, 0, 0, 0, { seg: 16, m: 'glow' }); for (let i = 0; i < 3; i++) q.tor(.3, .01, cream, 0, 0, 0, { rx: Math.PI / 2 + .3, ry: i * TAU / 6 * 2, m: 'glow', seg: 6, arcs: 44 }); }, 1.32, 1.42, .86);
+    const e3 = [0, 1, 2].map(i => part(atom, q => q.sph(.036, ['#ff7486', '#9fb0ff', gold][i], 0, 0, 0, { seg: 10, m: 'glow' }))), v = new T.Vector3(), eu = new T.Euler();
+    const bub = motes(g, 16, '#c9d6ff', 1.8, [.3, .8, .3], [0, .3, 0], { x: 1.32, y: .3, z: .86 }), dust = motes(g, 26, '#ffe2a0', 1.5, [3.6, 2.4, 1.6], [.03, .05, .02], { z: -.2, op: .4 });
+    return { g, sky: ['#0d0b26', '#2c2a7c', '#c8485a'], ink: 'light', acc: '#ffc94f', key: ['#fff0dc', 1.1], lamp: ['#ffb45c', 1.5, [.2, 1.5, 1.3]],
+      tick(t, dt, f, d) {
+        const u = t % 26 / 26, rows = u < .8 ? 8 + u / .8 * (H - 8) : H, full = Math.min(H, Math.floor(rows)), part1 = rows - full, side = full % 2 ? 1 - part1 : part1; // each row is one pass of the shuttle
+        const fold = u > .95 ? smooth((u - .95) / .05) : 0; cloth.setDrawRange(0, Math.round((full * W) * per * (1 - fold * (1 - 8 / H)) / (W * per)) * W * per);
+        shuttle.visible = u < .8; shuttle.position.set((side - .5) * (W * S + .1), y0 + full * S, lz + .1);
+        balls.forEach((o, i) => { o.rotation.z = (i % 2 ? 1 : -1) * Math.sin(t * .5 + i) * .5; });
+        atom.rotation.y = t * .5; atom.position.y = 1.42 + Math.sin(t * 1.3) * .04; e3.forEach((o, i) => { const a = t * 2.2 + i * 2.1; eu.set(Math.PI / 2 + .3, i * TAU / 3, 0); o.position.copy(v.set(Math.cos(a) * .3, Math.sin(a) * .3, 0).applyEuler(eu)); });
+        bub.tick(t, d); dust.tick(t, d); } };
+  },
 });
 /* ======================================================
    NEW YEAR: what the "Yılbaşı" theme adds to the scene. An island with a decorated tree in the middle of the
@@ -2297,7 +2374,7 @@ function createStage(canvas, projects, log, prefs) {
     hero: () => wide ? { p: v3(0, 12.8, 52.3), l: v3(0, .45, 0), ox: 0, oy: .05, f: 30, sh: 23.3 } : { p: v3(0, 22.2, 66.7), l: v3(0, 1.3, 0), ox: 0, oy: .115, f: 30, sh: 23.3 },
     worlds: () => { const s = clamp((vw / vh - .95) / .75); return wide ? { p: v3(0, 4.6, RAD + 11.2 + (1 - s) * 2.5), l: v3(0, 1.32, RAD), ox: -.15 - s * .035, oy: 0, f: 30, sh: 3.7 } : { p: v3(0, 5, RAD + 17.4 + clamp(.52 - vw / vh, 0, .2) * 22), l: v3(0, 1.4, RAD), ox: 0, oy: .225, f: 30, sh: 3.7 }; },
     about: () => ({ p: v3(0, 16.7, 86.8), l: v3(0, 0, 0), ox: 0, oy: -.85, f: 30, sh: 23.3 }),
-    log: () => wide ? { p: v3(9.9, -70.2, 16.4), l: v3(0, -79.2, .1), ox: .0, oy: -.125, f: 30, sh: 7 } : { p: v3(15.5, -62.5, 25), l: v3(0, -79.6, .2), ox: 0, oy: -.06, f: 30, sh: 7 },
+    log: () => wide ? { p: v3(0, -79.2, .1).addScaledVector(v3(9.9, 9, 16.3), 1.05 + clamp((1440 - vw) / 1000, 0, .32)), l: v3(0, -79.2, .1), ox: .0, oy: -.125, f: 30, sh: 7 } : { p: v3(15.5, -62.5, 25), l: v3(0, -79.6, .2), ox: 0, oy: -.06, f: 30, sh: 7 },
     journey: () => ({ p: v3(0, 16.7, wide ? 77.9 : 82.3), l: v3(0, 0, 0), ox: 0, oy: (wide ? -.4 : -.33) + st.jy, f: 30, sh: 23.3 }),
     contact: () => views.worlds(),
   };
@@ -2331,7 +2408,7 @@ function createStage(canvas, projects, log, prefs) {
     hero() { if (st.xm < .001) return narrow.hero_(0); const b = narrow.hero_(1); if (st.xm > .999) return b; const a = narrow.hero_(0), m = smooth(st.xm), d = a.d + (b.d - a.d) * m; return Object.assign({}, a, { d, p: a.l.clone().addScaledVector(a.f, -d), ox: a.ox + (b.ox - a.ox) * m, oy: a.oy + (b.oy - a.oy) * m }); },
     hero_(x) { const [t, b] = st.box.hero, h = nameH(t, b)[1]; return Object.assign({ sh: 23.3 }, fit('h' + x, wide ? v3(0, 9.4, 52) : v3(0, 11, 66), v3(0, 1.3, 0), [v3(0, -1, RAD + 2.6), v3(0, 3.6, -RAD), v3(0, 3.2, RAD), ...(x ? [v3(0, 6.95, 0)] : []), ...(wide ? [v3(-RAD - 2.6, 1, 0), v3(RAD + 2.6, 1, 0)] : [])], t + h * (wide ? 1.02 : .97), b, wide ? vw * .97 : 1e6)); },
     worlds() { const B = st.box.worlds, p = clamp(st.p, 0, B.length - 1), i = Math.floor(p), j = Math.min(B.length - 1, i + 1); return Object.assign({ f: 30, sh: 3.7 }, mixFit(fitWorld('w' + i, B[i], tall[i] || 3.3), fitWorld('w' + j, B[j], tall[j] || 3.3), p - i)); },
-    log() { const g = v3(0, -80, 0), P = []; [-CW, CW].forEach(x => [-3.4, 3.4].forEach(z => { P.push(v3(x, -80.3, z), v3(x * .8, -77.6, z * .8)); })); return Object.assign({ f: 30, sh: 7 }, fit('l', v3(15.5, 17.1, 24.8), g, P, ...st.box.log, vw * .97)); },
+    log() { const g = v3(0, -80, 0), P = []; [-CW, CW].forEach(x => [-3.4, 3.4].forEach(z => { P.push(v3(x, -80.3, z), v3(x * .8, -77.6, z * .8)); })); P.push(v3(-CW * .45, -76.2, -3.2)); return Object.assign({ f: 30, sh: 7 }, fit('l', v3(15.5, 17.1, 24.8), g, P, ...st.box.log, vw * .97)); },
     journey() { const o = fit('j' + (st.pal === 'yilbasi'), v3(0, 15, 82), v3(0, 0, 0), [v3(0, -1, RAD + 2.6), v3(0, 4, -RAD), v3(0, st.pal === 'yilbasi' ? 6.7 : 4, 0)], ...st.box.journey, 1e6); return { f: 30, sh: 23.3, p: o.p, l: o.l, ox: 0, oy: o.oy + st.jy }; },
     contact() { const o = fitWorld('c', st.box.contact, 4.7); return { f: 30, sh: 3.7, p: o.p, l: o.l, ox: o.ox, oy: o.oy + (st.cy || 0) }; },
   };
@@ -2494,13 +2571,13 @@ const store = { get(k, d) { try { return localStorage.getItem(k) ?? d; } catch (
 const prefs = { quality: store.get('q', 'auto'), smooth: store.get('smooth', '1') === '1', gl: store.get('gl', '1') === '1', pal: root.dataset.pal, air: store.get('hava', ''), text: store.get('yazi', 'n'), anim: store.get('anim', '1') === '1', intro: store.get('acilis', '1') === '1' };
 if (!SKIES[prefs.pal]) prefs.pal = 'okyanus'; root.dataset.pal = prefs.pal; reduce = sysReduce || !prefs.anim;
 const kindOf = p => p.mod ? 'mod' : p.app ? 'app' : 'web';
-const goWord = p => p.mod ? 'Kur' : p.app ? 'İndir' : p.cat === 'Web Deneyimi' ? 'Aç' : 'Oyna';
+const goWord = p => p.mod ? 'Kur' : p.app ? 'İndir' : /^(Web|Ders)/.test(p.cat) ? 'Aç' : 'Oyna';
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg>';
 $$('.x,.lb .c').forEach(b => { b.innerHTML = X; });
 PROJECTS.forEach(p => { p.id = DETAILS[p.title].id; });
 /* ---- the release log, shared by the city and the project texts ---- */
-const LOGC = { 'Skin Stealer': '#4fae5b', 'JoJo': '#a259e6', 'Backrooms': '#dcb93e', 'Portal Silahı': '#7bdc3f', 'Küllerin Saltanatı': '#e0592a', 'Aero Drift': '#35a7f0', 'AeroSim': '#1fb79b', 'Aetheria': '#ff7ab8', 'ZENİT': '#3b57d9', 'Instalerry': '#f2446f', 'Klima Kontrol': '#74d4ef', 'gatitles': '#ff9d2e', 'Pardux': '#b4d92b', 'Emo': '#8b7bff', 'Superliminal': '#f08f73', 'Weirdmageddon': '#b3302c', 'Singularity': '#3a2f4a', 'Gazipaşa': '#f7b27a', 'Mih Converter': '#7a8794', 'The Stealer': '#8f1d24', 'Kişisel site': '#fbfaf5' };
+const LOGC = { 'Skin Stealer': '#4fae5b', 'JoJo': '#a259e6', 'Backrooms': '#dcb93e', 'Portal Silahı': '#7bdc3f', 'Küllerin Saltanatı': '#e0592a', 'Aero Drift': '#35a7f0', 'AeroSim': '#1fb79b', 'Aetheria': '#ff7ab8', 'ZENİT': '#3b57d9', 'Instalerry': '#f2446f', 'Klima Kontrol': '#74d4ef', 'gatitles': '#ff9d2e', 'Pardux': '#b4d92b', 'Emo': '#8b7bff', 'Superliminal': '#f08f73', 'Weirdmageddon': '#b3302c', 'Singularity': '#3a2f4a', 'Gazipaşa': '#f7b27a', 'Mih Converter': '#7a8794', 'Okudoku': '#c8485a', 'The Stealer': '#8f1d24', 'Kişisel site': '#fbfaf5' };
 const DAYS = LOG.map(([d, items], i) => {
   const list = items.map(s => { const p = Object.keys(LOGC).find(k => s.startsWith(k)) || 'Kişisel site'; return { s: s.replace(" — ", " "), p, c: LOGC[p], n: s.split(',').length }; });
   const blocks = list.flatMap(o => Array.from({ length: o.n }, () => ({ c: o.c, p: o.p })));

@@ -8,7 +8,7 @@
 
 [Türkçe](#türkçe) · [English](#english)
 
-<a href="https://emir-yalcin.github.io/"><img src="projeler/ss/kapak.jpg" alt="Emir Yalçın: 20 minyatür dünya" width="860"></a>
+<a href="https://emir-yalcin.github.io/"><img src="projeler/ss/kapak.jpg" alt="Emir Yalçın: 21 minyatür dünya" width="860"></a>
 
 </div>
 
@@ -22,7 +22,7 @@ Merhaba, ben Emir. Tarayıcıda çalışan oyunlar ve simülasyonlar, Minecraft 
 
 En çok **atmosferle** uğraşmayı seviyorum. Işık, ses ve mekân tasarımıyla oyuncuya bir his yaşatmaya çalışıyorum. Bir projeyi yayınlamak benim için işin başlangıcı; Backrooms oyunum 16 güncelleme aldı. Projelerimin hepsi **Türkçe**, arayüzden eşya isimlerine kadar.
 
-Bu depo kişisel sitemi ve projelerimin en güncel hallerini barındırıyor. Bu portfolyodaki her şey 14 Ekim ile 28 Aralık 2026 arasında, 76 günde 194 sürüm olarak yayınlandı.
+Bu depo kişisel sitemi ve projelerimin en güncel hallerini barındırıyor. Bu portfolyodaki her şey 14 Ekim ile 29 Aralık 2026 arasında, 77 günde 200 sürüm olarak yayınlandı.
 
 ### Projeler
 
@@ -30,6 +30,7 @@ Bu depo kişisel sitemi ve projelerimin en güncel hallerini barındırıyor. Bu
 |---|---|---|
 | **Skin Stealer** | Minecraft 1.20.1 Forge korku modu | Java · Minecraft |
 | **The Stealer** | Türkçe seslendirmeli birinci şahıs korku oyunu | Windows |
+| **Okudoku** | Lise dersleri için etkileşimli çalışma sitesi | PC · Mobil |
 | **Gazipaşa Simülatörü** | Gerçek harita verisiyle kurulan, birlikte gezilebilen açık dünya | PC |
 | **ZENİT** | Çevrim içi yarışlı 3D parkur oyunu | PC · Mobil |
 | **Superliminal** | Zorunlu perspektif fiziği getiren Minecraft 1.20.1 Forge modu | Java · Minecraft |
@@ -49,8 +50,9 @@ Bu depo kişisel sitemi ve projelerimin en güncel hallerini barındırıyor. Bu
 | **Küllerin Saltanatı** | Birinci şahıs, co-op oynanabilen açık dünya dark fantasy RPG | PC · Mobil |
 | **Portal Silahı: Çoklu Evren** | 50 evrenli, çevrim içi oynanabilen 3D keşif oyunu | PC · Mobil |
 
-- **Skin Stealer:** Escape the Backrooms'taki Deri Hırsızı'ndan ilham alan korku modu. Öldürdüğü oyuncunun kılığına giren bir yaratık, akıl sağlığı sistemi, on üç kabus, Kabusların Efendisi ile dört fazlı final savaşı, görevli bulmacalarıyla Backrooms seviyeleri (Level Fun+, The Hub kapılar tüneli, Kararmış Banliyö, Kütüphane, rüya zinciri ve daha fazlası) ve dört gizli son: Merdivenin Dibi, Pembe Ev, Boş Şehir ve Frontrooms. Geceleri kana bulanan Frutiger Aero, müzik susunca Particilerin ava çıktığı Playland ve 26 kıyafetlik M.E.G. ekipman dolabı.
+- **Skin Stealer:** Escape the Backrooms'taki Deri Hırsızı'ndan ilham alan korku modu. Öldürdüğü oyuncunun kılığına giren bir yaratık, akıl sağlığı sistemi, on üç kabus, Kabusların Efendisi ile dört fazlı final savaşı, görevli bulmacalarıyla Backrooms seviyeleri (Level Fun+, The Hub kapılar tüneli, Kararmış Banliyö, Kütüphane, rüya zinciri ve daha fazlası) ve dört gizli son: Merdivenin Dibi, Pembe Ev, Boş Şehir ve Frontrooms. Geceleri kana bulanan Frutiger Aero, müzik susunca Particilerin ava çıktığı Playland ve 26 kıyafetlik M.E.G. ekipman dolabı. Final savaşının ara sahneleri oyunun kendi dünyasında, sinema kamerasıyla geçiyor.
 - **The Stealer:** Yankı Arşiv'de gece vardiyasında 1974 kışından kalma köy kasetlerini dinliyorsun; dışarıda duyduğu her sesi taklit eden bir şey var. Çömel, dolaba saklan, teybi yem olarak bırak. Sekiz bölüm, altı farklı son, üç zorluk, oyun kolu desteği. Konuşmalar yapay zekâ ses modeliyle üretildi, gerçek kişi sesi yok. Ani korkutma ve yanıp sönen ışıklar içerir.
+- **Okudoku:** Lisenin dört yılı için çalışma sitesi: 25 ders, 272 ünite, elinle kurcaladığın 67 atölye, testler, tekrar kartları ve sınav hazırlama. Öğrendiğin her konu kendi kilimine bir sıra dokur. Üyelik yok, ilerleme tarayıcında durur. Üniteler Türkiye Yüzyılı Maarif Modeli'ne göredir; bağımsız bir projedir, MEB'in resmî sitesi değildir.
 - **Gazipaşa Simülatörü:** Antalya'nın Gazipaşa ilçesi, gerçek harita ve yükseklik verisiyle: 45 binden fazla bina, sahil, seralar ve dağlar. Yürü, araba sür, uçak ya da drone kullan; saati ve havayı seç, arkadaşını oda koduyla çağır. Harita © OpenStreetMap katkıcıları (ODbL); öteki veri ve model kaynakları oyundaki haritanın altında, ticari değildir.
 - **ZENİT:** Akışı bozmadan koşmaya dayalı birinci şahıs parkur: duvar koşusu, duvardan sekme, kayma ve tırmanma. Sekiz bölüm, gizli kristaller, madalyalar, hayalet koşu ve arkadaşlarınla 8 kişilik çevrim içi yarış. Telefonda dokunmatik kontrollerle de oynanır.
 - **Superliminal:** Bir bloğu ya da eşyayı tut; uzağa bakınca dev, yakına bakınca minik olsun. Üstüne çık, üst üste diz, köprü kur ya da havada sabitle.
@@ -96,7 +98,7 @@ Hi, I'm Emir. I build browser games and simulations, Minecraft mods and desktop 
 
 What I enjoy most is **atmosphere**: using light, sound and level design to make the player feel something. For me, releasing a project is only the beginning; my Backrooms game has had 16 updates. All of my projects are in **Turkish**, from the interface to the item names.
 
-This repository hosts my personal website and the latest version of each project. Everything in this portfolio was released between October 14 and December 28, 2026: 194 releases in 76 days.
+This repository hosts my personal website and the latest version of each project. Everything in this portfolio was released between October 14 and December 29, 2026: 200 releases in 77 days.
 
 ### Projects
 
@@ -104,6 +106,7 @@ This repository hosts my personal website and the latest version of each project
 |---|---|---|
 | **Skin Stealer** | Horror mod for Minecraft 1.20.1 Forge | Java · Minecraft |
 | **The Stealer** | First-person horror game, fully voiced in Turkish | Windows |
+| **Okudoku** | Interactive study site for Turkish high school courses | PC · Mobile |
 | **Gazipaşa Simülatörü** | Open world built from real map data, explorable with friends | PC |
 | **ZENİT** | 3D parkour game with online races | PC · Mobile |
 | **Superliminal** | Minecraft 1.20.1 Forge mod with forced-perspective physics | Java · Minecraft |
@@ -123,8 +126,9 @@ This repository hosts my personal website and the latest version of each project
 | **Küllerin Saltanatı** | First-person open-world dark fantasy RPG with co-op | PC · Mobile |
 | **Portal Silahı: Çoklu Evren** | 3D multiverse exploration game with 50 universes and online play | PC · Mobile |
 
-- **Skin Stealer:** A horror mod inspired by the Skin Stealer from Escape the Backrooms. A creature that disguises itself as the players it kills, a sanity system, thirteen nightmares, a four-phase final fight against the Lord of Nightmares, Backrooms levels with puzzle quests (Level Fun+, The Hub tunnel of doors, a darkened suburb, a library, a chain of dreams and more) and four secret endings, plus a Frutiger Aero level that turns to blood at night, Playland and a 26-outfit M.E.G. wardrobe.
+- **Skin Stealer:** A horror mod inspired by the Skin Stealer from Escape the Backrooms. A creature that disguises itself as the players it kills, a sanity system, thirteen nightmares, a four-phase final fight against the Lord of Nightmares, Backrooms levels with puzzle quests (Level Fun+, The Hub tunnel of doors, a darkened suburb, a library, a chain of dreams and more) and four secret endings, plus a Frutiger Aero level that turns to blood at night, Playland and a 26-outfit M.E.G. wardrobe. The final fight's cutscenes play out in the game world with a cinematic camera.
 - **The Stealer:** You work the night shift at a sound archive, listening to village tapes from the winter of 1974, while something outside imitates every voice it hears. Crouch, hide in lockers, leave the recorder behind as bait. Eight chapters, six endings, three difficulty levels and gamepad support. Voices were made with an AI voice model; no real person's voice was used. Contains jump scares and flashing lights.
+- **Okudoku:** A study site for all four years of Turkish high school: 25 courses, 272 units, 67 hands-on tools, quizzes, flashcards and an exam builder. Every topic you learn weaves one more row into your own kilim. No account; progress stays in your browser. Units follow the national Maarif curriculum; this is an independent project, not an official Ministry of Education site.
 - **Gazipaşa Simülatörü:** The coastal town of Gazipaşa in Antalya, built from real map and elevation data: over 45,000 buildings, beaches, greenhouses and mountains. Walk, drive, fly a plane or a drone, pick the hour and the weather, and invite a friend with a room code. Map © OpenStreetMap contributors (ODbL); all other data and model credits are listed under the in-game map. Non-commercial.
 - **ZENİT:** A first-person parkour game about keeping your flow: wall runs, wall jumps, slides and ledge climbs. Eight levels, hidden crystals, medals, a ghost of your best run and online races for up to 8 friends. Also playable on phones with touch controls.
 - **Superliminal:** Grab any block or prop; it grows when you look far away and shrinks when you look close. Stand on it, stack it, build bridges or pin it in mid-air.

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Okudoku – Lise dersleri, ilmek ilmek</title>
+<meta name="description" content="9, 10, 11 ve 12. sınıfın bütün dersleri, Türkiye Yüzyılı Maarif Modeli ünitelerine göre: konu anlatımı, etkileşimli deneyler, çözümlü örnekler ve testler. Ücretsiz, üyeliksiz.">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://emir-yalcin.github.io/projeler/okudoku/">
+<meta property="og:title" content="Okudoku – Lise dersleri, ilmek ilmek">
+<meta property="og:description" content="Oku, dene, kendi kilimini doku. Maarif Modeli’ne göre bütün lise dersleri.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://emir-yalcin.github.io/projeler/okudoku/">
+<meta property="og:image" content="https://emir-yalcin.github.io/projeler/okudoku/gorsel/paylas.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="gorsel/simge.svg">
+<link rel="apple-touch-icon" href="gorsel/simge-192.png">
+<link rel="manifest" href="site.webmanifest">
+<script src="js/ayar.js"></script>
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+<a class="atla" href="#icerik" data-atla>İçeriğe geç</a>
+<header class="ust">
+  <a class="logo" href="#/" aria-label="Okudoku ana sayfa"><span id="logo-motif"></span><span class="ad">okudoku</span></a>
+  <nav class="siniflar" aria-label="Sınıflar"><i class="imlec"></i>
+    <a href="#/sinif/9">9</a><a href="#/sinif/10">10</a><a href="#/sinif/11">11</a><a href="#/sinif/12">12</a><a href="#/sinif/s">Seçmeli</a>
+  </nav>
+  <nav class="araclar" aria-label="Araçlar"><i class="imlec"></i>
+    <a href="#/atolye">Atölye</a><a href="#/tekrar">Tekrar</a><a href="#/sinav">Sınav</a><a href="#/sozluk">Sözlük</a><a href="#/kilim">Kilimim</a>
+  </nav>
+  <div class="ikonlar">
+  <button class="ikon" id="ara-dgm" aria-label="Ara"><svg viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm4.7 11.2L20 20"/></svg><kbd>Ctrl K</kbd></button>
+  <button class="ikon" id="tema-dgm" aria-label="Açık/koyu tema"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor"/></svg></button>
+  <button class="ikon" id="ayar-dgm" aria-label="Ayarlar" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M12 3.2 19.6 7.6v8.8L12 20.8 4.4 16.4V7.6Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+  </div>
+</header>
+<div id="okuma" aria-hidden="true" hidden></div>
+<main id="icerik" tabindex="-1"></main>
+<nav class="alt-cubuk" aria-label="Hızlı gezinme">
+  <a href="#/">Dersler</a><a href="#/atolye">Atölye</a><a href="#/tekrar">Tekrar</a><a href="#/sinav">Sınav</a><a href="#/kilim">Kilimim</a>
+</nav>
+<footer class="son"><div id="son-bant"></div>
+  <div class="ic"><p class="ad">okudoku</p><p>Lise dersleri, ilmek ilmek. Üyelik yok, reklam yok; ilerlemen yalnızca bu tarayıcıda saklanır.</p>
+  <p><a href="#/hakkinda">Müfredat ve site hakkında</a> <a href="#/sozluk">Sözlük</a> <a href="https://tymm.meb.gov.tr" rel="noopener noreferrer" target="_blank">Resmî program: tymm.meb.gov.tr</a></p></div>
+</footer>
+<button class="dgm" id="odak-kapa">Odak modundan çık</button>
+<dialog id="arama" aria-label="Arama"><form method="dialog"><input id="ara-gir" type="search" placeholder="Ünite, konu ya da kavram ara" autocomplete="off" aria-label="Arama metni"><button class="dgm ince">Kapat</button></form><div id="ara-son"></div></dialog>
+<dialog id="ayarlar" aria-labelledby="ayar-bas"><header><h2 id="ayar-bas">Ayarlar</h2><button class="ikon" type="button" data-kapa aria-label="Ayarları kapat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><div class="ayar-govde"></div></dialog>
+<div id="bildirim" role="status" aria-live="polite"></div>
+<noscript><p style="padding:2rem">Okudoku’nun çalışması için tarayıcında JavaScript açık olmalı.</p></noscript>
+<script src="js/mufredat.js"></script>
+<script src="js/motif.js"></script>
+<script src="js/metin.js"></script>
+<script src="js/atolye.js"></script>
+<script src="js/atolye-fen.js"></script>
+<script src="js/atolye-diger.js"></script>
+<script src="js/app.js"></script>
+<script src="js/gomulu.js"></script>
+</body>
+</html>

@@ -8,8 +8,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>Rick Sanchez: Portal Silahı — Çoklu Evren Kaşifi (Update 9)</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" integrity="sha384-nlUQ8ZqCbvStErob+biJNzSgltf6urV3VGqhfIfzhmg9RXmpeRm76ELw0pYnKlTR" crossorigin="anonymous"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <style>
@@ -7853,7 +7853,7 @@
         mode: 'peer', connected: false, connecting: false, isHost: false, room: '',
         id: Math.random().toString(36).slice(2, 10),
         name: (() => { try { return localStorage.getItem('rickPortalGun.mpName') || ''; } catch (e) { return ''; } })() || ('Rick-' + (100 + Math.random() * 900 | 0)),
-        color: (() => { try { return localStorage.getItem('rickPortalGun.mpColor') || ''; } catch (e) { return ''; } })() || MP_COLORS[(Math.random() * MP_COLORS.length) | 0],
+        color: (() => { try { const c = localStorage.getItem('rickPortalGun.mpColor'); return MP_COLORS.includes(c) ? c : ''; } catch (e) { return ''; } })() || MP_COLORS[(Math.random() * MP_COLORS.length) | 0],
         peer: null, conns: new Map(), hostConn: null, bc: null,
         players: new Map(), sendAcc: 0, hiAcc: 0, lastState: '', pendingSpawn: null, connectTimer: null
     };
@@ -7955,9 +7955,24 @@
         refreshMpUI();
     };
 
-    // ---- incoming messages
+    // ---- incoming messages: whatever arrives was written by someone else's browser, so only the expected shapes pass
+    const mpHex = (c) => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c) ? c : '#ffffff';
+    const mpNum = (v, m) => Number.isFinite(v) && Math.abs(v) <= m;
+    const mpUni = (v) => Number.isInteger(v) && v >= 0 && v < UNIVERSES.length;
+    function mpValid(m) {
+        if (!m || typeof m !== 'object' || typeof m.id !== 'string' || !/^[a-z0-9]{1,16}$/i.test(m.id)) return false;
+        switch (m.t) {
+            case 'hi': m.name = String(m.name || '???').slice(0, 16); m.color = mpHex(m.color); return true;
+            case 'st': return Number.isInteger(m.u) && mpNum(m.x, 1e5) && mpNum(m.y, 1e5) && mpNum(m.z, 1e5) && mpNum(m.yw, 1e4) && (m.r === undefined || mpNum(m.r, 100));
+            case 'portal': return mpUni(m.u) && mpUni(m.tgt) && ['x', 'y', 'z', 'fx', 'fz'].every(k => mpNum(m[k], 1e5));
+            case 'chat': m.name = String(m.name || '???').slice(0, 16); m.text = String(m.text).slice(0, 160); return true;
+            case 'pclose': case 'bye': return true;
+        }
+        return false;
+    }
     MP.handle = function (msg, conn) {
-        if (!msg || typeof msg !== 'object' || !msg.id || msg.id === this.id) return;
+        if (!mpValid(msg) || msg.id === this.id) return;
+        { const o = this.players.get(msg.id); if (o ? conn && this.isHost && o.via !== conn.peer : this.players.size >= 24) return; } // nobody speaks for someone else, and a room has a limit
         if (this.isHost && conn && this.mode !== 'local') this.rawSend(msg, conn.peer);
         let p = this.players.get(msg.id);
         if (!p && msg.t !== 'bye') p = this.addPlayer(msg.id, conn ? conn.peer : null);
